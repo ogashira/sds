@@ -1,0 +1,347 @@
+package components.calcComponents;
+
+import structures.*;
+import java.util.*;
+import tools.CopyStruct;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+
+
+public class TableOfComponent{
+
+    public List<StructSolDb> summaryComponentForNotice(List<StructSolDb> resultDb){
+        /**
+         * 渡ってくるのはcopiedResultDb
+         *  -> 樹脂分のlist(listResin)
+         *      -> 通知義務のﾘｽﾄ(listTuuti)
+         *          -> その他(sonota)
+         * 上記のようにresultDbを３つに分ける。
+         * listResinの属NO16以下は一つにまとめる。
+         * listResinは属Noで昇順にｿｰﾄ後
+         * listTuutiはratioで降順にｿｰﾄ
+         * 最後に、３つをくっつけて、listTableOfComponentの完成！
+         *
+         *
+         *
+         * resultDbの表示不要の成分をその他に入れてまとめる
+         * List<StructSolDb>の中のsonotaをｺﾋﾟｰして、そこに
+         * 非表示の成分のratioを加算していく。
+         * 最後に、sonotaをsumResultDbについかする。*/
+
+
+
+        List<StructSolDb> listResin = new ArrayList<>();//樹脂分ﾘｽﾄ
+        List<StructSolDb> listTuuti = new ArrayList<>();//通知義務ﾘｽﾄ
+        StructSolDb sonota = new StructSolDb();         //その他
+        List<StructSolDb> componentForNotice = new ArrayList<>();
+        
+        
+        //sonotaをｺﾋﾟｰして準備しておく
+        //sonotaをnewして別のresultDbを参照しないようにする
+        for(StructSolDb line : resultDb){
+            if(line.hinban.equals("G-SONOTA")){
+                //sonota = line; とするとresultDbを参照してしまう。
+                //構造体lineのｺﾋﾟｰを作る
+                //こうすれば、sonotaとresultDbが別のｵﾌﾞｼﾞｪｸﾄになる。
+                sonota = CopyStruct.copyStructSolDb(line);
+                break;
+            }
+        }
+
+        //その他以外は、->
+        //閾値以上だったらlineTuutiに追加
+        //閾値以下だったら->
+        //属noが16以下だったら、listResinに追加
+        //属noが16以上だったら、ratioをsonotaにﾌﾟﾗｽする
+        for(StructSolDb line : resultDb){
+            float ratioPer = line.ratio * 100;
+            if(!(line.hinban.equals("G-SONOTA"))){
+                if(ratioPer >= line.rouanMin || ratioPer >= line.prtrMin){
+                    //listTuutiに追加する
+                    listTuuti.add(line);
+                } else {
+                    if(line.zokuNo <= 16){
+                        listResin.add(line);
+                    } else {
+                        //sonotaのratioに追加
+                        sonota.ratio += line.ratio;
+                    }
+                }    
+            }
+        }   
+
+        //listResinの属NOの重複をなくしratioを調整する
+        //dupliResinの中に重複する属noがあったら、ratioをﾌﾟﾗｽ
+        //無かったら、supliResinに追加する
+        List<StructSolDb> listDupliResin = new ArrayList<>();
+        for(StructSolDb resin : listResin){
+            Boolean isExist = false;
+            for(StructSolDb dupliResin : listDupliResin){
+                if(dupliResin.zokuNo == resin.zokuNo){
+                    dupliResin.ratio += resin.ratio;
+                    isExist = true;
+                    break;
+                }
+            }
+            if(! isExist){
+                listDupliResin.add(resin);
+            }
+        }
+        
+
+        //listDupliResinとlistTuutiをsortする
+        //
+        //属noの配列を作ってsortする
+        int[] zokuArr = new int[listDupliResin.size()];
+        int i = 0;
+        for(StructSolDb line : listDupliResin){
+            zokuArr[i] = line.zokuNo;
+            i++;
+        } //listDupliResinがnullでも動いた！
+        Arrays.sort(zokuArr);
+
+        //listDupliResinをsortする
+        //zokuArrの順にlistDupliResinSortedに追加していく
+        List<StructSolDb> listDupliResinSorted = new ArrayList<>();
+        for(i=0; i < zokuArr.length; i++){
+            for(StructSolDb line : listDupliResin){
+                if(zokuArr[i] == line.zokuNo){
+                    listDupliResinSorted.add(line);
+                }
+            }
+        }
+
+        //ratioの配列を作ってsortする
+        float[] ratioArr = new float[listTuuti.size()];
+        i = 0;
+        for(StructSolDb line : listTuuti){
+            ratioArr[i] = line.ratio;
+            i++;
+        }
+        Arrays.sort(ratioArr);
+
+        //listTuutiをsortする
+        //ratioArrの逆順にlistTuutiSortedに追加していく
+        List<StructSolDb> listTuutiSorted = new ArrayList<>();
+        for(i = ratioArr.length - 1; i >=0; i--){
+            for(StructSolDb line : listTuuti){
+                if(ratioArr[i] == line.ratio){
+                    listTuutiSorted.add(line);
+                }
+            }
+        }
+
+        //３つを結合
+        for(StructSolDb line : listDupliResinSorted){
+            componentForNotice.add(line); 
+        }
+        for(StructSolDb line : listTuutiSorted){
+            componentForNotice.add(line); 
+        }
+        componentForNotice.add(sonota);
+
+
+        return componentForNotice;
+    }
+
+
+
+
+    public List<StructTableForNotice> getTableForNotice(
+                              List<StructSolDb> listComponentForNotice) {
+
+        //最終的なSDS用のﾃｰﾌﾞﾙを作る
+        List<StructTableForNotice> tableForNotice = new ArrayList<>();
+        for(StructSolDb line : listComponentForNotice){
+            StructTableForNotice tableRow = new StructTableForNotice();
+
+            tableRow.component = line.sdsDisplayName;
+            String marumeSds = getMarumeSds(line.ratio, 
+                                         line.rouanMin, line.prtrMin);
+            tableRow.contentRate = marumeSds;
+            tableRow.casNo = line.casNo;
+            tableRow.aneihouNo = line.rouanTuuti;
+            tableRow.prtrNo = line.prtr;
+            tableRow.kasinhouNo = line.kasinhouNo;
+
+            tableForNotice.add(tableRow);
+        }
+        return tableForNotice;
+    }
+
+
+    public List<StructTableForLabel> getTableForLabel(
+                              List<StructSolDb> resultDb) {
+
+        //最終的なﾗﾍﾞﾙ用の情報ﾃｰﾌﾞﾙを作る
+        List<StructTableForLabel> tableForLabel = new ArrayList<>();
+        for(StructSolDb line : resultDb){
+            StructTableForLabel tableRow = new StructTableForLabel();
+
+            tableRow.hinban = line.hinban;
+            tableRow.casNo = line.casNo;
+            tableRow.component = line.sdsDisplayName;
+            String marumeLabel = getMarumeLabel(line.ratio);
+            tableRow.contentRate = marumeLabel;
+            tableRow.isDisplay = judgeIsDisplay(line.ratio, line.displayMin);
+            tableRow.eng = line.sdsNameEng;
+            tableRow.chn = line.chn;
+            tableRow.vet = null; //現時点ではvetの情報なし
+
+            tableForLabel.add(tableRow);
+        }
+        return tableForLabel;
+    }
+
+
+    private boolean judgeIsDisplay(float ratio, float displayMin){
+        boolean isDisplay = false;
+        if(ratio * 100 >= displayMin){
+            isDisplay = true;
+        }
+        return isDisplay;
+    }
+
+
+    private String getMarumeSds(float ratio, float rouanMin, float prtrMin){
+
+        float ratioPersent = ratio * 100;
+        BigDecimal bd = new BigDecimal(ratioPersent);
+        BigDecimal round = bd.setScale(-1, RoundingMode.HALF_UP);
+        BigDecimal roundup = bd.setScale(1, RoundingMode.UP);
+
+        BigDecimal diff = bd.subtract(round);
+
+        BigDecimal ZERO = new BigDecimal("0");
+        BigDecimal TWO_HALF = new BigDecimal("2.5");
+        BigDecimal FIVE = new BigDecimal("5");
+        BigDecimal TEN = new BigDecimal("10");
+
+
+        String marumeSds = null;
+
+        if(ratioPersent <= rouanMin && ratioPersent <= prtrMin){
+            if(ratioPersent < 0.5){
+                marumeSds = "<0.5%";
+            }else if(ratioPersent < 1){
+                marumeSds = "<1%";
+            }else if(ratioPersent < 2){
+                marumeSds = "<2%";
+            }else if(ratioPersent < 3){
+                marumeSds = "<3%";
+            }else if(ratioPersent < 4){
+                marumeSds = "<4%";
+            }else if(ratioPersent < 5){
+                marumeSds = "<5%";
+            }else if(ratioPersent > 95){
+                marumeSds = ">95%";
+            }else{
+                //diffが0よりも大きい場合
+                if(diff.compareTo(ZERO)==1){
+                    if(bd.compareTo(round.add(TWO_HALF))==-1){
+                        marumeSds = 
+                            (round.subtract(FIVE)).toPlainString() 
+                            + "~" 
+                            + (round.add(FIVE)).toPlainString() 
+                            + "%";
+                    }else{
+                        marumeSds = 
+                            round.toPlainString() 
+                            + "~" 
+                            + (round.add(TEN)).toPlainString() 
+                            + "%";
+                    }
+                }else{
+                    if(bd.compareTo(round.subtract(TWO_HALF))==-1){
+                        marumeSds = 
+                            (round.subtract(TEN)).toPlainString() 
+                            + "~" 
+                            + round.toPlainString() 
+                            + "%";
+                    }else{
+                        marumeSds = 
+                            (round.subtract(FIVE)).toPlainString() 
+                            + "~" 
+                            + (round.add(FIVE)).toPlainString() 
+                            + "%";
+                    }
+                }
+            }
+
+        } else {
+            if (bd.compareTo(roundup)==-1){
+                marumeSds = "<" + roundup.toPlainString() + "%"; 
+            }else{
+                marumeSds = "<=" + roundup.toPlainString() + "%"; 
+                //toPlainString()を付ければ、E+2のような表記はなくなる
+                //プレーンな表記となる。
+            }
+        }
+        return marumeSds;
+    }
+
+
+
+    private String getMarumeLabel(float ratio){
+
+        float ratioPersent = ratio * 100;
+        BigDecimal bd = new BigDecimal(ratioPersent);
+        BigDecimal round = bd.setScale(-1, RoundingMode.HALF_UP);
+        BigDecimal roundup = bd.setScale(1, RoundingMode.UP);
+
+        BigDecimal diff = bd.subtract(round);
+
+        BigDecimal ZERO = new BigDecimal("0");
+        BigDecimal TWO_HALF = new BigDecimal("2.5");
+        BigDecimal FIVE = new BigDecimal("5");
+        BigDecimal TEN = new BigDecimal("10");
+
+
+        String marumeLabel = null;
+
+        if(ratioPersent < 5){
+            marumeLabel = "<5%";
+        }else if(ratioPersent > 95){
+            marumeLabel = "95~100%";
+        }else{
+            //diffが0よりも大きい場合
+            //compareTo：引数よりも大きい場合-> 1
+            //           引数よりも小さい場合-> -1
+            //           引数と等しい場合    -> 0
+            if(diff.compareTo(ZERO)== 1){
+                if(bd.compareTo(round.add(TWO_HALF))==-1){
+                    marumeLabel = 
+                        (round.subtract(FIVE)).toPlainString() 
+                        + "~" 
+                        + (round.add(FIVE)).toPlainString() 
+                        + "%";
+                }else{
+                    marumeLabel = 
+                        round.toPlainString() 
+                        + "~" 
+                        + (round.add(TEN)).toPlainString() 
+                        + "%";
+                }
+            }else{
+                if(bd.compareTo(round.subtract(TWO_HALF))==-1){
+                    marumeLabel = 
+                        (round.subtract(TEN)).toPlainString() 
+                        + "~" 
+                        + round.toPlainString() 
+                        + "%";
+                }else{
+                    marumeLabel = 
+                        (round.subtract(FIVE)).toPlainString() 
+                        + "~" 
+                        + (round.add(FIVE)).toPlainString() 
+                        + "%";
+                }
+            }
+        }
+                //toPlainString()を付ければ、E+2のような表記はなくなる
+                //プレーンな表記となる。
+
+        return marumeLabel;
+    }
+}
