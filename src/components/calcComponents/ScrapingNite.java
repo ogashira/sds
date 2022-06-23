@@ -22,6 +22,29 @@ public class ScrapingNite{
 
         structNite = new StructNite();
         structNite.casNo = item;
+		structNite.kasinhouNo = "null";
+		structNite.prtrNo4 = "null";
+		structNite.prtrNo5 = "null";
+		structNite.prtrBunrui4 = "null";
+		structNite.prtrBunrui5 = "null";
+		structNite.aneihouNo = "null";
+		structNite.rangeOfDisplay = 9999;
+		structNite.rangeOfNotification = 9999;
+		structNite.tokkabutuKubun = "null";
+		structNite.tokkabutuNo = "null";
+		structNite.tokkabutuTargetRange = 9999;
+		structNite.yuukisokuKubun = "null";
+		structNite.yuukisokuNo = "null";
+		structNite.kanriNoudo = "null";
+		structNite.dokugekiBunrui = "null";
+		structNite.dokugekiNo = "null";
+		structNite.unNumber = "null";
+		structNite.unClass = "null";
+		structNite.unName = "null";
+		structNite.hsCode = "null";
+		structNite.niSsanEiPpm = 9999;
+		structNite.niSsanEiMgParM3 = 9999;
+
 
         Elements elements = null;
         elementList = new ArrayList<>();
@@ -56,11 +79,11 @@ public class ScrapingNite{
             if(line[0].equals("化審法：既存化学物質")){
                 for(int i=0; i<line.length; i++){
                     if(line[i].equals("化審法官報整理番号")){
-                        if(structNite.kasinhouNo == null){
+                        if(structNite.kasinhouNo.equals("null")){
                             structNite.kasinhouNo = line[i+1];
                         }else{
                             structNite.kasinhouNo =
-                                structNite.kasinhouNo + "," + line[i+1];
+                                structNite.kasinhouNo + " " + line[i+1];
                         }
                     }
                 }
@@ -95,6 +118,31 @@ public class ScrapingNite{
     }
 
 
+    public void addPrtrBunrui4(){
+        for(String[] line : elementList){
+            if(line[0].equals("化管法") && line[1].contains("(令和４年度分までの")){
+                for(int i=0; i<line.length; i++){
+                    if(line[i].equals("分類")){
+                        structNite.prtrBunrui4 = line[i+1];
+                    }
+                }
+            }
+        }
+    }
+
+
+    public void addPrtrBunrui5(){
+        for(String[] line : elementList){
+            if(line[0].equals("化管法") && line[1].contains("(令和５年度分以降の")){
+                for(int i=0; i<line.length; i++){
+                    if(line[i].equals("分類")){
+                        structNite.prtrBunrui5 = line[i+1];
+                    }
+                }
+            }
+        }
+    }
+
 
     public void addAneihouNo(){
         for(String[] line : elementList){
@@ -111,7 +159,6 @@ public class ScrapingNite{
 
     public void addRangeOfDisplay(){
 
-        structNite.rangeOfDisplay = 9999;
 
         for(String[] line : elementList){
             if(line[0].contains("安衛法：名称等を表示し、")){
@@ -128,7 +175,6 @@ public class ScrapingNite{
 
     public void addRangeOfNotification(){
 
-        structNite.rangeOfNotification = 9999;
 
         for(String[] line : elementList){
             if(line[0].contains("安衛法：名称等を表示し、")){
@@ -171,7 +217,6 @@ public class ScrapingNite{
 
     public void addTokkabutuTargetRange(){
 
-        structNite.tokkabutuTargetRange = 9999;
 
         for(String[] line : elementList){
             if(line[0].equals("安衛法：特定化学物質等（特化則）")){
@@ -217,7 +262,6 @@ public class ScrapingNite{
             if(line[0].equals("安衛法：作業環境評価基準で定める管理濃度")){
                 for(int i=0; i<line.length; i++){
                     if(line[i].equals("管理濃度")){
-                        String test = null;
                         structNite.kanriNoudo =
                             ToFloat.zenToHan(line[i+1]);
                     }
@@ -290,7 +334,7 @@ public class ScrapingNite{
                     if(line[i].equals("Description")){
                         int dis = line.length - i;
                         for(int j= i+1; j<line.length; j++){
-                            if(structNite.unName == null){
+                            if(structNite.unName.equals("null")){
                                 structNite.unName = line[j];
                             }else{
                                 structNite.unName =
@@ -319,7 +363,6 @@ public class ScrapingNite{
 
     public void addNiSanEiPpm(){
 
-        structNite.niSsanEiPpm = 9999;
 
         for(String[] line : elementList){
             if(line[0].equals("日本産業衛生学会：許容濃度")){
@@ -336,7 +379,6 @@ public class ScrapingNite{
 
     public void addNiSanEiMgParM3(){
 
-        structNite.niSsanEiMgParM3 = 9999;
 
         for(String[] line : elementList){
             if(line[0].equals("日本産業衛生学会：許容濃度")){
@@ -356,6 +398,8 @@ public class ScrapingNite{
         this.addKasinhouNo();
         this.addPrtrNo4();
         this.addPrtrNo5();
+        this.addPrtrBunrui4();
+        this.addPrtrBunrui5();
         this.addAneihouNo();
         this.addRangeOfDisplay();
         this.addRangeOfNotification();

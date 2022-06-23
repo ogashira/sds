@@ -69,6 +69,8 @@ public class CreateStruct {
                                                     parseFloat(line[37]) * 100;
             //                                                    100倍して%に
 
+            structSol.kasinhouNo = line[28];
+
             listStructSol.add(structSol);
 
             //20220512 test

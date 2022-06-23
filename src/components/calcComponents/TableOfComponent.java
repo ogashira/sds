@@ -1,10 +1,15 @@
 package components.calcComponents;
 
-import structures.*;
-import java.util.*;
-import tools.CopyStruct;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import structures.StructSolDb;
+import structures.StructTableForLabel;
+import structures.StructTableForNotice;
+import tools.CopyStruct;
 
 
 
@@ -35,8 +40,8 @@ public class TableOfComponent{
         List<StructSolDb> listTuuti = new ArrayList<>();//通知義務ﾘｽﾄ
         StructSolDb sonota = new StructSolDb();         //その他
         List<StructSolDb> componentForNotice = new ArrayList<>();
-        
-        
+
+
         //sonotaをｺﾋﾟｰして準備しておく
         //sonotaをnewして別のresultDbを参照しないようにする
         for(StructSolDb line : resultDb){
@@ -62,14 +67,26 @@ public class TableOfComponent{
                     listTuuti.add(line);
                 } else {
                     if(line.zokuNo <= 16){
+                        line.casNo = "-"; //cas非表示は-に変更
                         listResin.add(line);
                     } else {
                         //sonotaのratioに追加
                         sonota.ratio += line.ratio;
                     }
-                }    
+                }
             }
-        }   
+        }
+        sonota.casNo = "-"; //その他のcasも-に変更
+
+        //listTuutiのSDS表示名をhinmeiに変更しておく。
+        //TMPTAの表示名はｱｸﾘﾙ樹脂であったが、法令改訂により、TMPTAの通知義務が
+        //発生した。データベースは通知義務なしとなっているが、
+        //niteのｽｸﾚｲﾋﾟﾝｸﾞの結果、通知義務ありとなるので、ﾄﾘﾒﾁﾛｰﾙﾌﾟﾛﾊﾟﾝﾄﾘｱｸﾘﾚｰﾄと
+        //表示させる必要があるから
+        for(StructSolDb line : listTuuti){
+            line.sdsDisplayName = line.hinmei;
+        }
+
 
         //listResinの属NOの重複をなくしratioを調整する
         //dupliResinの中に重複する属noがあったら、ratioをﾌﾟﾗｽ
@@ -88,7 +105,7 @@ public class TableOfComponent{
                 listDupliResin.add(resin);
             }
         }
-        
+
 
         //listDupliResinとlistTuutiをsortする
         //
@@ -134,12 +151,27 @@ public class TableOfComponent{
 
         //３つを結合
         for(StructSolDb line : listDupliResinSorted){
-            componentForNotice.add(line); 
+            componentForNotice.add(line);
         }
         for(StructSolDb line : listTuutiSorted){
-            componentForNotice.add(line); 
+            componentForNotice.add(line);
         }
         componentForNotice.add(sonota);
+
+        //aneihouNo, prtrNoが空白またはnullの場合は"-"に変更
+        //kasinhouNoが空白またはnullの場合は"あり"に変更
+        for(StructSolDb line : componentForNotice) {
+
+        	if(line.rouanTuuti.equals("") || line.rouanTuuti.equals("null")) {
+        		line.rouanTuuti = "-";
+        	}
+        	if(line.prtr.equals("") || line.prtr.equals("null")) {
+        		line.prtr = "-";
+        	}
+        	if(line.kasinhouNo.equals("")|| line.kasinhouNo.equals("null")) {
+        		line.kasinhouNo = "あり";
+        	}
+        }
 
 
         return componentForNotice;
@@ -157,7 +189,7 @@ public class TableOfComponent{
             StructTableForNotice tableRow = new StructTableForNotice();
 
             tableRow.component = line.sdsDisplayName;
-            String marumeSds = getMarumeSds(line.ratio, 
+            String marumeSds = getMarumeSds(line.ratio,
                                          line.rouanMin, line.prtrMin);
             tableRow.contentRate = marumeSds;
             tableRow.casNo = line.casNo;
@@ -181,7 +213,7 @@ public class TableOfComponent{
 
             tableRow.hinban = line.hinban;
             tableRow.casNo = line.casNo;
-            tableRow.component = line.sdsDisplayName;
+            tableRow.component = line.hinmei;
             String marumeLabel = getMarumeLabel(line.ratio);
             tableRow.contentRate = marumeLabel;
             tableRow.isDisplay = judgeIsDisplay(line.ratio, line.displayMin);
@@ -240,30 +272,30 @@ public class TableOfComponent{
                 //diffが0よりも大きい場合
                 if(diff.compareTo(ZERO)==1){
                     if(bd.compareTo(round.add(TWO_HALF))==-1){
-                        marumeSds = 
-                            (round.subtract(FIVE)).toPlainString() 
-                            + "~" 
-                            + (round.add(FIVE)).toPlainString() 
+                        marumeSds =
+                            (round.subtract(FIVE)).toPlainString()
+                            + "~"
+                            + (round.add(FIVE)).toPlainString()
                             + "%";
                     }else{
-                        marumeSds = 
-                            round.toPlainString() 
-                            + "~" 
-                            + (round.add(TEN)).toPlainString() 
+                        marumeSds =
+                            round.toPlainString()
+                            + "~"
+                            + (round.add(TEN)).toPlainString()
                             + "%";
                     }
                 }else{
                     if(bd.compareTo(round.subtract(TWO_HALF))==-1){
-                        marumeSds = 
-                            (round.subtract(TEN)).toPlainString() 
-                            + "~" 
-                            + round.toPlainString() 
+                        marumeSds =
+                            (round.subtract(TEN)).toPlainString()
+                            + "~"
+                            + round.toPlainString()
                             + "%";
                     }else{
-                        marumeSds = 
-                            (round.subtract(FIVE)).toPlainString() 
-                            + "~" 
-                            + (round.add(FIVE)).toPlainString() 
+                        marumeSds =
+                            (round.subtract(FIVE)).toPlainString()
+                            + "~"
+                            + (round.add(FIVE)).toPlainString()
                             + "%";
                     }
                 }
@@ -271,9 +303,9 @@ public class TableOfComponent{
 
         } else {
             if (bd.compareTo(roundup)==-1){
-                marumeSds = "<" + roundup.toPlainString() + "%"; 
+                marumeSds = "<" + roundup.toPlainString() + "%";
             }else{
-                marumeSds = "<=" + roundup.toPlainString() + "%"; 
+                marumeSds = "<=" + roundup.toPlainString() + "%";
                 //toPlainString()を付ければ、E+2のような表記はなくなる
                 //プレーンな表記となる。
             }
@@ -311,30 +343,30 @@ public class TableOfComponent{
             //           引数と等しい場合    -> 0
             if(diff.compareTo(ZERO)== 1){
                 if(bd.compareTo(round.add(TWO_HALF))==-1){
-                    marumeLabel = 
-                        (round.subtract(FIVE)).toPlainString() 
-                        + "~" 
-                        + (round.add(FIVE)).toPlainString() 
+                    marumeLabel =
+                        (round.subtract(FIVE)).toPlainString()
+                        + "~"
+                        + (round.add(FIVE)).toPlainString()
                         + "%";
                 }else{
-                    marumeLabel = 
-                        round.toPlainString() 
-                        + "~" 
-                        + (round.add(TEN)).toPlainString() 
+                    marumeLabel =
+                        round.toPlainString()
+                        + "~"
+                        + (round.add(TEN)).toPlainString()
                         + "%";
                 }
             }else{
                 if(bd.compareTo(round.subtract(TWO_HALF))==-1){
-                    marumeLabel = 
-                        (round.subtract(TEN)).toPlainString() 
-                        + "~" 
-                        + round.toPlainString() 
+                    marumeLabel =
+                        (round.subtract(TEN)).toPlainString()
+                        + "~"
+                        + round.toPlainString()
                         + "%";
                 }else{
-                    marumeLabel = 
-                        (round.subtract(FIVE)).toPlainString() 
-                        + "~" 
-                        + (round.add(FIVE)).toPlainString() 
+                    marumeLabel =
+                        (round.subtract(FIVE)).toPlainString()
+                        + "~"
+                        + (round.add(FIVE)).toPlainString()
                         + "%";
                 }
             }

@@ -30,6 +30,7 @@ public class DownLoadCsv {
             br = new BufferedReader(osr);
 
             //watyuuDb = new String[][6];
+            //分割回数に-1を指定すると、末尾の空文字を削除しない
             String line = br.readLine();
             while (line != null) {
                 csvData.add(line.split(",", -1));

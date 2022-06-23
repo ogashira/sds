@@ -12,10 +12,10 @@ import java.io.IOException;
 public class CreateCsv {
 
 
-    public void toCsv(List<String[]> data, String encode) {
+    public void toCsv(List<String[]> data, String filePath, String encode) {
         try{
             //出力ﾌｧｲﾙの作成
-            File file = new File("/mnt/c/users/oga/documents/java.csv");
+            File file = new File(filePath);
             //PrintWriterｸﾗｽのｵﾌﾞｼﾞｪｸﾄを生成
             PrintWriter pw = new PrintWriter(new BufferedWriter(
                   new OutputStreamWriter(new FileOutputStream(file), encode)));

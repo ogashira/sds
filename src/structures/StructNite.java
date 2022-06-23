@@ -6,6 +6,8 @@ public class StructNite{
     public String kasinhouNo;
     public String prtrNo4;
     public String prtrNo5;
+    public String prtrBunrui4;
+    public String prtrBunrui5;
     public String aneihouNo;
     public float rangeOfDisplay;
     public float rangeOfNotification;

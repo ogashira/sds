@@ -1,5 +1,6 @@
 package gui;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Container;
 import java.awt.Font;
@@ -7,32 +8,67 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.ButtonGroup;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 import javax.swing.border.LineBorder;
 
+import main.Controller;
+import structures.StructInputForm;
+
+
 public class InputForm extends JFrame
              implements ActionListener {
 
 	private JPanel ghsPanel;
+
+	private JComboBox<String> comboTantou;
 	private JTextField textHinban;
 	private JTextField textDisplay;
 	private JTextField textSG;
 	private JTextField textAppe;
 	private CheckGhsDb2 cgd2;
+	private JFrame inputFrame;
+	private ButtonGroup paintTypeGroup;
+	private ButtonGroup singleMixtureGroup;
+	private JTextField textGhsBunrui;
+	private JTextField textGhsNo;
+	private JTextField textGhsYouki;
+	private JTextField textGhsName;
+	private JCheckBox checkNite;
+
+
 
 	public InputForm(){
 
+		//CheckGhsDb2をｲﾝｽﾀﾝｽ化しておく
 		cgd2 = new CheckGhsDb2();
+		inputFrame = this;
 
-		setTitle("SDS自動作成インプット");
+		inputFrame.setTitle("SDS自動作成インプット");
 		this.setLayout(null);
-		setBounds(100, 100, 700, 700);
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.setBounds(100, 100, 700, 750);
+		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+		//タイトルパネルの作成
+		JPanel tytlePanel = new JPanel();
+		tytlePanel.setLayout(null);
+
+		JLabel labelTytle = new JLabel("SDS自動作成アプリ");
+		labelTytle.setFont(new Font("MS ゴシック",Font.BOLD, 30));
+		labelTytle.setBounds(200, 0, 300, 60);
+		labelTytle.setForeground(Color.WHITE);
+
+		tytlePanel.add(labelTytle);
+		tytlePanel.setOpaque(true);
+		tytlePanel.setBackground(new Color(0,85,255));
+
 
 		//インプットパネルの作成
 		JPanel inputPanel = new JPanel();
@@ -63,7 +99,7 @@ public class InputForm extends JFrame
 				"吉田　純貴","徳武　宗仁","尾頭　章公"
 		};
 
-		JComboBox comboTantou = new JComboBox(tantous);
+		comboTantou = new JComboBox<String>(tantous);
 		comboTantou.setBounds(100, 10, 150, 30);
 		textHinban = new JTextField();
 		textHinban.setBounds(100, 50, 200, 30);
@@ -93,7 +129,7 @@ public class InputForm extends JFrame
 		paintTypePanel.setBorder(border);
 
 		//ｸﾞﾙｰﾌﾟを作る
-		ButtonGroup paintTypeGroup = new ButtonGroup();
+		paintTypeGroup = new ButtonGroup();
 
 		JRadioButton ippan = new JRadioButton("一般塗料");
 		ippan.setFont(new Font("MS ゴシック",Font.PLAIN,12));
@@ -125,21 +161,30 @@ public class InputForm extends JFrame
 		singleMixturePanel.setBorder(border);
 
 		//ｸﾞﾙｰﾌﾟを作る
-		ButtonGroup singleMixtureGroup = new ButtonGroup();
+		singleMixtureGroup = new ButtonGroup();
 
-		JRadioButton mixture = new JRadioButton("<html><body>混合物<br />塗料、"
-				                                 + "混合ｼﾝﾅｰなど</body></html>");
+		JRadioButton mixture = new JRadioButton("混合物");
 		mixture.setFont(new Font("MS ゴシック",Font.PLAIN,12));
 		singleMixtureGroup.add(mixture);
-		mixture.setBounds(10,10,150,60);
-		JRadioButton single = new JRadioButton("<html><body>単体成分<br />ｱﾙﾐﾍﾟｰｽﾄ、"
-				                            + "顔料単体、ｼﾝﾅｰ単体など</body></html>");
+		mixture.setBounds(10,10,100,30);
+		JRadioButton single = new JRadioButton("単体成分");
 		single.setFont(new Font("MS ゴシック",Font.PLAIN,12));
 		singleMixtureGroup.add(single);
-		single.setBounds(10,80,150,60);
+		single.setBounds(10,80,100,30);
+
+		JLabel labelMixture = new JLabel("塗料,混合ｼﾝﾅｰ など");
+		labelMixture.setFont(new Font("MS ゴシック",Font.PLAIN,12));
+		labelMixture.setBounds(10,30,200,30);
+
+		JLabel labelSingle = new JLabel("ｱﾙﾐﾍﾟｰｽﾄ,顔料単体,ｼﾝﾅｰ単体 など");
+		labelSingle.setFont(new Font("MS ゴシック",Font.PLAIN,12));
+		labelSingle.setBounds(10,100,200,30);
 
 		singleMixturePanel.add(mixture);
 		singleMixturePanel.add(single);
+		singleMixturePanel.add(labelMixture);
+		singleMixturePanel.add(labelSingle);
+
 
 
 		//GHSパネルの作成
@@ -173,13 +218,13 @@ public class InputForm extends JFrame
 		labelGhsNameRei.setFont(new Font("MS ゴシック",Font.PLAIN,12));
 		labelGhsNameRei.setBounds(10, 200, 300, 30);
 
-		JTextField textGhsBunrui = new JTextField();
+		textGhsBunrui = new JTextField();
 		textGhsBunrui.setBounds(70, 10, 150, 30);
-		JTextField textGhsNo = new JTextField();
+		textGhsNo = new JTextField();
 		textGhsNo.setBounds(70, 50, 100, 30);
-		JTextField textGhsYouki = new JTextField();
+		textGhsYouki = new JTextField();
 		textGhsYouki.setBounds(70, 90, 50, 30);
-		JTextField textGhsName = new JTextField();
+		textGhsName = new JTextField();
 		textGhsName.setBounds(10, 170, 400, 30);
 
 		ghsPanel.add(labelGhsBunrui);
@@ -196,16 +241,56 @@ public class InputForm extends JFrame
 		ghsPanel.add(labelGhsNameRei);
 
 
+		//ボタンパネルの作成
+		JPanel buttonPanel = new JPanel();
+		buttonPanel.setLayout(new BorderLayout());
+
+		JButton buttonOk = new JButton("OK");
+		JButton buttonCancel = new JButton("Cancel");
+
+		buttonPanel.add(buttonOk,BorderLayout.WEST);
+		buttonPanel.add(buttonCancel,BorderLayout.EAST);
+
+		//buttonPanelを透明にして、contentPaneの色が見えるようにする
+		buttonPanel.setOpaque(false);
+
+
+
+		//ﾁｪｯｸﾎﾞｯｸｽniteScrapingの作成
+		JPanel checkBoxPanel = new JPanel();
+		checkBoxPanel.setLayout(new BorderLayout());
+
+		checkNite = new JCheckBox(" Niteのデータをスクレイピングする");
+		checkNite.setFont(new Font("MS ゴシック", Font.PLAIN, 14));
+		checkBoxPanel.add(checkNite, BorderLayout.CENTER);
+		checkNite.setOpaque(false);
+		checkBoxPanel.setOpaque(false);
+
+
+
+
+
 		//ﾊﾟﾈﾙを追加する
-		inputPanel.setBounds(10, 10, 480, 200);
-		paintTypePanel.setBounds(500, 40, 120, 170);
-		singleMixturePanel.setBounds(10, 260, 180, 180);
-		ghsPanel.setBounds(220,260,450,240);
+		tytlePanel.setBounds(0, 0, 700, 60);
+		inputPanel.setBounds(10, 90, 480, 200);
+		paintTypePanel.setBounds(500, 120, 120, 170);
+		singleMixturePanel.setBounds(10, 330, 200, 180);
+		ghsPanel.setBounds(220,330,450,240);
+		buttonPanel.setBounds(250, 650, 180, 30);
+		checkBoxPanel.setBounds(20,600,300,30);
+
 		Container contentPane = getContentPane();
+		contentPane.add(tytlePanel);
 		contentPane.add(inputPanel);
 		contentPane.add(paintTypePanel);
 		contentPane.add(singleMixturePanel);
 		contentPane.add(ghsPanel);
+		contentPane.add(buttonPanel);
+		contentPane.add(checkBoxPanel);
+
+
+
+		contentPane.setBackground(new Color(255, 221, 204));
 
 
 		//setActionCommandに名前を登録しておく
@@ -216,6 +301,16 @@ public class InputForm extends JFrame
 
 		textHinban.addActionListener(this);
 		textHinban.setActionCommand("InputHinban");
+
+		buttonOk.addActionListener(this);
+		buttonOk.setActionCommand("ButtonOk");
+		buttonCancel.addActionListener(this);
+		buttonCancel.setActionCommand("ButtonCancel");
+
+		ippan.setActionCommand("Ippan");
+		yusei.setActionCommand("Yusei");
+		metal.setActionCommand("Metal");
+		bpo.setActionCommand("Bpo");
 
 	}
 
@@ -235,9 +330,77 @@ public class InputForm extends JFrame
 			textDisplay.setText(existData[1]);
 			textSG.setText(existData[2]);
 			textAppe.setText(existData[3]);
+		}else if(cmd.equals("ButtonOk")){
+			//inputFrame.setVisible(false);
+			boolean isInputFrame = isInputFrameOk();
+			if(! isInputFrame) {
+				inputFrame.setVisible(false);
+				JOptionPane.showMessageDialog(
+						null,
+						"ｲﾝﾌﾟｯﾄﾌｫｰﾑに漏れがあります!",
+						"警告!",
+						JOptionPane.ERROR_MESSAGE);
+				inputFrame.setVisible(true);
+			}else {
+				StructInputForm structInputForm = new StructInputForm();
+				getStructInputForm(structInputForm);
+				inputFrame.dispose(); //inputFrameを消滅する
+				Controller controller = new Controller(structInputForm);
+				controller.createComponent();
+			}
+		}else if(cmd.equals("ButtonCancel")){
+			System.exit(1);
 		}
 	}
 
+	private boolean isInputFrameOk() {
+		/*
+		 * buttonGroupのgetSelection()->ｸﾞﾙｰﾌﾟのどのﾗｼﾞｵﾎﾞﾀﾝが
+		 * 選択されているか
+		 * getSelection(),getActionCommand()->選択されている
+		 * ﾗｼﾞｵﾎﾞﾀﾝのsetActionCommand()で設定した文字を返す。
+		 */
+		boolean isInputFrame = true;
+		if(
+			((String)comboTantou.getSelectedItem()).equals("")    ||
+			textHinban.getText().equals("")                       ||
+			textDisplay.getText().equals("")                      ||
+			textSG.getText().equals("")                           ||
+			textAppe.getText().equals("")                         ||
+			paintTypeGroup.getSelection()== null                  ||
+			singleMixtureGroup.getSelection() == null             ||
+			(singleMixtureGroup.getSelection().getActionCommand()
+					                       .equals("Single")      &&
+				(textGhsBunrui.getText().equals("")               ||
+				 textGhsNo.getText().equals("")                   ||
+				 textGhsYouki.getText().equals("")                ||
+				 textGhsName.getText().equals("") )
+			                                                    )
+		) {
+			isInputFrame = false;
+		}
+		return isInputFrame;
+	}
+
+
+	private void getStructInputForm(StructInputForm structInputForm) {
+		structInputForm.tantou = (String)comboTantou.getSelectedItem();
+		structInputForm.hinban = textHinban.getText().toUpperCase();
+		structInputForm.displayName = textDisplay.getText();
+		structInputForm.SG = textSG.getText();
+		structInputForm.paintAppe = textAppe.getText();
+		structInputForm.ghsBunrui = textGhsBunrui.getText();
+		structInputForm.ghsNo = textGhsNo.getText();
+		structInputForm.ghsYouki = textGhsYouki.getText();
+		structInputForm.ghsName = textGhsName.getText();
+
+		structInputForm.paintType = paintTypeGroup.getSelection()
+				                                      .getActionCommand();
+		structInputForm.singleMixture = singleMixtureGroup.getSelection()
+				                                      .getActionCommand();
+		structInputForm.isNiteScraping = checkNite.isSelected();
+
+	}
 
 
 

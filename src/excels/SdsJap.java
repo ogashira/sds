@@ -1,27 +1,36 @@
 package excels;
-import structures.*;
-
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.util.List;
 
-
-import java.util.*;
 import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.CellStyle;
-import org.apache.poi.ss.usermodel.DateUtil;
+import org.apache.poi.ss.usermodel.CellValue;
+import org.apache.poi.ss.usermodel.CreationHelper;
+import org.apache.poi.ss.usermodel.FormulaEvaluator;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
-import org.apache.poi.ss.usermodel.CreationHelper;
-import org.apache.poi.ss.usermodel.FormulaEvaluator;
-import org.apache.poi.ss.usermodel.CellValue;
-import org.apache.poi.ss.usermodel.BorderStyle;
+import org.apache.poi.ss.util.CellRangeAddress;
+import org.apache.poi.ss.util.CellReference;
+
+import structures.StructTableForNotice;
 
 
 
 
 public class SdsJap {
+
+	//成分表の最初と最後の行
+	private final int tableForNoticeStartRow = 119;
+	private final int tableForNoticeEndRow = 139;
+	//成分表列の最大ﾊﾞｲﾄ数MSｺﾞｼｯｸでﾌｫﾝﾄｻｲｽﾞ10の場合
+	private final int maxComponent = 28;
+	private final int maxCasNo = 12;
+	private final int maxAneihouNo = 12;
+	private final int maxPrtrNo = 16;
+	private final int maxKasinhouNo = 12;
+
 
 
 
@@ -58,31 +67,15 @@ public class SdsJap {
             */
 
 
-            int rowCnt = 124 - 1;  //124行目
+            int rowCnt = tableForNoticeStartRow - 1;  //124行目
             for(StructTableForNotice line : tableForNotice){
                 Row row = sh.getRow(rowCnt);           //行を作成
                 Cell cellComponent = row.getCell(0);   //A列のｾﾙ作成
-                Cell cell1 = row.getCell(1);
-                Cell cell2 = row.getCell(2);
-                Cell cell3 = row.getCell(3);
-                Cell cell4 = row.getCell(4);
-                Cell cell5 = row.getCell(5);
-                Cell cell6 = row.getCell(6);
                 Cell cellContentRate = row.getCell(7); //H列のｾﾙ作成
-                Cell cell8 = row.getCell(8);
                 Cell cellCasNo = row.getCell(9);       //J列のｾﾙ作成
-                Cell cell10 = row.getCell(10);
-                Cell cell11 = row.getCell(11);
                 Cell cellAneihouNo = row.getCell(12);  //M列のｾﾙ作成
-                Cell cell13 = row.getCell(13);
-                Cell cell14 = row.getCell(14);
                 Cell cellPrtrNo = row.getCell(15);     //P列のｾﾙ作成
-                Cell cell16 = row.getCell(16);
-                Cell cell17 = row.getCell(17);
-                Cell cell18 = row.getCell(18);
                 Cell cellKasinhouNo = row.getCell(19); //T列のｾﾙ作成
-                Cell cell20 = row.getCell(20);
-                Cell cell21 = row.getCell(21);
                 //ｾﾙに値を代入
                 cellComponent.setCellValue(line.component);
                 cellContentRate.setCellValue(line.contentRate);
@@ -90,6 +83,33 @@ public class SdsJap {
                 cellAneihouNo.setCellValue(line.aneihouNo);
                 cellPrtrNo.setCellValue(line.prtrNo);
                 cellKasinhouNo.setCellValue(line.kasinhouNo);
+
+                //行の高さを調整する
+                //行と最大ﾊﾞｲﾄ数とﾊﾞｲﾄ数をgetRowMultiに渡して、
+                //行の高さを何倍にするかを求めて、行高さを調整する。
+				int componentMulti = getRowMulti(maxComponent,
+						     line.component.getBytes("Shift_JIS").length);
+				int casNoMulti = getRowMulti(maxCasNo,
+						         line.casNo.getBytes("Shift_JIS").length);
+				int aneihouNoMulti = getRowMulti(maxAneihouNo,
+						     line.aneihouNo.getBytes("Shift_JIS").length);
+				int prtrNoMulti = getRowMulti(maxPrtrNo,
+						       line.prtrNo.getBytes("Shift_JIS").length);
+				int kasinhouNoMulti = getRowMulti(maxKasinhouNo,
+						   line.kasinhouNo.getBytes("Shift_JIS").length);
+
+				//列のmultiの最大値を求める
+				int multies[] = {componentMulti, casNoMulti,
+						   aneihouNoMulti, prtrNoMulti, kasinhouNoMulti};
+				int maxMulti = multies[0];
+				for(int i = 1; i < multies.length; i++ ) {
+					maxMulti = Math.max(maxMulti, multies[i]);
+				}
+
+				//行高さをﾃﾞﾌｫﾙﾄのmaxMulti倍にする
+				row.setHeightInPoints(maxMulti * sh.getDefaultRowHeightInPoints());
+
+
                 //ｾﾙに罫線を適用する
                 /*
                 cellComponent.setCellStyle(styleLeft);
@@ -120,11 +140,34 @@ public class SdsJap {
             }
 
             //余分な行を削除する
-            int delRow = 124 + tableForNotice.size() - 1;
-            int delLastRow = 144 - 1;
-            for(int i = delRow; i <= delLastRow; i++){
+            /*
+             * 行の削除のﾒｿｯﾄﾞが無い。代わりに、shiftRowsを使って、行をｼﾌﾄさせて
+             * 削除したように見せる。
+             * ただし、shiftRowsは行中のｾﾙがmergeされているとうまく動いてくれない。
+             * ので、mergeを解除してからshiftRowsを行った。
+             * getNumMergedRegionsでsheet中のmergeされているセルの総数を求める
+             * forで回してgetMergedRegion(int)でﾏｰｼﾞｾﾙを1個1個見ていって、
+             * 該当するｾﾙにA119, H119, J119.....が含まれていたらmergeを解除する。
+             * はっきり言って使いづらい。めんどくせえ！ でもできた!☺
+             */
+            int delRow = tableForNoticeStartRow + tableForNotice.size() - 1;
+            int delLastRow = tableForNoticeEndRow -1;
+            for(int i = delLastRow; i >= delRow; i--){
                 //Row row = sh.getRow(delRow);
-                sh.shiftRows(delRow + 1, sh.getLastRowNum(), -1);
+				int size = sh.getNumMergedRegions() -1;
+
+            	for(int j = size; j>=0; j--) {
+            		CellRangeAddress range = sh.getMergedRegion(j);
+            		if(range.isInRange(i, CellReference.convertColStringToIndex("A"))
+							|| range.isInRange(i,CellReference.convertColStringToIndex("H"))
+							|| range.isInRange(i,CellReference.convertColStringToIndex("J"))
+							|| range.isInRange(i,CellReference.convertColStringToIndex("M"))
+							|| range.isInRange(i,CellReference.convertColStringToIndex("P"))
+							|| range.isInRange(i,CellReference.convertColStringToIndex("T"))) {
+            			sh.removeMergedRegion(j);
+            		}
+            	}
+                sh.shiftRows(i + 1, sh.getLastRowNum(), -1);
             }
 
 
@@ -184,6 +227,7 @@ public class SdsJap {
                     return Double.toString(cell.getNumericCellValue());
                 case BOOLEAN:
                     return Boolean.toString(cell.getBooleanCellValue());
+                default:
             }
 
 
@@ -192,6 +236,19 @@ public class SdsJap {
 
         }
 
+    }
+
+
+    private int getRowMulti(int maxColByte, int colByte ) {
+    	//行の高さが何倍なのかを返す
+    	int syou = colByte / maxColByte;
+    	int yo = colByte % maxColByte;
+
+    	if(yo > 0) {
+    		syou ++;
+    	}
+
+    	return syou;
     }
 
 }
