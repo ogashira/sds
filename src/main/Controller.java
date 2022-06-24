@@ -1,9 +1,16 @@
 package main;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
 import java.util.List;
 
 import components.Component;
 import csves.UpdateCsv;
-import excels.SdsJap;
+import excels.BpoJap;
+import excels.IppanJap;
+import excels.MetalJap;
+import excels.YuseiJap;
+import interfaces.SdsFormat;
 import structures.StructInputForm;
 import structures.StructNite;
 import structures.StructPhysicalData;
@@ -79,8 +86,31 @@ public class Controller{
                               component.getListComponentForLabel(resultDb);
 
 
-        SdsJap sdsJap = new SdsJap();
-        sdsJap.insertTableOfComponent(tableForNotice);
+        try {
+        	SdsFormat sdsFormat = null;
+        	switch (inputForm.paintType) {
+        	case "Ippan":
+				sdsFormat = new IppanJap(inputForm);
+				break;
+        	case "Yusei":
+				sdsFormat = new YuseiJap(inputForm);
+				break;
+        	case "Metal":
+				sdsFormat = new MetalJap(inputForm);
+				break;
+        	case "Bpo":
+				sdsFormat = new BpoJap(inputForm);
+				break;
+        	}
+			sdsFormat.insertTableOfComponent(tableForNotice);
+			sdsFormat.outputExcel();
+        }catch(FileNotFoundException e) {
+        	System.out.println("ﾌｧｲﾙがみつかりません");
+        }catch(UnsupportedEncodingException e) {
+        	System.out.println("エンコードをｻﾎﾟｰﾄしてません");
+        }catch(IOException e) {
+        	System.out.println("アクセス無理～");
+        }
 
 
 

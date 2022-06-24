@@ -1,7 +1,7 @@
 package main;
 import gui.InputForm;
 
-public class Sds {
+public class SdsJava {
 
     public static void main(String[] args) {
 
