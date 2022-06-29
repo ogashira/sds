@@ -31,6 +31,23 @@ public class StructSolDb {
     public String rouanTuuti;
     public String jap;
     public String chn;
-    public float displayMin;
     public String kasinhouNo;
+    public String kasinhouType;
+    public String prtrNo5;
+    public String prtrBunrui4;
+    public String prtrBunrui5;
+    public String tokkasokuKubun;
+    public String tokkasokuNo;
+    public float tokkasokuTargetRange;
+    public String kanriNoudo;
+    public float displayMin;
+    public String yuukisokuKubun;
+    public String yuukisokuNo;
+    public String dokugekiBunrui;
+    public String dokugekiNo;
+    public String unNo;
+    public String unClass;
+    public String unName;
+    public String hsCode;
+    public String update;
 }

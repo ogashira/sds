@@ -320,7 +320,7 @@ public class TableOfComponent{
         float ratioPersent = ratio * 100;
         BigDecimal bd = new BigDecimal(ratioPersent);
         BigDecimal round = bd.setScale(-1, RoundingMode.HALF_UP);
-        BigDecimal roundup = bd.setScale(1, RoundingMode.UP);
+        //BigDecimal roundup = bd.setScale(1, RoundingMode.UP);
 
         BigDecimal diff = bd.subtract(round);
 

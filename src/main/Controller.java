@@ -23,11 +23,14 @@ public class Controller{
 
     private String hinban;
     private StructInputForm inputForm;
+    private String renewalDeadline;
 
 
     public Controller(StructInputForm inputForm) {
     	this.inputForm = inputForm;
         hinban = inputForm.hinban;
+        renewalDeadline = inputForm.renewalDeadline;
+
     }
 
     public void createComponent(){
@@ -41,7 +44,8 @@ public class Controller{
         List<StructNite> multiStructNite = null;
         if(inputForm.isNiteScraping){  //scrapingする場合
             // 3 Niteからｽｸﾚｲﾋﾟﾝｸﾞしたdata
-            multiStructNite = component.getMultiStructNite(listStructSol);
+            multiStructNite = component.getMultiStructNite(listStructSol,
+            		                                           renewalDeadline);
 
             // 4 listStructSolの情報をmultiStructNiteで上書きする。
             listStructSol =
@@ -181,15 +185,15 @@ public class Controller{
                 System.out.print(line.aneihouNo + ",");
                 System.out.print(line.rangeOfDisplay + ",");
                 System.out.print(line.rangeOfNotification + ",");
-                System.out.print(line.tokkabutuKubun + ",");
-                System.out.print(line.tokkabutuNo + ",");
-                System.out.print(line.tokkabutuTargetRange + ",");
+                System.out.print(line.tokkasokuKubun + ",");
+                System.out.print(line.tokkasokuNo + ",");
+                System.out.print(line.tokkasokuTargetRange + ",");
                 System.out.print(line.yuukisokuKubun + ",");
                 System.out.print(line.yuukisokuNo + ",");
                 System.out.print(line.kanriNoudo + ",");
                 System.out.print(line.dokugekiBunrui + ",");
                 System.out.print(line.dokugekiNo + ",");
-                System.out.print(line.unNumber + ",");
+                System.out.print(line.unNo + ",");
                 System.out.print(line.unClass + ",");
                 System.out.print(line.unName + ",");
                 System.out.print(line.hsCode + ",");

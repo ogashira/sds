@@ -13,5 +13,6 @@ public class StructInputForm {
 	public String ghsYouki;
 	public String ghsName;
 	public boolean isNiteScraping;
+	public String renewalDeadline;
 
 }

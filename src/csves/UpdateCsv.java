@@ -31,7 +31,24 @@ public class UpdateCsv {
                     solLine[19] = Float.toString(niteLine.niSsanEiPpm);
                     solLine[25] = niteLine.aneihouNo;
                     solLine[28] = niteLine.kasinhouNo;
+                    solLine[29] = niteLine.kasinhouType;
+                    solLine[30] = niteLine.prtrNo5;
+                    solLine[31] = niteLine.prtrBunrui4;
+                    solLine[32] = niteLine.prtrBunrui5;
+                    solLine[33] = niteLine.tokkasokuKubun;
+                    solLine[34] = niteLine.tokkasokuNo;
+                    solLine[35] = Float.toString((niteLine.tokkasokuTargetRange)/100);
+                    solLine[36] = niteLine.kanriNoudo;
                     solLine[37] = Float.toString((niteLine.rangeOfDisplay)/100);
+                    solLine[38] = niteLine.yuukisokuKubun;
+                    solLine[39] = niteLine.yuukisokuNo;
+                    solLine[40] = niteLine.dokugekiBunrui;
+                    solLine[41] = niteLine.dokugekiNo;
+                    solLine[42] = niteLine.unNo;
+                    solLine[43] = niteLine.unClass;
+                    solLine[44] = niteLine.unName;
+                    solLine[45] = niteLine.hsCode;
+                    solLine[46] = niteLine.update;
                 }
             }
         }

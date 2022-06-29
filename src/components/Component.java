@@ -1,26 +1,37 @@
 package components;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 
 //import csves.Sikakari;
 //import csves.Ps;
 //import csves.GenryouBunkai;
 //import csves.SolventDb;
 //import components.calcComponents.StructSol;
-import components.calcComponents.*;
-import structures.StructSolDb;
-import structures.StructPhysicalData;
+import components.calcComponents.CreateStruct;
+import components.calcComponents.GenryouBunkai;
+import components.calcComponents.MeasuredFlashPoint;
+import components.calcComponents.PhysicalData;
+import components.calcComponents.Ps;
+import components.calcComponents.ResultDb;
+import components.calcComponents.ScrapingNite;
+import components.calcComponents.Sikakari;
+import components.calcComponents.SolventDb;
+import components.calcComponents.TableOfComponent;
 import structures.StructNite;
-import structures.StructTableForNotice;
+import structures.StructPhysicalData;
+import structures.StructSolDb;
 import structures.StructTableForLabel;
+import structures.StructTableForNotice;
 import tools.CopyStruct;
 
 
 public class Component {
-    
+
     private String hinban;
-    private List<String[]> solventDbData;
-    
+
     public Component(String hinban){
         this.hinban = hinban;
     }
@@ -40,8 +51,8 @@ public class Component {
 
         //原料分解表のﾃﾞｰﾀ
         GenryouBunkai genryouBunkai = new GenryouBunkai();
-        List<String[]> genryouBunkaiData = genryouBunkai.
-                                            getGenryouBunkaiData();
+        //List<String[]> genryouBunkaiData = genryouBunkai.
+        //                                    getGenryouBunkaiData();
 
         //{genryou, float} の HashMapで重複を削除したもの
         Map<String, Float> dupliBunkai = genryouBunkai.
@@ -49,7 +60,7 @@ public class Component {
 
         //dupliBunkaiの原料の溶剤DBを取得する
         SolventDb solDb = new SolventDb(dupliBunkai);
-        List<String[]> solventDbData = solDb.getSolventDbData(); 
+        List<String[]> solventDbData = solDb.getSolventDbData();
 
         //dupliBunkaiと溶剤DBを繋げて構造体ﾘｽﾄlistStructSolを作る
         //[[genryou, float, 溶剤DB....................].....]
@@ -65,14 +76,14 @@ public class Component {
 
 //    public List<StructSolDb> getResultDb(List<StructSolDb> listStructSol) {
     public List<StructSolDb> getResultDb(List<StructSolDb> listStructSol) {
-        
+
         //TMBZ,sonota のみの構造体ﾘｽﾄを作る
         ResultDb rd = new ResultDb();
         List<StructSolDb> listTMBZ = rd.createListTMBZ(listStructSol);
 
         rd.setAllTMBZ(listTMBZ); //allTMBZをｾｯﾄ TMBZの合計値
-        float allTMBZ = rd.getAllTMBZ();  // allTMBZをｹﾞｯﾄ
-        
+        //float allTMBZ = rd.getAllTMBZ();  // allTMBZをｹﾞｯﾄ
+
         //resultDb を作る 現時点ではTMBZ,sonotaしか入っていない。
         List<StructSolDb> resultDb = rd.createResultDb(listTMBZ);
 
@@ -82,7 +93,7 @@ public class Component {
         //N_Hの解決 G-N-H, G-N-H_D750, G-N-H_D800, G-N-H_IPSOL
         //の属No1999をまとめるhinbanはG-N-Hにする。
         //rd.bundleN-H(resultDb);
-        List<StructSolDb> resultDbN_H = new ArrayList<>();
+        //List<StructSolDb> resultDbN_H = new ArrayList<>();
         resultDb = rd.bundleN_H(resultDb);
 
 
@@ -95,31 +106,36 @@ public class Component {
     public List<StructPhysicalData> getListPhysicalData(
                                                List<StructSolDb> listStructSol){
 
-        PhysicalData physicalData = new PhysicalData(listStructSol); 
-        List<StructPhysicalData> listPhysicalData = 
-                                      physicalData.createListPhysicalData(); 
+        PhysicalData physicalData = new PhysicalData(listStructSol);
+        List<StructPhysicalData> listPhysicalData =
+                                      physicalData.createListPhysicalData();
 
-        MeasuredFlashPoint measuredFlashPoint = 
+        MeasuredFlashPoint measuredFlashPoint =
                                       new MeasuredFlashPoint(this.hinban);
         List<StructPhysicalData> changedListPhysicalData =
-                measuredFlashPoint.changeMeasuredFlashPoint(listPhysicalData); 
+                measuredFlashPoint.changeMeasuredFlashPoint(listPhysicalData);
 
 
         return changedListPhysicalData;
     }
-    
 
 
-    public List<StructNite> getMultiStructNite(List<StructSolDb> resultDb){
-        //渡ってきているのは、resultDb
+
+    public List<StructNite> getMultiStructNite(List<StructSolDb> resultDb,
+    		                                          String renewalDeadline){
+        //渡ってきているのは、listStructSol
         //HashSetにcasNoを入れて、重複を消してからscrapingNiteに渡す
         //dupliCasNos:-> 重複をなくしたcasNo
 
         HashSet<String> dupliCasNos = new HashSet<>();
         List<StructNite> multiStructNite = new ArrayList<>();
 
+        int intRenewalDeadline = Integer.parseInt(renewalDeadline);
         for(StructSolDb line : resultDb){
-            dupliCasNos.add(line.casNo);
+        	int updateDate = Integer.parseInt(line.update);
+        	if(updateDate < intRenewalDeadline) {
+				dupliCasNos.add(line.casNo);
+        	}
         }
 
 
@@ -138,18 +154,35 @@ public class Component {
 
     public List<StructSolDb> newerListStructSol(
             List<StructSolDb> listStructSol, List<StructNite> multiStructNite){
-        
+
         //ListStructSolのﾃﾞｰﾀを最新のniteﾃﾞｰﾀで更新する。
 
         for(StructNite nite : multiStructNite){
             for(StructSolDb solDb : listStructSol){
                 if(nite.casNo.equals(solDb.casNo) /*&& solDb.ratio > 0*/){
-                    solDb.rouanMin   = nite.rangeOfNotification;
-                    solDb.prtr       = nite.prtrNo4;
-                    solDb.niSsanEi   = nite.niSsanEiPpm;
-                    solDb.rouanTuuti = nite.aneihouNo;
-                    solDb.displayMin = nite.rangeOfDisplay;
-                    solDb.kasinhouNo = nite.kasinhouNo;
+                    solDb.rouanMin             = nite.rangeOfNotification;
+                    solDb.prtr                 = nite.prtrNo4;
+                    solDb.niSsanEi             = nite.niSsanEiPpm;
+                    solDb.rouanTuuti           = nite.aneihouNo;
+                    solDb.kasinhouNo           = nite.kasinhouNo;
+                    solDb.kasinhouType         = nite.kasinhouType;
+                    solDb.prtrNo5              = nite.prtrNo5;
+                    solDb.prtrBunrui4          = nite.prtrBunrui4;
+                    solDb.prtrBunrui5          = nite.prtrBunrui5;
+                    solDb.tokkasokuKubun       = nite.tokkasokuKubun;
+                    solDb.tokkasokuNo          = nite.tokkasokuNo;
+                    solDb.tokkasokuTargetRange = nite.tokkasokuTargetRange;
+                    solDb.kanriNoudo           = nite.kanriNoudo;
+                    solDb.displayMin           = nite.rangeOfDisplay;
+                    solDb.yuukisokuKubun       = nite.yuukisokuKubun;
+                    solDb.yuukisokuNo          = nite.yuukisokuNo;
+                    solDb.dokugekiBunrui       = nite.dokugekiBunrui;
+                    solDb.dokugekiNo           = nite.dokugekiNo;
+                    solDb.unNo                 = nite.unNo;
+                    solDb.unClass              = nite.unClass;
+                    solDb.unName               = nite.unName;
+                    solDb.hsCode               = nite.hsCode;
+                    solDb.update               = nite.update;
                 }
             }
         }
@@ -160,7 +193,7 @@ public class Component {
 
     public List<StructNite> addToMultiStructNite(
             List<StructSolDb> resultDb, List<StructNite> multiStructNite){
-        
+
         //multiStructNiteにratioとsdsDisplayNameを追加する
 
         for(StructNite nite : multiStructNite){
@@ -183,10 +216,10 @@ public class Component {
         //staticﾒｿｯﾄﾞの呼び出しresultDbのｺﾋﾟｰを作ってそれを渡す。
         List<StructSolDb> copiedResultDb = CopyStruct.copyListStructSolDb(resultDb);
         TableOfComponent tableOfComponent = new TableOfComponent();
-        List<StructSolDb> listComponentForNotice = 
+        List<StructSolDb> listComponentForNotice =
                      tableOfComponent.summaryComponentForNotice(copiedResultDb);
         //最終的な通知用ﾃｰﾌﾞﾙを作る
-        List<StructTableForNotice> tableForNotice 
+        List<StructTableForNotice> tableForNotice
                     = tableOfComponent.getTableForNotice(listComponentForNotice);
 
         return tableForNotice;
@@ -199,10 +232,10 @@ public class Component {
         List<StructSolDb> copiedResultDb = CopyStruct.copyListStructSolDb(resultDb);
         TableOfComponent tableOfComponent = new TableOfComponent();
         //最終的なラベル用ﾃｰﾌﾞﾙを作る
-        List<StructTableForLabel> tableForLabel 
+        List<StructTableForLabel> tableForLabel
                     = tableOfComponent.getTableForLabel(copiedResultDb);
 
-        
+
     return tableForLabel;
     }
 
