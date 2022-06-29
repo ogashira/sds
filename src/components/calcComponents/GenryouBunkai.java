@@ -22,7 +22,7 @@ public class GenryouBunkai {
         } else if (OS_NAME.startsWith("windows")) {
             file = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/原料分解表.csv";
         } else if (OS_NAME.startsWith("mac")) {
-            file = "/Users/ogashira/documents/MyProgram/sdsJava/masterData/原料分解表.csv";
+            file = "/Users/ogashira/documents/MyProgram/sds/masterData/原料分解表.csv";
         } else {
             file = "./原料分解表.csv";
         }

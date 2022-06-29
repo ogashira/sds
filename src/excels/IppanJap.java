@@ -44,8 +44,8 @@ public class IppanJap implements SdsFormat {
 
 	public IppanJap(StructInputForm inputForm) throws FileNotFoundException, IOException{
 
-        String ExcelPath = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/"
-                                               + "sds関連/ippanJap.xlsx";
+        String ExcelPath = "/Users/ogashira/documents/MyProgram/sds/masterData"
+                                               + "/ippanJap.xlsx";
         this.inputForm = inputForm;
 		in = new FileInputStream(ExcelPath);
 		wb = WorkbookFactory.create(in);
@@ -187,8 +187,8 @@ public class IppanJap implements SdsFormat {
     }
 
     public void outputExcel() throws FileNotFoundException, IOException {
-		String outPath = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/"
-									+ "sds関連/output/sdsOut.xlsx";
+		String outPath = "/Users/ogashira/documents/MyProgram/sds/masterData"
+									+ "/output/sdsOut.xlsx";
 		//出力用のｽﾄﾘｰﾑを用意
 		FileOutputStream out = new FileOutputStream(outPath);
 		wb.write(out);  //ﾌｧｲﾙへ出力

@@ -27,7 +27,7 @@ public class MeasuredFlashPoint {
         } else if (OS_NAME.startsWith("windows")) {
             file = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/flashpoint.csv";
         } else if (OS_NAME.startsWith("mac")) {
-            file = "/Users/ogashira/documents/MyProgram/sdsJava/masterData/flashpoint.csv";
+            file = "/Users/ogashira/documents/MyProgram/sds/masterData/flashpoint.csv";
         } else {
             file = "./flashpoint.csv";
         }

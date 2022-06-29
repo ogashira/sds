@@ -20,7 +20,7 @@ public class Ps {
             file = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/ps090907.csv";
 
         } else if (OS_NAME.startsWith("mac")) {
-            file = "/Volumes/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/ps090907.csv";
+            file = "/Users/ogashira/documents/MyProgram/sds/masterData/ps090907.csv";
 
         } else {
             file = "./ps090907.csv";
