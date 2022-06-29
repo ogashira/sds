@@ -65,11 +65,29 @@ public class CreateStruct {
             structSol.rouanTuuti = line[25];
             structSol.jap = line[26];
             structSol.chn = line[27];
+            structSol.kasinhouNo = line[28];
+            structSol.kasinhouType = line[29];
+            structSol.prtrNo5 = line[30];
+            structSol.prtrBunrui4 = line[31];
+            structSol.prtrBunrui5 = line[32];
+            structSol.tokkasokuKubun = line[33];
+            structSol.tokkasokuNo = line[34];
+            structSol.tokkasokuTargetRange = (line[35].equals(""))? 9999
+            		                        : Float.parseFloat(line[35]) * 100;
+            structSol.kanriNoudo = line[36];
             structSol.displayMin = (line[37].equals(""))? 9999 : Float.
                                                     parseFloat(line[37]) * 100;
             //                                                    100倍して%に
+            structSol.yuukisokuKubun = line[38];
+            structSol.yuukisokuNo = line[39];
+            structSol.dokugekiBunrui = line[40];
+            structSol.dokugekiNo = line[41];
+            structSol.unNo = line[42];
+            structSol.unClass = line[43];
+            structSol.unName = line[44];
+            structSol.hsCode = line[45];
+            structSol.update = (line[46].equals(""))? "1111" : line[46];
 
-            structSol.kasinhouNo = line[28];
 
             listStructSol.add(structSol);
 

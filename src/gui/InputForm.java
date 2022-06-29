@@ -42,6 +42,7 @@ public class InputForm extends JFrame
 	private JTextField textGhsYouki;
 	private JTextField textGhsName;
 	private JCheckBox checkNite;
+	private JTextField textRenewalDeadline;
 
 
 
@@ -53,7 +54,9 @@ public class InputForm extends JFrame
 
 		inputFrame.setTitle("SDS自動作成インプット");
 		this.setLayout(null);
-		this.setBounds(100, 100, 700, 750);
+		//this.setBounds(100, 100, 700, 850);
+		this.setSize(700, 850);
+		this.setLocationRelativeTo(null); //JFrameをwindowの中心に表示
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
 		//タイトルパネルの作成
@@ -258,15 +261,24 @@ public class InputForm extends JFrame
 
 		//ﾁｪｯｸﾎﾞｯｸｽniteScrapingの作成
 		JPanel checkBoxPanel = new JPanel();
-		checkBoxPanel.setLayout(new BorderLayout());
+		checkBoxPanel.setLayout(null);
 
 		checkNite = new JCheckBox(" Niteのデータをスクレイピングする");
 		checkNite.setFont(new Font("MS ゴシック", Font.PLAIN, 14));
-		checkBoxPanel.add(checkNite, BorderLayout.CENTER);
+		checkNite.setBounds(10,10,250,30);
 		checkNite.setOpaque(false);
 		checkBoxPanel.setOpaque(false);
 
+		JLabel labelRenewalDeadline = new JLabel("次の日付よりﾃﾞｰﾀが古い場合");
+		labelRenewalDeadline.setFont(new Font("MS ゴシック",Font.PLAIN,12));
+		labelRenewalDeadline.setBounds(30, 30, 180, 30);
 
+		textRenewalDeadline = new JTextField("20220601");
+		textRenewalDeadline.setBounds(200, 40, 70, 20);
+
+		checkBoxPanel.add(checkNite);
+		checkBoxPanel.add(labelRenewalDeadline);
+		checkBoxPanel.add(textRenewalDeadline);
 
 
 
@@ -276,8 +288,8 @@ public class InputForm extends JFrame
 		paintTypePanel.setBounds(500, 120, 120, 170);
 		singleMixturePanel.setBounds(10, 330, 200, 180);
 		ghsPanel.setBounds(220,330,450,240);
-		buttonPanel.setBounds(250, 650, 180, 30);
-		checkBoxPanel.setBounds(20,600,300,30);
+		buttonPanel.setBounds(250, 750, 180, 30);
+		checkBoxPanel.setBounds(20,600,300,60);
 
 		Container contentPane = getContentPane();
 		contentPane.add(tytlePanel);
@@ -311,6 +323,8 @@ public class InputForm extends JFrame
 		yusei.setActionCommand("Yusei");
 		metal.setActionCommand("Metal");
 		bpo.setActionCommand("Bpo");
+
+		//textRenewalDeadline.setActionCommand("RenewalDeadline");
 
 	}
 
@@ -399,6 +413,7 @@ public class InputForm extends JFrame
 		structInputForm.singleMixture = singleMixtureGroup.getSelection()
 				                                      .getActionCommand();
 		structInputForm.isNiteScraping = checkNite.isSelected();
+		structInputForm.renewalDeadline = textRenewalDeadline.getText();
 
 	}
 

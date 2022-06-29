@@ -4,7 +4,7 @@ import java.util.List;
 
 import csves.DownLoadCsv;
 
-public class CheckGhsDb2 {
+class CheckGhsDb2 {
 
 
     private List<String[]> ghsDb2;
@@ -12,7 +12,7 @@ public class CheckGhsDb2 {
     private String encode;
     private final String OS_NAME = System.getProperty("os.name").toLowerCase();
 
-    public CheckGhsDb2(){
+    CheckGhsDb2(){
         if (OS_NAME.startsWith("linux")) {
             file = "/mnt/public/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/ghs_db関連/ghs_db_2.csv";
 
@@ -36,7 +36,7 @@ public class CheckGhsDb2 {
     }
 
 
-    public String[] getExistData(String hinban) {
+    String[] getExistData(String hinban) {
     	String[] existData = new String[8];
         for (String[] line : ghsDb2) {
             if( line[0].equals(hinban)) {
