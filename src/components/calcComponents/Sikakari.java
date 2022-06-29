@@ -19,7 +19,7 @@ public class Sikakari {
         } else if (OS_NAME.startsWith("windows")) {
             file = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/仕掛品表.csv";
         } else if (OS_NAME.startsWith("mac")) {
-            file = "/Users/ogashira/documents/MyProgram/sdsJava/masterData/仕掛品表.csv";
+            file = "/Volumes/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/仕掛品表.csv";
         } else {
             file = "./仕掛品表.csv";
         }

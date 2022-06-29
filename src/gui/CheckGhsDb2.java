@@ -20,7 +20,7 @@ public class CheckGhsDb2 {
             file = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/ghs_db関連/ghs_db_2.csv";
 
         } else if (OS_NAME.startsWith("mac")) {
-            file = "/Users/ogashira/documents/MyProgram/sdsJava/masterData/ghs_db_2.csv";
+            file = "/Volumes/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/ghs_db関連/ghs_db_2.csv";
 
         } else {
             file = "./ghs_db_2.csv";
