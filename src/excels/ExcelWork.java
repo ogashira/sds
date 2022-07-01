@@ -25,6 +25,7 @@ public class ExcelWork {
 
 	public void instanceExcel() {
         //excelのsdsFormatをｲﾝｽﾀﾝｽ化する
+		sdsFormat = null;
         try {
         	switch (inputForm.paintType) {
         	case "Ippan":
