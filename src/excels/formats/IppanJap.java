@@ -1,4 +1,4 @@
-package excels;
+package excels.formats;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -40,16 +40,26 @@ public class IppanJap implements SdsFormat {
 	private Workbook wb;
 	private Sheet sh;
 	private FileInputStream in;
+    private final String OS_NAME = System.getProperty("os.name").toLowerCase();
 
 
 	public IppanJap(StructInputForm inputForm) throws FileNotFoundException, IOException{
 
-        String ExcelPath = "/Users/ogashira/documents/MyProgram/sds/masterData"
-                                               + "/ippanJap.xlsx";
+        String ExcelPath = null;
+        if (OS_NAME.startsWith("linux")) {
+            ExcelPath = "/mnt/public/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/sdsFormat/ippanJap.xlsx";
+        } else if (OS_NAME.startsWith("windows")) {
+            ExcelPath = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/sdsFormat/ippanJap.xlsx";
+        } else if (OS_NAME.startsWith("mac")) {
+            ExcelPath = "/Users/ogashira/documents/MyProgram/sds/masterData/ippanJap.xlsx";
+        } else {
+            ExcelPath = "./ippanJap.xlsx";
+        }
+
         this.inputForm = inputForm;
 		in = new FileInputStream(ExcelPath);
 		wb = WorkbookFactory.create(in);
-		sh = wb.getSheet("jap");
+		sh = wb.getSheet("ippanJap");
 	}
 
 
@@ -79,7 +89,7 @@ public class IppanJap implements SdsFormat {
 		*/
 
 
-		int rowCnt = tableForNoticeStartRow - 1;  //124行目
+		int rowCnt = tableForNoticeStartRow - 1;  //119行目
 		for(StructTableForNotice line : tableForNotice){
 			Row row = sh.getRow(rowCnt);           //行を作成
 			Cell cellComponent = row.getCell(0);   //A列のｾﾙ作成
@@ -187,8 +197,17 @@ public class IppanJap implements SdsFormat {
     }
 
     public void outputExcel() throws FileNotFoundException, IOException {
-		String outPath = "/Users/ogashira/documents/MyProgram/sds/masterData"
-									+ "/output/sdsOut.xlsx";
+        String outPath = null;
+        if (OS_NAME.startsWith("linux")) {
+            outPath = "/mnt/public/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/output/sdsOut.xlsx";
+        } else if (OS_NAME.startsWith("windows")) {
+            outPath = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/output/sdsOut.xlsx";
+        } else if (OS_NAME.startsWith("mac")) {
+            outPath = "/Users/ogashira/documents/MyProgram/sds/masterData/output/sdsOut.xlsx";
+        } else {
+            outPath = "./sdsOut.xlsx";
+        }
+
 		//出力用のｽﾄﾘｰﾑを用意
 		FileOutputStream out = new FileOutputStream(outPath);
 		wb.write(out);  //ﾌｧｲﾙへ出力

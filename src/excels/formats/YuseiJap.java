@@ -1,4 +1,4 @@
-package excels;
+package excels.formats;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -14,21 +14,17 @@ import interfaces.SdsFormat;
 import structures.StructInputForm;
 import structures.StructTableForNotice;
 
-public class MetalJap implements SdsFormat {
-
-
-
+public class YuseiJap implements SdsFormat {
 
 	private StructInputForm inputForm;
 	private Workbook wb;
 	private Sheet sh;
 	private FileInputStream in;
 
-
-	public MetalJap(StructInputForm inputForm) throws FileNotFoundException, IOException{
+	public YuseiJap(StructInputForm inputForm) throws FileNotFoundException, IOException{
 
         String ExcelPath = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/"
-                                               + "sds関連/metalJap.xlsx";
+                                               + "sds関連/yuseiJap.xlsx";
         this.inputForm = inputForm;
 		in = new FileInputStream(ExcelPath);
 		wb = WorkbookFactory.create(in);

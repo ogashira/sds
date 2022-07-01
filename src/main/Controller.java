@@ -1,16 +1,9 @@
 package main;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.util.List;
 
 import components.Component;
 import csves.UpdateCsv;
-import excels.BpoJap;
-import excels.IppanJap;
-import excels.MetalJap;
-import excels.YuseiJap;
-import interfaces.SdsFormat;
+import excels.ExcelWork;
 import structures.StructInputForm;
 import structures.StructNite;
 import structures.StructPhysicalData;
@@ -90,37 +83,15 @@ public class Controller{
                               component.getListComponentForLabel(resultDb);
 
 
-        try {
-        	SdsFormat sdsFormat = null;
-        	switch (inputForm.paintType) {
-        	case "Ippan":
-				sdsFormat = new IppanJap(inputForm);
-				break;
-        	case "Yusei":
-				sdsFormat = new YuseiJap(inputForm);
-				break;
-        	case "Metal":
-				sdsFormat = new MetalJap(inputForm);
-				break;
-        	case "Bpo":
-				sdsFormat = new BpoJap(inputForm);
-				break;
-        	}
-			sdsFormat.insertTableOfComponent(tableForNotice);
-			sdsFormat.outputExcel();
-        }catch(FileNotFoundException e) {
-        	System.out.println("ﾌｧｲﾙがみつかりません");
-        }catch(UnsupportedEncodingException e) {
-        	System.out.println("エンコードをｻﾎﾟｰﾄしてません");
-        }catch(IOException e) {
-        	System.out.println("アクセス無理～");
-        }
+        //エクセルのformatをｲﾝｽﾀﾝｽ化する。ippan or bpo or metal or yusei
+        ExcelWork excelWork = new ExcelWork(inputForm);
+        excelWork.instanceExcel();
+
+        //成分表を挿入して余分な行を削除する
+        excelWork.insertComponent(tableForNotice);
 
 
-
-
-
-
+        displayData(resultDb);
 
         System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
         System.out.println("tableForNotice");
@@ -134,6 +105,7 @@ public class Controller{
             System.out.print(line.aneihouNo + ",");
             System.out.print(line.prtrNo + ",");
             System.out.print(line.kasinhouNo + ",");
+            System.out.print(line.zokuNo + ",");
             System.out.println();
 
         }
@@ -223,8 +195,8 @@ public class Controller{
             System.out.println("トウヨウコウ".length());
             System.out.println("touyoukougyo".length());
             System.out.println("TOUYOUKOUGYO".length());
-        } catch(Exception e) {
-            e.printStackTrace();
+        } catch(Exception e1) {
+            e1.printStackTrace();
         }
 
     }

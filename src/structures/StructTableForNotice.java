@@ -10,5 +10,6 @@ public class StructTableForNotice{
     public String aneihouNo;
     public String prtrNo;
     public String kasinhouNo;
+    public int zokuNo;
 
 }

@@ -196,6 +196,7 @@ public class TableOfComponent{
             tableRow.aneihouNo = line.rouanTuuti;
             tableRow.prtrNo = line.prtr;
             tableRow.kasinhouNo = line.kasinhouNo;
+            tableRow.zokuNo = line.zokuNo;
 
             tableForNotice.add(tableRow);
         }

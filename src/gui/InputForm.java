@@ -55,7 +55,7 @@ public class InputForm extends JFrame
 		inputFrame.setTitle("SDS自動作成インプット");
 		this.setLayout(null);
 		//this.setBounds(100, 100, 700, 850);
-		this.setSize(700, 850);
+		this.setSize(700, 750);
 		this.setLocationRelativeTo(null); //JFrameをwindowの中心に表示
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -284,12 +284,12 @@ public class InputForm extends JFrame
 
 		//ﾊﾟﾈﾙを追加する
 		tytlePanel.setBounds(0, 0, 700, 60);
-		inputPanel.setBounds(10, 90, 480, 200);
-		paintTypePanel.setBounds(500, 120, 120, 170);
-		singleMixturePanel.setBounds(10, 330, 200, 180);
-		ghsPanel.setBounds(220,330,450,240);
-		buttonPanel.setBounds(250, 750, 180, 30);
-		checkBoxPanel.setBounds(20,600,300,60);
+		inputPanel.setBounds(10, 80, 480, 200);
+		paintTypePanel.setBounds(500, 110, 120, 170);
+		singleMixturePanel.setBounds(10, 300, 200, 180);
+		ghsPanel.setBounds(220,300,450,240);
+		buttonPanel.setBounds(250, 660, 180, 30);
+		checkBoxPanel.setBounds(20,550,300,60);
 
 		Container contentPane = getContentPane();
 		contentPane.add(tytlePanel);
