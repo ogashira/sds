@@ -117,7 +117,7 @@ public class IppanJap implements SdsFormat {
         } else if (OS_NAME.startsWith("windows")) {
             ExcelPath = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/sdsFormat/ippanJap.xlsx";
         } else if (OS_NAME.startsWith("mac")) {
-            ExcelPath = "/Users/ogashira/documents/MyProgram/sds/masterData/ippanJap.xlsx";
+            ExcelPath = "/Users/ogashira/documents/MyProgram/sds/masterData/sdsFormat/ippanJap.xlsx";
         } else {
             ExcelPath = "./ippanJap.xlsx";
         }
