@@ -110,7 +110,6 @@ public class Controller{
         excelWork.insertKanriNoudo();
         excelWork.insertAcgih();
         excelWork.insertNiSsanEi();
-        excelWork.insertNiSsanEiYouso();
         excelWork.insertCondition();
         excelWork.insertColor();
         excelWork.insertBoilPoint();
