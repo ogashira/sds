@@ -41,7 +41,7 @@ public class IppanJap implements SdsFormat {
 	//製品名２
 	private final int[] HINMEI2 = {114, 3, 0};
 	//管理濃度
-	private final int[] KANRI_NOUDO = {232, 6, 0};
+	private final int[] KANRI_NOUDO = {232, 7, 0};
 	//ACGIH
 	private final int[] ACGIH = {234, 7, 0};
 	//ACGIH 要素~より類推
