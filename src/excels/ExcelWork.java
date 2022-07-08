@@ -99,46 +99,73 @@ public class ExcelWork {
 		}else {
 			kanriNoudo = smaller + "ppm";
 		}
-		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-		System.out.println(kanriNoudo);
 		sdsFormat.insertInfo(kanriNoudo, "kanriNoudo");
 	}
 
 	public void insertAcgih() {
 		String acgih = "";
+		String acgihYouso = "";
 		float smaller = 9999;
+		//最小値を求める
 		for(StructSolDb line : resultDb) {
 			smaller = Math.min(smaller, line.acgih);
 		}
+		//最小値の成分名を求める
+		for(StructSolDb line : resultDb) {
+			if(smaller == line.acgih) {
+				if(acgihYouso.equals("")) {
+					acgihYouso = line.sdsDisplayName;
+				}else {
+					acgihYouso = acgihYouso + ", " + line.sdsDisplayName;
+				}
+			}
+
+		}
+
 		if(smaller==9999) {
 			acgih = "ﾃﾞｰﾀなし";
+			acgihYouso = "";
 		}else {
 			acgih = smaller + "ppm";
+			acgihYouso = "(" + acgihYouso + "により類推)";
 		}
 		sdsFormat.insertInfo(acgih, "acgih");
+		sdsFormat.insertInfo(acgihYouso, "acgihYouso");
 	}
 
-	public void insertAcgihYouso() {
-
-	}
 
 	public void insertNiSsanEi() {
-		String acgih = "";
+		String niSsanEi = "";
+		String niSsanEiYouso = "";
 		float smaller = 9999;
+		//最小値を求める
 		for(StructSolDb line : resultDb) {
-			smaller = Math.min(smaller, line.acgih);
+			smaller = Math.min(smaller, line.niSsanEi);
 		}
+		//最小値の成分名を求める
+		for(StructSolDb line : resultDb) {
+			if(smaller == line.niSsanEi) {
+				if(niSsanEiYouso.equals("")) {
+					niSsanEiYouso = line.sdsDisplayName;
+				}else {
+					niSsanEiYouso = niSsanEiYouso + ", " + line.sdsDisplayName;
+				}
+			}
+
+		}
+
 		if(smaller==9999) {
-			acgih = "ﾃﾞｰﾀなし";
+			niSsanEi = "ﾃﾞｰﾀなし";
+			niSsanEiYouso = "";
 		}else {
-			acgih = smaller + "ppm";
+			niSsanEi = smaller + "ppm";
+			niSsanEiYouso = "(" + niSsanEiYouso + "により類推)";
 		}
-		sdsFormat.insertInfo(acgih, "acgih");
+		sdsFormat.insertInfo(niSsanEi, "niSsanEi");
+		sdsFormat.insertInfo(niSsanEiYouso, "niSsanEiYouso");
 
 	}
-	public void insertNiSsanEiYouso() {
 
-	}
 	public void insertCondition() {
 
 	}

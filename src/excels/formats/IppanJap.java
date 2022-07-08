@@ -49,7 +49,7 @@ public class IppanJap implements SdsFormat {
 	//日本産業衛生学会
 	private final int[] NISSANEI = {235, 7, 0};
 	//日本産業衛生学会 要素　～より類推
-	private final int[] NISSANEI_YOUSO = {235, 7, 79};
+	private final int[] NISSANEI_YOUSO = {235, 9, 79};
 	//物理的状態
 	private final int[] CONDITION = {250, 9, 0};
 	//色
