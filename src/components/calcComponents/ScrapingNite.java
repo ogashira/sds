@@ -109,12 +109,6 @@ public class ScrapingNite{
         for(String[] line : elementList){
             if(line[0].equals("化審法：優先評価化学物質")){
 				structNite.kasinhouType = "優先評価化学物質";
-			}else if(line[0].equals("化審法：第一種特定化学物質")) {
-				structNite.kasinhouType = "第一種特定化学物質";
-			}else if(line[0].equals("化審法：第二種特定化学物質")) {
-				structNite.kasinhouType = "第二種特定化学物質";
-			}else {
-				structNite.kasinhouType = "null";
 			}
         }
     }

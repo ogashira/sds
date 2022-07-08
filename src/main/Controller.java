@@ -1,4 +1,5 @@
 package main;
+import java.io.UnsupportedEncodingException;
 import java.util.List;
 
 import components.Component;
@@ -18,7 +19,11 @@ public class Controller{
     private StructInputForm inputForm;
     private String renewalDeadline;
 
-
+    private List<StructSolDb> listStructSol;
+    private List<StructSolDb> resultDb;
+    private List<StructTableForLabel> tableForLabel;
+    private List<StructTableForNotice> tableForNotice;
+	private List<StructPhysicalData> listPhysicalData;
     public Controller(StructInputForm inputForm) {
     	this.inputForm = inputForm;
         hinban = inputForm.hinban;
@@ -26,11 +31,20 @@ public class Controller{
 
     }
 
-    public void createComponent(){
+
+    public void start() {
+    	//成分表、物理化学ﾃﾞｰﾀ、Niteのｽｸﾚｲﾋﾟﾝｸﾞとﾃﾞｰﾀﾍﾞｰｽ更新
+    	createComponent();
+    	//データをエクセルフォーマットに挿入する。
+    	insertExcel();
+    }
+
+
+    private void createComponent(){
 
         Component component = new Component(this.hinban);
         // 1 溶剤の重複は除いてある。tmbzが全部はいっている。
-        List<StructSolDb> listStructSol = component.getListStructSol();
+        listStructSol = component.getListStructSol();
 
         //this.displayData(listStructSol);
 
@@ -48,7 +62,7 @@ public class Controller{
         //this.displayData(listStructSol);
 
         // 2 resultDbを作って、tmbzをまとめる
-        List<StructSolDb> resultDb = component.getResultDb(listStructSol);
+        resultDb = component.getResultDb(listStructSol);
 
         if(inputForm.isNiteScraping){ //scrapingした場合
         // 5 multiStructNiteに成分量とsds表示名を追加する
@@ -60,7 +74,7 @@ public class Controller{
         }
 
         // 7
-        List<StructPhysicalData> listPhysicalData =
+        listPhysicalData =
                             component.getListPhysicalData(listStructSol);
 
 
@@ -75,17 +89,85 @@ public class Controller{
           ある。
          */
         // 6 tableForNoticeを作る。
-        List<StructTableForNotice> tableForNotice =
-                              component.getListComponentForNotice(resultDb);
+        tableForNotice = component.getListComponentForNotice(resultDb);
 
         //8 tableForLabelを作る
-        List<StructTableForLabel> tableForLabel =
-                              component.getListComponentForLabel(resultDb);
+        tableForLabel = component.getListComponentForLabel(resultDb);
+    }
 
 
+    private void insertExcel() {
         //エクセルのformatをｲﾝｽﾀﾝｽ化する。ippan or bpo or metal or yusei
-        ExcelWork excelWork = new ExcelWork(inputForm);
+        ExcelWork excelWork = new ExcelWork(inputForm, resultDb);
         excelWork.instanceExcel();
+
+        excelWork.insertDate();
+        excelWork.insertHinmei();
+        excelWork.insertTantou();
+        excelWork.insertYouto();
+        excelWork.insertIsSingle();
+        excelWork.insertHinmei2();
+        excelWork.insertKanriNoudo();
+        excelWork.insertAcgih();
+        excelWork.insertNiSsanEi();
+        excelWork.insertNiSsanEiYouso();
+        excelWork.insertCondition();
+        excelWork.insertColor();
+        excelWork.insertBoilPoint();
+        excelWork.insertUpperLimit();
+        excelWork.insertLowerLimit();
+        excelWork.insertFlashPoint();
+        excelWork.insertIgnitionPoint();
+        excelWork.insertVaporPressure();
+        excelWork.insertSG();
+
+
+        //特化則（第一類、第二類、第三類）それぞれに該当する成分を求めて、
+        //excelformatに挿入する。
+        excelWork.insertTokkasoku();
+
+        //有機則第一種が５％以上含有している場合は第一種、第二種が５％以上
+        //含有している場合は第二種、第三種が５％以上含有している場合は
+        //第三種とする
+        excelWork.insertYuukisoku();
+
+
+        //名称を表示する物質 tableForLabelのStructTableForLabel.isDisplay
+        //がtrueのものを挿入する。
+        excelWork.insertLabelDisplay(tableForLabel);
+
+
+        //名称等を通知する物質 resultDbから、含有量がrouanMinよりも多い
+        //物質を挿入する
+        excelWork.insertSdsNotification();
+
+        //prtr法 第一種、第二種、特定第一種それぞれに該当する成分を求めて
+        //excelformatに挿入する
+        excelWork.insertPrtr();
+
+        //化審法 優先評価化学物質をexcelformatに挿入する
+        excelWork.insertKasinhouYuusen();
+
+
+        excelWork.insertShoubouhou();
+
+
+        String str = "";
+        try{
+			int mybyte = str.getBytes("Shift_JIS").length;
+			System.out.println("文字数--------------------------");
+			System.out.println(mybyte);
+        }catch(UnsupportedEncodingException e) {
+        	System.out.println("エラーです！！！！！！！！！！");
+        }
+
+
+
+
+
+
+
+
 
         //成分表を挿入して余分な行を削除する
         excelWork.insertComponent(tableForNotice);
@@ -142,6 +224,10 @@ public class Controller{
             System.out.println();
         }
 
+
+
+
+        /*
         if(inputForm.isNiteScraping){
             System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
             System.out.println("NITE情報");
@@ -180,26 +266,13 @@ public class Controller{
 
             }
         }
+        */
 
-        try {
-            System.out.println("東洋工業塗料".getBytes("Shift_JIS").length);
-            System.out.println("とうようこう".getBytes("Shift_JIS").length);
-            System.out.println("ﾄｳﾖｳｺｳｺｳｷﾞｮｳ".getBytes("Shift_JIS").length);
-            System.out.println("トウヨウコウ".getBytes("Shift_JIS").length);
-            System.out.println("touyoukougyo".getBytes("Shift_JIS").length);
-            System.out.println("TOUYOUKOUGYO".getBytes("Shift_JIS").length);
-
-            System.out.println("東洋工業塗料".length());
-            System.out.println("とうようこう".length());
-            System.out.println("ﾄｳﾖｳｺｳｺｳｷﾞｮｳ".length());
-            System.out.println("トウヨウコウ".length());
-            System.out.println("touyoukougyo".length());
-            System.out.println("TOUYOUKOUGYO".length());
-        } catch(Exception e1) {
-            e1.printStackTrace();
-        }
 
     }
+
+
+
 
 	public void displayData(List<StructSolDb> myData) {
         System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
@@ -240,6 +313,10 @@ public class Controller{
             System.out.print(line.chn + ",");
             System.out.print(line.displayMin + ",");
             System.out.print(line.kasinhouNo + ",");
+            System.out.print(line.hsCode + ",");
+            System.out.print(line.update + ",");
+            System.out.print(line.prtrBunrui4 + ",");
+            System.out.print(line.kasinhouType + ",");
             System.out.println();
 
             total += line.ratio;

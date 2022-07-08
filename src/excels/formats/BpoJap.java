@@ -1,3 +1,4 @@
+/*
 package excels.formats;
 
 import java.io.FileInputStream;
@@ -46,5 +47,21 @@ public class BpoJap implements SdsFormat {
 		// TODO 自動生成されたメソッド・スタブ
 
 	}
+    public void insertTokkasoku1(String tokkaskoku1) {
 
+    }
+
+
+    public void insertTokkasoku2(String tokkaskoku2) {
+
+    }
+
+
+    public void insertTokkasoku3(String tokkaskoku3) {
+
+    }
+
+    public void insertYuukisoku(String yuukisokuKubun) {
+    }
 }
+*/

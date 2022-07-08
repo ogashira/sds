@@ -3,23 +3,29 @@ package excels;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.List;
 
-import excels.formats.BpoJap;
+//import excels.formats.BpoJap;
 import excels.formats.IppanJap;
-import excels.formats.MetalJap;
-import excels.formats.YuseiJap;
+//import excels.formats.MetalJap;
+//import excels.formats.YuseiJap;
 import interfaces.SdsFormat;
 import structures.StructInputForm;
+import structures.StructSolDb;
+import structures.StructTableForLabel;
 import structures.StructTableForNotice;
 
 public class ExcelWork {
 
 	private StructInputForm inputForm;
+	private List<StructSolDb> resultDb;
 	private SdsFormat sdsFormat;
 
-	public ExcelWork(StructInputForm inputForm) {
+	public ExcelWork(StructInputForm inputForm, List<StructSolDb> resultDb) {
 		this.inputForm = inputForm;
+		this.resultDb = resultDb;
 	}
 
 
@@ -32,13 +38,13 @@ public class ExcelWork {
 				sdsFormat = new IppanJap(inputForm);
 				break;
         	case "Yusei":
-				sdsFormat = new YuseiJap(inputForm);
+//				sdsFormat = new YuseiJap(inputForm);
 				break;
         	case "Metal":
-				sdsFormat = new MetalJap(inputForm);
+//				sdsFormat = new MetalJap(inputForm);
 				break;
         	case "Bpo":
-				sdsFormat = new BpoJap(inputForm);
+//				sdsFormat = new BpoJap(inputForm);
 				break;
         	}
         }catch(FileNotFoundException e) {
@@ -48,10 +54,296 @@ public class ExcelWork {
         }
 	}
 
+	public void insertDate() {
+		Calendar cal = Calendar.getInstance();
+		SimpleDateFormat dtf = new SimpleDateFormat("yyyy年MM月dd日");
+		String date = dtf.format(cal.getTime());
+		sdsFormat.insertInfo(date, "date");
+	}
+
+	public void insertHinmei() {
+		sdsFormat.insertInfo(inputForm.displayName, "hinmei");
+	}
+
+	public void insertTantou() {
+		sdsFormat.insertInfo(inputForm.tantou, "tantou");
+	}
+
+	public void insertYouto() {
+
+	}
+
+	public void insertIsSingle() {
+		String isSingle = "";
+		if(inputForm.singleMixture.equals("Single")) {
+			isSingle = "化学物質";
+		}else {
+			isSingle = "混合物";
+		}
+		sdsFormat.insertInfo(isSingle, "isSingle");
+	}
+
+	public void insertHinmei2() {
+		sdsFormat.insertInfo(inputForm.displayName, "hinmei2");
+	}
+
+	public void insertKanriNoudo() {
+		String kanriNoudo = "";
+		float smaller = 9999;
+		for(StructSolDb line : resultDb) {
+			smaller = Math.min(smaller, line.acgih);
+			smaller = Math.min(smaller, line.niSsanEi);
+		}
+		if(smaller==9999) {
+			kanriNoudo = "ﾃﾞｰﾀなし";
+		}else {
+			kanriNoudo = smaller + "ppm";
+		}
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println(kanriNoudo);
+		sdsFormat.insertInfo(kanriNoudo, "kanriNoudo");
+	}
+
+	public void insertAcgih() {
+		String acgih = "";
+		float smaller = 9999;
+		for(StructSolDb line : resultDb) {
+			smaller = Math.min(smaller, line.acgih);
+		}
+		if(smaller==9999) {
+			acgih = "ﾃﾞｰﾀなし";
+		}else {
+			acgih = smaller + "ppm";
+		}
+		sdsFormat.insertInfo(acgih, "acgih");
+	}
+
+	public void insertAcgihYouso() {
+
+	}
+
+	public void insertNiSsanEi() {
+		String acgih = "";
+		float smaller = 9999;
+		for(StructSolDb line : resultDb) {
+			smaller = Math.min(smaller, line.acgih);
+		}
+		if(smaller==9999) {
+			acgih = "ﾃﾞｰﾀなし";
+		}else {
+			acgih = smaller + "ppm";
+		}
+		sdsFormat.insertInfo(acgih, "acgih");
+
+	}
+	public void insertNiSsanEiYouso() {
+
+	}
+	public void insertCondition() {
+
+	}
+	public void insertColor() {
+
+	}
+	public void insertBoilPoint() {
+
+	}
+	public void insertUpperLimit() {
+
+	}
+	public void insertLowerLimit() {
+
+	}
+	public void insertFlashPoint() {
+
+	}
+	public void insertIgnitionPoint() {
+
+	}
+	public void insertVaporPressure() {
+
+	}
+	public void insertSG() {
+
+	}
+
+
+
+
+	public void insertTokkasoku() {
+		//tableForNoticeから、特化則の第一類、第二類、第三類に挿入する文字を
+		//作って、excelFormatに渡す。
+
+		String tokkasoku1 = "該当なし";
+		String tokkasoku2 = "該当なし";
+		String tokkasoku3 = "該当なし";
+
+		for (StructSolDb line : resultDb) {
+			if(line.tokkasokuKubun.equals("第一類物質")) {
+				if(tokkasoku1.equals("該当なし")) {
+					tokkasoku1 = line.sdsDisplayName;
+				}else {
+					tokkasoku1 = tokkasoku1 + ", " + line.sdsDisplayName;
+				}
+			}else if(line.tokkasokuKubun.equals("第二類物質")) {
+				if(tokkasoku2.equals("該当なし")) {
+					tokkasoku2 = line.sdsDisplayName;
+				}else {
+					tokkasoku2 = tokkasoku2 + ", " + line.sdsDisplayName;
+				}
+			}else if(line.tokkasokuKubun.equals("第三類物質")) {
+				if(tokkasoku3.equals("該当なし")) {
+					tokkasoku3 = line.sdsDisplayName;
+				}else {
+					tokkasoku3 = tokkasoku3 + ", " + line.sdsDisplayName;
+				}
+			}
+		}
+
+		//それぞれの文字列をexcelFormatに渡す
+		sdsFormat.insertInfo(tokkasoku1, "tokkasoku1");
+		sdsFormat.insertInfo(tokkasoku2, "tokkasoku2");
+		sdsFormat.insertInfo(tokkasoku3, "tokkasoku3");
+	}
+
+
+	public void insertYuukisoku() {
+
+        //有機則第一種が５％以上含有している場合は第一種、第二種が５％以上
+        //含有している場合は第二種、第三種が５％以上含有している場合は
+        //第三種とする
+
+		float total1 = 0;
+		float total2 = 0;
+		float total3 = 0;
+
+		String yuukisokuKubun = "該当なし";
+
+		for(StructSolDb line : resultDb) {
+			if(line.yuukisokuKubun.equals("第一種有機溶剤等")) {
+				total1 += line.ratio;
+			}else if(line.yuukisokuKubun.equals("第二種有機溶剤等")) {
+				total2 += line.ratio;
+			}else if(line.yuukisokuKubun.equals("第三種有機溶剤等")) {
+				total3 += line.ratio;
+			}
+		}
+
+		if(total1 >= 0.05) {
+			yuukisokuKubun = "第一種有機溶剤等";
+		}else if(total2 >= 0.05) {
+			yuukisokuKubun = "第二種有機溶剤等";
+		}else if(total3 >= 0.05) {
+			yuukisokuKubun = "第三種有機溶剤等";
+		}
+
+		sdsFormat.insertInfo(yuukisokuKubun, "yuukisoku");
+	}
+
+
+	public void insertLabelDisplay(List<StructTableForLabel> tableForLabel) {
+
+        //名称を表示する物質 tableForLabelのStructTableForLabel.isDisplay
+        //がtrueのものを挿入する。
+
+		String labelDisplay = "該当なし";
+
+		for(StructTableForLabel line : tableForLabel) {
+			if(line.isDisplay) {
+				if(labelDisplay.equals("該当なし")) {
+					labelDisplay = line.component;
+				}else {
+					labelDisplay = labelDisplay + ", " + line.component;
+				}
+			}
+		}
+		sdsFormat.insertInfo(labelDisplay, "labelDisplay");
+	}
+
+
+	public void insertSdsNotification() {
+
+		//ratioが、StructSolDb rouanMin以上の物質を挿入する
+
+		String sdsNotification = "該当なし";
+
+		for(StructSolDb line : resultDb) {
+			if((line.ratio * 100) >= line.rouanMin) {
+				if (sdsNotification.equals("該当なし")) {
+					sdsNotification = line.sdsDisplayName;
+				} else {
+					sdsNotification = sdsNotification + ", " + line.sdsDisplayName;
+				}
+			}
+		}
+		sdsFormat.insertInfo(sdsNotification, "sdsNotification");
+
+	}
+
+
+	public void insertPrtr() {
+
+		String prtr1 = "該当なし";
+		String prtr2 = "該当なし";
+		String prtrToku1 = "該当なし";
+		for(StructSolDb line : resultDb) {
+			if(line.prtrBunrui4.equals("第一種") &&
+				                            (line.ratio * 100) > 1.0) {
+				if(prtr1.equals("該当なし")) {
+					prtr1 = line.sdsDisplayName;
+				}else {
+					prtr1 = prtr1 + ", " + line.sdsDisplayName;
+				}
+			}else if(line.prtrBunrui4.equals("第二種") &&
+				                            (line.ratio * 100) > 1.0) {
+				if(prtr2.equals("該当なし")) {
+					prtr2 = line.sdsDisplayName;
+				}else {
+					prtr2 = prtr2 + ", " + line.sdsDisplayName;
+				}
+			}else if(line.prtrBunrui4.equals("特定第一種") &&
+				                             (line.ratio * 100) > 1.0) {
+				if(prtrToku1.equals("該当なし")) {
+					prtrToku1 = line.sdsDisplayName;
+				}else {
+					prtrToku1 = prtrToku1 + ", " + line.sdsDisplayName;
+				}
+			}
+		}
+		sdsFormat.insertInfo(prtr1, "prtr1");
+		sdsFormat.insertInfo(prtr2, "prtr2");
+		sdsFormat.insertInfo(prtrToku1, "prtrToku1");
+	}
+
+
+	public void insertKasinhouYuusen() {
+
+		String kasinhouYuusen = "該当なし";
+		for(StructSolDb line : resultDb) {
+			if(line.kasinhouType.equals("優先評価化学物質")) {
+				if(kasinhouYuusen.equals("該当なし")) {
+					kasinhouYuusen = line.sdsDisplayName;
+				}else {
+					kasinhouYuusen = kasinhouYuusen + ", " + line.sdsDisplayName;
+				}
+			}
+		}
+		sdsFormat.insertInfo(kasinhouYuusen, "kasinhouYuusen");
+	}
+
+
+
+
+	public void insertShoubouhou() {
+
+	}
+
+
+
 
 	public void insertComponent(List<StructTableForNotice> tableForNotice) {
 
-        //成分表を挿入して不要な行を削除する
+        //最後に成分表を挿入して不要な行を削除し、ファイルに出力
 
         try {
 			sdsFormat.insertTableOfComponent(tableForNotice);
@@ -65,5 +357,24 @@ public class ExcelWork {
         	System.out.println("excel出力ファイルが見つかりません");
         }
 	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 }

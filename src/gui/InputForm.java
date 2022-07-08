@@ -360,7 +360,7 @@ public class InputForm extends JFrame
 				getStructInputForm(structInputForm);
 				inputFrame.dispose(); //inputFrameを消滅する
 				Controller controller = new Controller(structInputForm);
-				controller.createComponent();
+				controller.start();
 			}
 		}else if(cmd.equals("ButtonCancel")){
 			System.exit(1);

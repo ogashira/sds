@@ -22,8 +22,10 @@ public interface SdsFormat {
     	return syou;
     }
 
+
+    public void insertInfo(String str, String item);
+
 	public void insertTableOfComponent(List<StructTableForNotice> tableForNotice)
 			                                     throws UnsupportedEncodingException;
-
 	public void outputExcel() throws FileNotFoundException, IOException;
 }
