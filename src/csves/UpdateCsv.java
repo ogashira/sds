@@ -14,13 +14,26 @@ public class UpdateCsv {
 
 
     public static void updateSolventDb(List<StructNite> multiStructNite){
+        
+        final String OS_NAME = System.getProperty("os.name").toLowerCase();
 
-        final String filePath = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/溶剤DB.csv";
+        String filePath = "";
+
+        if (OS_NAME.startsWith("linux")) {
+            filePath = "/mnt/public/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/溶剤DB.csv";
+        } else if (OS_NAME.startsWith("windows")) {
+            filePath = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/溶剤DB.csv";
+        } else if (OS_NAME.startsWith("mac")) {
+            filePath = "/Users/ogashira/documents/MyProgram/sds/masterData/溶剤DB.csv";
+        } else { 
+            filePath = "./溶剤DB.csv";
+        }
 
         final String encode = "UTF-8";
 
         SolventDb solventDb = new SolventDb();
         List<String[]> solventDbAll = solventDb.getSolventDbAll();
+
 
         //niteのﾃﾞｰﾀは％表示なので、溶剤DBに記入するときは100で割る
         for(StructNite niteLine : multiStructNite){

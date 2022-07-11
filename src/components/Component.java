@@ -48,6 +48,7 @@ public class Component {
         //仕掛品番の百分率
         float total = ps.getTotal(psPurpose);
         ps.getPsRate(psPurpose, total); //psPurposeの参照渡し
+        
 
         //原料分解表のﾃﾞｰﾀ
         GenryouBunkai genryouBunkai = new GenryouBunkai();
@@ -58,6 +59,7 @@ public class Component {
         Map<String, Float> dupliBunkai = genryouBunkai.
                                      getListGenryouBunkai(psPurpose);
 
+
         //dupliBunkaiの原料の溶剤DBを取得する
         SolventDb solDb = new SolventDb(dupliBunkai);
         List<String[]> solventDbData = solDb.getSolventDbData();
@@ -67,8 +69,20 @@ public class Component {
         CreateStruct createStruct = new CreateStruct();
         List<StructSolDb> listStructSol = createStruct.getListStructSol(
                                                     solventDbData, dupliBunkai);
+        
+
 
         return listStructSol;
+    }
+
+    private void displayData(List<String[]> data){
+
+        for(String[] line : data){
+            for(String str : line){
+                System.out.print(str + ",");
+            }
+            System.out.println();
+        }
     }
 
 
