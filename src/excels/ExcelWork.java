@@ -206,6 +206,7 @@ public class ExcelWork {
 		String tokkasoku3 = "該当なし";
 
 		for (StructSolDb line : resultDb) {
+
 			if(line.tokkasokuKubun.equals("第一類物質")) {
 				if(tokkasoku1.equals("該当なし")) {
 					tokkasoku1 = line.sdsDisplayName;

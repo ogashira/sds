@@ -33,11 +33,13 @@ public class DownLoadCsv {
             //分割回数に-1を指定すると、末尾の空文字を削除しない
             String line = br.readLine();
             while (line != null) {
+                line = line.replace("\"", "");
                 csvData.add(line.split(",", -1));
                 line = br.readLine();
             }
 
         } catch (Exception e) {
+            System.out.println("csv ダウンロード失敗 :" + file);
             e.printStackTrace();
         } finally {
             try {
@@ -62,6 +64,7 @@ public class DownLoadCsv {
             //watyuuDb = new String[][6];
             String line = br.readLine();
             while (line != null) {
+                line = line.replace("\"", "");
                 String[] array_line = line.split(",", -1);
                 for (String key : dupliBunkai.keySet()) {
                     if (array_line[0].equals(key)) {
@@ -72,6 +75,7 @@ public class DownLoadCsv {
             }
 
         } catch (Exception e) {
+            System.out.println("csv ダウンロード失敗 :" + file);
             e.printStackTrace();
         } finally {
             try {
@@ -80,6 +84,7 @@ public class DownLoadCsv {
                 e.printStackTrace();
             }
         }
+
         return csvData;
     }
 }

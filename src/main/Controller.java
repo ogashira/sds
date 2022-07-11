@@ -46,7 +46,6 @@ public class Controller{
         // 1 溶剤の重複は除いてある。tmbzが全部はいっている。
         listStructSol = component.getListStructSol();
 
-        //this.displayData(listStructSol);
 
         List<StructNite> multiStructNite = null;
         if(inputForm.isNiteScraping){  //scrapingする場合
@@ -149,20 +148,6 @@ public class Controller{
 
 
         excelWork.insertShoubouhou();
-
-
-        String str = "";
-        try{
-			int mybyte = str.getBytes("Shift_JIS").length;
-			System.out.println("文字数--------------------------");
-			System.out.println(mybyte);
-        }catch(UnsupportedEncodingException e) {
-        	System.out.println("エラーです！！！！！！！！！！");
-        }
-
-
-
-
 
 
 
@@ -275,11 +260,10 @@ public class Controller{
 
 	public void displayData(List<StructSolDb> myData) {
         System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-        System.out.println("resultDb");
+        System.out.println("listStructSol");
+        System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
         System.out.println();
-
         float total = 0;
-
         for(StructSolDb line : myData) {
             System.out.print(line.hinban + ",");
             System.out.print(line.ratio + ",");
@@ -317,8 +301,9 @@ public class Controller{
             System.out.print(line.prtrBunrui4 + ",");
             System.out.print(line.kasinhouType + ",");
             System.out.println();
-
             total += line.ratio;
+
         }
+        System.out.println(total);
     }
 }

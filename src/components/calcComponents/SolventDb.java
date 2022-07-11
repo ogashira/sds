@@ -34,6 +34,7 @@ Float> dupliBunkaiのｷｰで抽出した溶剤dbのﾃﾞｰﾀ。
         DownLoadCsv dlCsv = new DownLoadCsv(file, encode);
         //仕掛品原料の重複を除いた溶剤dBのﾃﾞｰﾀ
         solventDbData = dlCsv.getCsvData(this.dupliBunkai);
+
     }
 
 
@@ -44,7 +45,7 @@ Float> dupliBunkaiのｷｰで抽出した溶剤dbのﾃﾞｰﾀ。
         } else if (OS_NAME.startsWith("windows")) {
             file = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/溶剤DB.csv";
         } else if (OS_NAME.startsWith("mac")) {
-            file = "/Users/ogashira/documents/MyProgram/sdsJava/masterData/溶剤DB.csv";
+            file = "/Users/ogashira/documents/MyProgram/sds/masterData/溶剤DB.csv";
         } else { 
             file = "./溶剤DB.csv";
         }
@@ -54,14 +55,15 @@ Float> dupliBunkaiのｷｰで抽出した溶剤dbのﾃﾞｰﾀ。
         solventDbAll = dlCsv.getCsvData();
     }
 
+
+
+
     public List<String[]> getSolventDbData() {
-        
         return solventDbData;
     }
 
 
     public List<String[]> getSolventDbAll() {
-
         return solventDbAll;
     }
 
