@@ -1,5 +1,4 @@
 package main;
-import java.io.UnsupportedEncodingException;
 import java.util.List;
 
 import components.Component;
@@ -11,6 +10,7 @@ import structures.StructPhysicalData;
 import structures.StructSolDb;
 import structures.StructTableForLabel;
 import structures.StructTableForNotice;
+import structures.StructUnInfo;
 
 
 public class Controller{
@@ -24,6 +24,8 @@ public class Controller{
     private List<StructTableForLabel> tableForLabel;
     private List<StructTableForNotice> tableForNotice;
 	private List<StructPhysicalData> listPhysicalData;
+	private StructUnInfo unInfo; //空のuninfoをinsertExcelに渡す
+
     public Controller(StructInputForm inputForm) {
     	this.inputForm = inputForm;
         hinban = inputForm.hinban;
@@ -110,13 +112,7 @@ public class Controller{
         excelWork.insertAcgih();
         excelWork.insertNiSsanEi();
         excelWork.insertCondition();
-        excelWork.insertColor();
-        excelWork.insertBoilPoint();
-        excelWork.insertUpperLimit();
-        excelWork.insertLowerLimit();
-        excelWork.insertFlashPoint();
-        excelWork.insertIgnitionPoint();
-        excelWork.insertVaporPressure();
+        excelWork.insertPhysicalData(listPhysicalData);
         excelWork.insertSG();
 
 
@@ -145,6 +141,12 @@ public class Controller{
 
         //化審法 優先評価化学物質をexcelformatに挿入する
         excelWork.insertKasinhouYuusen();
+
+		//unInfo(null)を渡して国連情報を挿入する
+        //単体ならinputFormの情報、単体でなければ計算する。
+        unInfo = new StructUnInfo();
+        excelWork.insertUnInfo(unInfo, listPhysicalData);
+
 
 
         excelWork.insertShoubouhou();

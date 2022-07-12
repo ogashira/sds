@@ -68,6 +68,14 @@ public class IppanJap implements SdsFormat {
 	private final int[] VAPOR_PRESSURE = {267, 9, 0};
 	//密度/相対密度
 	private final int[] SG = {268, 9, 0};
+	//国連番号
+	private final int[] UN_NO = {337, 9, 0};
+	//品名（国連輸送名）
+	private final int[] UN_NAME = {338, 9, 0};
+	//国連分類
+	private final int[] UN_CLASS = {339, 9, 0};
+	//容器等級
+	private final int[] UN_YOUKI = {340, 9, 0};
 	//特化則の挿入行
 	private final int[] TOKKASOKU1 = {360, 10, 77};
 	private final int[] TOKKASOKU2 = {362, 10, 77};
@@ -167,6 +175,10 @@ public class IppanJap implements SdsFormat {
 		case "ignitionPoint"  :insertCell = IGNITION_POINT  ;break;
 		case "vaporPressure"  :insertCell = VAPOR_PRESSURE  ;break;
 		case "SG"             :insertCell = SG              ;break;
+		case "unNo"           :insertCell = UN_NO           ;break;
+		case "unName"         :insertCell = UN_NAME         ;break;
+		case "unClass"        :insertCell = UN_CLASS        ;break;
+		case "unYouki"        :insertCell = UN_YOUKI        ;break;
 		case "tokkasoku1"     :insertCell = TOKKASOKU1      ;break;
 		case "tokkasoku2"     :insertCell = TOKKASOKU2      ;break;
 		case "tokkasoku3"     :insertCell = TOKKASOKU3      ;break;
@@ -336,14 +348,19 @@ public class IppanJap implements SdsFormat {
 	@Override
     public void outputExcel() throws FileNotFoundException, IOException {
         String outPath = null;
+        String hinban = inputForm.hinban;
+
         if (OS_NAME.startsWith("linux")) {
-            outPath = "/mnt/public/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/output/sdsOut.xlsx";
+            outPath = "/mnt/public/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/output/"
+            		                                              + hinban + ".xlsx";
         } else if (OS_NAME.startsWith("windows")) {
-            outPath = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/output/sdsOut.xlsx";
+            outPath = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/"
+            		                                  + "output/" + hinban + ".xlsx";
         } else if (OS_NAME.startsWith("mac")) {
-            outPath = "/Users/ogashira/documents/MyProgram/sds/masterData/output/sdsOut.xlsx";
+            outPath = "/Users/ogashira/documents/MyProgram/sds/masterData/output/"
+            		                                              + hinban + ".xlsx";
         } else {
-            outPath = "./sdsOut.xlsx";
+            outPath = "./" + hinban + ".xlsx";
         }
 
 		//出力用のｽﾄﾘｰﾑを用意

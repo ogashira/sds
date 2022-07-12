@@ -13,9 +13,11 @@ import excels.formats.IppanJap;
 //import excels.formats.YuseiJap;
 import interfaces.SdsFormat;
 import structures.StructInputForm;
+import structures.StructPhysicalData;
 import structures.StructSolDb;
 import structures.StructTableForLabel;
 import structures.StructTableForNotice;
+import structures.StructUnInfo;
 
 public class ExcelWork {
 
@@ -167,30 +169,124 @@ public class ExcelWork {
 	}
 
 	public void insertCondition() {
+		/*
+		 * 物理的状態と色を求めて、insertInfoに送る
+		 * 塗料外観の文字列中に"液体"が含まれていれば、状態は液体で、色は
+		 * 塗料外観から"液体"を抜いた文字列。
+		 * 品番の文字列中に"-MT-"が含まれていれば、状態は"固体(ﾍﾟｰｽﾄ状)"で、
+		 * 色は"銀色"
+		 */
+		String condition = "";
+		String color = "";
+		String paintAppe = inputForm.paintAppe;
+		if(paintAppe.contains("液体")) {
+			condition = "液体";
+			color = paintAppe.replace("液体", "");
+		}else if(inputForm.hinban.contains("-MT-")) {
+			condition = "固体(ﾍﾟｰｽﾄ状)";
+			color = "銀色";
+		}
 
+		sdsFormat.insertInfo(condition, "condition");
+		sdsFormat.insertInfo(color, "color");
 	}
-	public void insertColor() {
 
-	}
-	public void insertBoilPoint() {
 
-	}
-	public void insertUpperLimit() {
 
-	}
-	public void insertLowerLimit() {
 
-	}
-	public void insertFlashPoint() {
+	public void insertPhysicalData(List<StructPhysicalData> listPhysicalData) {
+		String boilPoint = "";
+		String expLowerLimit = "";
+		String expUpperLimit = "";
+		String flashPoint = "";
+		String ignitionPoint = "";
+		String vaporPressure = "";
 
+		for(StructPhysicalData line : listPhysicalData) {
+			if(line.item.equals("沸点")) {
+				if(line.value == 9999) {
+					boilPoint = "ﾃﾞｰﾀなし";
+				}else {
+					boilPoint = line.value + "℃";
+				}
+			}else if(line.item.equals("爆発限界上限値")) {
+				if(line.value == -9999) {
+					expUpperLimit = "ﾃﾞｰﾀなし";
+				}else {
+					expUpperLimit = line.value + "%";
+				}
+			}else if(line.item.equals("爆発限界下限値")) {
+				if(line.value == 9999) {
+					expLowerLimit = "ﾃﾞｰﾀなし";
+				}else {
+					expLowerLimit = line.value + "%";
+				}
+			}else if(line.item.equals("引火点")) {
+				if(line.value == 9999) {
+					flashPoint = "ﾃﾞｰﾀなし";
+				}else {
+					flashPoint = line.value + "℃";
+				}
+			}else if(line.item.equals("発火点")) {
+				if(line.value == 9999) {
+					ignitionPoint = "ﾃﾞｰﾀなし";
+				}else {
+					ignitionPoint = line.value + "℃";
+				}
+			}else if(line.item.equals("蒸気圧")) {
+				if(line.value == 9999) {
+					vaporPressure = "ﾃﾞｰﾀなし";
+				}else {
+					vaporPressure = line.value + "kPa(20℃)";
+				}
+			}
+		}
+		sdsFormat.insertInfo(boilPoint, "boilPoint");
+		sdsFormat.insertInfo(expLowerLimit, "lowerLimit");
+		sdsFormat.insertInfo(expUpperLimit, "upperLimit");
+		sdsFormat.insertInfo(flashPoint, "flashPoint");
+		sdsFormat.insertInfo(ignitionPoint, "ignitionPoint");
+		sdsFormat.insertInfo(vaporPressure, "vaporPressure");
 	}
-	public void insertIgnitionPoint() {
 
-	}
-	public void insertVaporPressure() {
 
-	}
+
 	public void insertSG() {
+		String SG = inputForm.SG;
+		sdsFormat.insertInfo(SG, "SG");
+	}
+
+
+	public void insertUnInfo(StructUnInfo unInfo,
+			                List<StructPhysicalData> listPhysicalData) {
+		float flashPoint = 9999;
+		if(inputForm.singleMixture == "Single") {
+			unInfo.unNo = inputForm.ghsNo;
+			unInfo.unName = inputForm.ghsName;
+			unInfo.unClass = inputForm.ghsBunrui;
+			unInfo.unYouki = inputForm.ghsYouki;
+		}else {
+			unInfo.unNo = "1263";
+			unInfo.unName = "ﾍﾟｲﾝﾄ";
+			unInfo.unClass = "ｸﾗｽ3";
+			for(StructPhysicalData line : listPhysicalData) {
+				if(line.item == "引火点") {
+					flashPoint = line.value;
+					break;
+				}
+			}
+			if(flashPoint < 23) {
+				unInfo.unYouki = "2";
+			}else if (flashPoint >= 23 & flashPoint <= 60.5) {
+				unInfo.unYouki = "3";
+			}else {
+				unInfo.unYouki = "非危険物";
+			}
+		}
+		sdsFormat.insertInfo(unInfo.unNo, "unNo");
+		sdsFormat.insertInfo(unInfo.unName, "unName");
+		sdsFormat.insertInfo(unInfo.unClass, "unClass");
+		sdsFormat.insertInfo(unInfo.unYouki, "unYouki");
 
 	}
 

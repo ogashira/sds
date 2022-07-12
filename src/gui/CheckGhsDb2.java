@@ -37,6 +37,12 @@ class CheckGhsDb2 {
 
 
     String[] getExistData(String hinban) {
+    	/*
+    	 * SDS表示名、比重、塗料外観をinputFormに表示させる。
+    	 * 国連ｸﾗｽ、国連番号などは、実際は使っていない。
+    	 * これらは、引火点などから計算して求める。また、
+    	 * 単体の場合はUserが入力する。
+    	 */
     	String[] existData = new String[8];
         for (String[] line : ghsDb2) {
             if( line[0].equals(hinban)) {
