@@ -23,6 +23,8 @@ public interface SdsFormat {
     }
 
 
+    public void insertHeader();
+
     public void insertInfo(String str, String item);
 
 	public void insertTableOfComponent(List<StructTableForNotice> tableForNotice)

@@ -102,6 +102,7 @@ public class Controller{
         ExcelWork excelWork = new ExcelWork(inputForm, resultDb);
         excelWork.instanceExcel();
 
+        excelWork.insertHeader();
         excelWork.insertDate();
         excelWork.insertHinmei();
         excelWork.insertTantou();
