@@ -6,10 +6,12 @@ import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.util.List;
 
+import org.apache.poi.hssf.usermodel.HSSFFooter;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellValue;
 import org.apache.poi.ss.usermodel.CreationHelper;
 import org.apache.poi.ss.usermodel.FormulaEvaluator;
+import org.apache.poi.ss.usermodel.Header;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -36,72 +38,74 @@ public class IppanJap implements SdsFormat {
 	private final int[] TANTOU = {11, 9, 0};
 	//推奨用途
 	private final int[] YOUTO = {15, 9, 0};
+	//国/地域情報
+	private final int[] TIIKI_INFO = {117, 6, 0};
 	//単一化学物質・混合物の区別
-	private final int[] IS_SINGLE = {113, 7, 0};
+	private final int[] IS_SINGLE = {121, 7, 0};
 	//製品名２
-	private final int[] HINMEI2 = {114, 3, 0};
+	private final int[] HINMEI2 = {122, 3, 0};
 	//管理濃度
-	private final int[] KANRI_NOUDO = {232, 7, 0};
+	private final int[] KANRI_NOUDO = {240, 7, 0};
 	//ACGIH
-	private final int[] ACGIH = {234, 7, 0};
+	private final int[] ACGIH = {242, 7, 0};
 	//ACGIH 要素~より類推
-	private final int[] ACGIH_YOUSO = {234, 9, 79};
+	private final int[] ACGIH_YOUSO = {242, 9, 79};
 	//日本産業衛生学会
-	private final int[] NISSANEI = {235, 7, 0};
+	private final int[] NISSANEI = {243, 7, 0};
 	//日本産業衛生学会 要素　～より類推
-	private final int[] NISSANEI_YOUSO = {235, 9, 79};
+	private final int[] NISSANEI_YOUSO = {243, 9, 79};
 	//物理的状態
-	private final int[] CONDITION = {250, 9, 0};
+	private final int[] CONDITION = {258, 9, 0};
 	//色
-	private final int[] COLOR = {251, 9, 0};
+	private final int[] COLOR = {259, 9, 0};
 	//沸点または初留点
-	private final int[] BOIL_POINT = {254, 9, 0};
+	private final int[] BOIL_POINT = {262, 9, 0};
 	//爆発限界上限
-	private final int[] UPPER_LIMIT = {257, 9, 0};
+	private final int[] UPPER_LIMIT = {265, 9, 0};
 	//爆発限界下限
-	private final int[] LOWER_LIMIT = {258, 9, 0};
+	private final int[] LOWER_LIMIT = {266, 9, 0};
 	//引火点
-	private final int[] FLASH_POINT = {259, 9, 0};
+	private final int[] FLASH_POINT = {267, 9, 0};
 	//自然発火点
-	private final int[] IGNITION_POINT = {260, 9, 0};
+	private final int[] IGNITION_POINT = {268, 9, 0};
 	//蒸気圧
-	private final int[] VAPOR_PRESSURE = {267, 9, 0};
+	private final int[] VAPOR_PRESSURE = {275, 9, 0};
 	//密度/相対密度
-	private final int[] SG = {268, 9, 0};
+	private final int[] SG = {276, 9, 0};
 	//国連番号
-	private final int[] UN_NO = {337, 9, 0};
+	private final int[] UN_NO = {345, 9, 0};
 	//品名（国連輸送名）
-	private final int[] UN_NAME = {338, 9, 0};
+	private final int[] UN_NAME = {346, 9, 0};
 	//国連分類
-	private final int[] UN_CLASS = {339, 9, 0};
+	private final int[] UN_CLASS = {347, 9, 0};
 	//容器等級
-	private final int[] UN_YOUKI = {340, 9, 0};
+	private final int[] UN_YOUKI = {348, 9, 0};
 	//特化則の挿入行
-	private final int[] TOKKASOKU1 = {360, 10, 77};
-	private final int[] TOKKASOKU2 = {362, 10, 77};
-	private final int[] TOKKASOKU3 = {364, 10, 77};
+	private final int[] TOKKASOKU1 = {368, 10, 77};
+	private final int[] TOKKASOKU2 = {370, 10, 77};
+	private final int[] TOKKASOKU3 = {372, 10, 77};
 	//有機則の挿入行
-	private final int[] YUUKISOKU = {366, 10, 77};
+	private final int[] YUUKISOKU = {374, 10, 77};
 	//名称等を表示すべき有害物の行
-	private final int[] LABEL_DISPLAY = {368, 10, 77};
+	private final int[] LABEL_DISPLAY = {376, 10, 77};
 	//名称等を通知すべき有害物
-	private final int[] SDS_NOTIFICATION = {370, 10, 77};
+	private final int[] SDS_NOTIFICATION = {378, 10, 77};
 	//第一種特定化学物質prtrの行
-	private final int[] PRTR1 = {373, 10, 77};
+	private final int[] PRTR1 = {381, 10, 77};
 	//第二種特定化学物質prtrの行
-	private final int[] PRTR2 = {375, 10, 77};
+	private final int[] PRTR2 = {383, 10, 77};
 	//特定第一種特定化学物質prtrの行
-	private final int[] PRTR_TOKU1 = {377, 10, 77};
+	private final int[] PRTR_TOKU1 = {385, 10, 77};
 	//化審法優先評価化学物質の行
-	private final int[] KASINHOU_YUUSEN = {380, 10, 77};
+	private final int[] KASINHOU_YUUSEN = {388, 10, 77};
 	//消防法
-	private final int[] SHOUBOUHOU = {382, 9, 0};
+	private final int[] SHOUBOUHOU = {390, 9, 0};
 
 
 
 	//成分表の最初と最後の行
-	private final int TABLE_FOR_NOTICE_STT_ROW = 119;
-	private final int TABLE_FOR_NOTICE_END_ROW = 139;
+	private final int TABLE_FOR_NOTICE_STT_ROW = 127;
+	private final int TABLE_FOR_NOTICE_END_ROW = 147;
 
 	//成分表列の最大ﾊﾞｲﾄ数MSｺﾞｼｯｸでﾌｫﾝﾄｻｲｽﾞ10の場合
 	private final int MAX_COMPONENT = 28;
@@ -137,6 +141,13 @@ public class IppanJap implements SdsFormat {
 	}
 
 
+	@Override
+	public void insertHeader() {
+		Header header = sh.getHeader();
+		String page = HSSFFooter.page() + "/" + HSSFFooter.numPages();
+		header.setRight(inputForm.displayName + " : " + page);
+
+	}
 
 
 
@@ -159,6 +170,7 @@ public class IppanJap implements SdsFormat {
 		case "hinmei"         :insertCell = HINMEI          ;break;
 		case "tantou"         :insertCell = TANTOU          ;break;
 		case "youto"          :insertCell = YOUTO           ;break;
+		case "tiikiInfo"      :insertCell = TIIKI_INFO      ;break;
 		case "isSingle"       :insertCell = IS_SINGLE       ;break;
 		case "hinmei2"        :insertCell = HINMEI2         ;break;
 		case "kanriNoudo"     :insertCell = KANRI_NOUDO     ;break;

@@ -9,6 +9,7 @@ import java.util.List;
 
 //import excels.formats.BpoJap;
 import excels.formats.IppanJap;
+import excels.formats.YuseiJap;
 //import excels.formats.MetalJap;
 //import excels.formats.YuseiJap;
 import interfaces.SdsFormat;
@@ -40,7 +41,7 @@ public class ExcelWork {
 				sdsFormat = new IppanJap(inputForm);
 				break;
         	case "Yusei":
-//				sdsFormat = new YuseiJap(inputForm);
+				sdsFormat = new YuseiJap(inputForm);
 				break;
         	case "Metal":
 //				sdsFormat = new MetalJap(inputForm);
@@ -54,6 +55,11 @@ public class ExcelWork {
         }catch(IOException e) {
         	System.out.println("Formatﾌｧｲﾙにｱｸｾｽできません");
         }
+	}
+
+
+	public void insertHeader() {
+		sdsFormat.insertHeader();
 	}
 
 	public void insertDate() {
