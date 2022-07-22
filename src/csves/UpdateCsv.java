@@ -1,6 +1,11 @@
 package csves;
 
 import java.util.List;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.Properties;
 
 import components.calcComponents.SolventDb;
 import structures.StructNite;
@@ -12,22 +17,53 @@ import structures.StructNite;
 public class UpdateCsv {
 
 
+    final String OS_NAME = System.getProperty("os.name").toLowerCase();
+    private final String PROPERTY_PATH_LINUX = "/mnt/c/sdsJava/sds/masterData/"
+                                                            + "sds.properties"; 
+    private final String PROPERTY_PATH_WIN = "C:/sdsJava/sds/masterData/"
+                                                            + "sds.properties"; 
+    private final String PROPERTY_PATH_MAC = "/Users/ogashira/Documents/"
+                                   + "MyProgram/sds/masterData/sds.properties"; 
+    private final String PROPERTY_PATH_SONOTA = "./sds.properties"; 
+
+
 
     public static void updateSolventDb(List<StructNite> multiStructNite){
         
-        final String OS_NAME = System.getProperty("os.name").toLowerCase();
 
         String filePath = "";
-
+        //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
+        Properties pr = new Properties();
+        String prPath = null;
+        String property = null;
         if (OS_NAME.startsWith("linux")) {
-            filePath = "/mnt/public/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/溶剤DB.csv";
+        	prPath = PROPERTY_PATH_LINUX;
+            property = "solDbLinux";
         } else if (OS_NAME.startsWith("windows")) {
-            filePath = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/溶剤DB.csv";
+        	prPath = PROPERTY_PATH_WIN;
+            property = "solDbWin";
         } else if (OS_NAME.startsWith("mac")) {
-            filePath = "/Users/ogashira/documents/MyProgram/sds/masterData/溶剤DB.csv";
-        } else { 
-            filePath = "./溶剤DB.csv";
+        	prPath = PROPERTY_PATH_MAC;
+            property = "solDbMac";
+        } else {
+        	prPath = PROPERTY_PATH_SONOTA;
+            property = "solDbSonota";
         }
+
+
+    	try {
+    		InputStream is = new FileInputStream(prPath);
+    		InputStreamReader isr = new InputStreamReader(is, "UTF-8");
+    		pr.load(isr);
+            is.close();
+    	}catch(IOException e) {
+    		System.out.println("UpdateCsvの溶剤DB読み込みでエラーです");
+    		e.printStackTrace();
+    	}
+
+        //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
+    	filePath = pr.getProperty(property);
+
 
         final String encode = "UTF-8";
 

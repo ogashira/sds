@@ -1,6 +1,11 @@
 package gui;
 
 import java.util.List;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.Properties;
 
 import csves.DownLoadCsv;
 
@@ -11,20 +16,49 @@ class CheckGhsDb2 {
     private String file;
     private String encode;
     private final String OS_NAME = System.getProperty("os.name").toLowerCase();
+    private final String PROPERTY_PATH_LINUX = "/mnt/c/sdsJava/sds/masterData/"
+                                                            + "sds.properties"; 
+    private final String PROPERTY_PATH_WIN = "C:/sdsJava/sds/masterData/"
+                                                            + "sds.properties"; 
+    private final String PROPERTY_PATH_MAC = "/Users/ogashira/Documents/"
+                                   + "MyProgram/sds/masterData/sds.properties"; 
+    private final String PROPERTY_PATH_SONOTA = "./sds.properties"; 
+
+
+
 
     CheckGhsDb2(){
+        //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
+        Properties pr = new Properties();
+        String prPath = null;
+        String property = null;
         if (OS_NAME.startsWith("linux")) {
-            file = "/mnt/public/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/ghs_db関連/ghs_db_2.csv";
-
+        	prPath = PROPERTY_PATH_LINUX;
+            property = "ghsDb2Linux";
         } else if (OS_NAME.startsWith("windows")) {
-            file = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/ghs_db関連/ghs_db_2.csv";
-
+        	prPath = PROPERTY_PATH_WIN;
+            property = "ghsDb2Win";
         } else if (OS_NAME.startsWith("mac")) {
-            file = "/Users/ogashira/Documents/MyProgram/sds/masterData/ghs_db_2.csv";
-
+        	prPath = PROPERTY_PATH_MAC;
+            property = "ghsDb2Mac";
         } else {
-            file = "./ghs_db_2.csv";
+        	prPath = PROPERTY_PATH_SONOTA;
+            property = "ghsDb2Sonota";
         }
+
+
+    	try {
+    		InputStream is = new FileInputStream(prPath);
+    		InputStreamReader isr = new InputStreamReader(is, "UTF-8");
+    		pr.load(isr);
+            is.close();
+    	}catch(IOException e) {
+    		System.out.println("ghs_db_2の読み込みでエラーです");
+    		e.printStackTrace();
+    	}
+
+        //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
+    	file = pr.getProperty(property);
         encode = "utf-8";
         DownLoadCsv dlCsv = new DownLoadCsv(file, encode);
         ghsDb2 = dlCsv.getCsvData();

@@ -1,9 +1,15 @@
 package components.calcComponents;
 
-import java.util.List;
 
 import csves.DownLoadCsv;
 import structures.StructPhysicalData;
+
+import java.util.List;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.Properties;
 
 
 public class MeasuredFlashPoint {
@@ -11,6 +17,13 @@ public class MeasuredFlashPoint {
     private List<String[]> measuredFlashPointData;
     private String sikakariHb;
     private final String OS_NAME = System.getProperty("os.name").toLowerCase();
+    private final String PROPERTY_PATH_LINUX = "/mnt/c/sdsJava/sds/masterData/"
+                                                            + "sds.properties"; 
+    private final String PROPERTY_PATH_WIN = "C:/sdsJava/sds/masterData/"
+                                                            + "sds.properties"; 
+    private final String PROPERTY_PATH_MAC = "/Users/ogashira/Documents/"
+                                   + "MyProgram/sds/masterData/sds.properties"; 
+    private final String PROPERTY_PATH_SONOTA = "./sds.properties"; 
 
 
     public MeasuredFlashPoint(String hinban){
@@ -21,17 +34,39 @@ public class MeasuredFlashPoint {
         Sikakari sikakari = new Sikakari(hinban);
         sikakariHb = sikakari.getSikakariHb();
 
-
+        //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
+        Properties pr = new Properties();
+        String prPath = null;
+        String property = null;
         if (OS_NAME.startsWith("linux")) {
-            file = "/mnt/public/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/flashpoint.csv";
+        	prPath = PROPERTY_PATH_LINUX;
+            property = "flashPointLinux";
         } else if (OS_NAME.startsWith("windows")) {
-            file = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/flashpoint.csv";
+        	prPath = PROPERTY_PATH_WIN;
+            property = "flashPointWin";
         } else if (OS_NAME.startsWith("mac")) {
-            file = "/Users/ogashira/documents/MyProgram/sds/masterData/flashpoint.csv";
+        	prPath = PROPERTY_PATH_MAC;
+            property = "flashPointMac";
         } else {
-            file = "./flashpoint.csv";
+        	prPath = PROPERTY_PATH_SONOTA;
+            property = "flashPointSonota";
         }
+
+
+    	try {
+    		InputStream is = new FileInputStream(prPath);
+    		InputStreamReader isr = new InputStreamReader(is, "UTF-8");
+    		pr.load(isr);
+            is.close();
+    	}catch(IOException e) {
+    		System.out.println("flashpoint.csv読み込みでエラーです");
+    		e.printStackTrace();
+    	}
+
+        //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
+    	file = pr.getProperty(property);
         encode = "shift-JIS";
+
         DownLoadCsv dlCsv = new DownLoadCsv(file, encode);
         measuredFlashPointData = dlCsv.getCsvData();
     }
