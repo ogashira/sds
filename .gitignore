@@ -2,4 +2,4 @@
 jar/
 masterData/
 *.csv
-*.sh
+*.properties

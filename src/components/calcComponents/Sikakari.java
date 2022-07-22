@@ -12,17 +12,48 @@ public class Sikakari {
     private String hinban;
     private String sikakariHb;
     private final String OS_NAME = System.getProperty("os.name").toLowerCase();
+    private final String PROPERTY_PATH_LINUX = "/mnt/c/sdsJava/sds/masterData/"
+                                                            + "sds.properties"; 
+    private final String PROPERTY_PATH_WIN = "C:/sdsJava/sds/masterData/"
+                                                            + "sds.properties"; 
+    private final String PROPERTY_PATH_MAC = "/Users/ogashira/Documents/"
+                                   + "MyProgram/sds/masterData/sds.properties"; 
+    private final String PROPERTY_PATH_SONOTA = "./sds.properties"; 
+
+
 
     public Sikakari(String hinban){
+        //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
+        Properties pr = new Properties();
+        String prPath = null;
+        String property = null;
         if (OS_NAME.startsWith("linux")) {
-            file = "/mnt/public/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/仕掛品表.csv";
+        	prPath = PROPERTY_PATH_LINUX;
+            property = "sikakariLinux";
         } else if (OS_NAME.startsWith("windows")) {
-            file = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/仕掛品表.csv";
+        	prPath = PROPERTY_PATH_WIN;
+            property = "sikakariWin";
         } else if (OS_NAME.startsWith("mac")) {
-            file = "/Users/ogashira/documents/MyProgram/sds/masterData/仕掛品表.csv";
+        	prPath = PROPERTY_PATH_MAC;
+            property = "sikakariMac";
         } else {
-            file = "./仕掛品表.csv";
+        	prPath = PROPERTY_PATH_SONOTA;
+            property = "sikakariSonota";
         }
+
+
+    	try {
+    		InputStream is = new FileInputStream(prPath);
+    		InputStreamReader isr = new InputStreamReader(is, "UTF-8");
+    		pr.load(isr);
+            is.close();
+    	}catch(IOException e) {
+    		System.out.println("仕掛品表読み込みでエラーです");
+    		e.printStackTrace();
+    	}
+
+        //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
+    	file = pr.getProperty(property);
         encode = "shift-JIS";
         this.hinban = hinban;
         DownLoadCsv dlCsv = new DownLoadCsv(file, encode);
