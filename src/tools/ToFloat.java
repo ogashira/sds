@@ -5,11 +5,11 @@ import java.text.Normalizer;
 
 public class ToFloat{
 
-    public static float getToFloat(String str){
+    public static float getToFloat(String str) throws NumberFormatException{
         str = Normalizer.normalize(str, Normalizer.Form.NFKC);
         str = str.replaceAll("．", ".");
         str = str.replaceAll("([^0-9.])", "");
-        float floatPercent = Float.parseFloat(str);
+		float floatPercent = Float.parseFloat(str);
 
         return floatPercent;
     }

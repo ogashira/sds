@@ -1,13 +1,9 @@
 package gui;
 
 import java.util.List;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.Properties;
 
 import csves.DownLoadCsv;
+import csves.GetPath;
 
 class CheckGhsDb2 {
 
@@ -15,50 +11,13 @@ class CheckGhsDb2 {
     private List<String[]> ghsDb2;
     private String file;
     private String encode;
-    private final String OS_NAME = System.getProperty("os.name").toLowerCase();
-    private final String PROPERTY_PATH_LINUX = "/mnt/c/sdsJava/sds/masterData/"
-                                                            + "sds.properties"; 
-    private final String PROPERTY_PATH_WIN = "C:/sdsJava/sds/masterData/"
-                                                            + "sds.properties"; 
-    private final String PROPERTY_PATH_MAC = "/Users/ogashira/Documents/"
-                                   + "MyProgram/sds/masterData/sds.properties"; 
-    private final String PROPERTY_PATH_SONOTA = "./sds.properties"; 
 
 
 
 
     CheckGhsDb2(){
         //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
-        Properties pr = new Properties();
-        String prPath = null;
-        String property = null;
-        if (OS_NAME.startsWith("linux")) {
-        	prPath = PROPERTY_PATH_LINUX;
-            property = "ghsDb2Linux";
-        } else if (OS_NAME.startsWith("windows")) {
-        	prPath = PROPERTY_PATH_WIN;
-            property = "ghsDb2Win";
-        } else if (OS_NAME.startsWith("mac")) {
-        	prPath = PROPERTY_PATH_MAC;
-            property = "ghsDb2Mac";
-        } else {
-        	prPath = PROPERTY_PATH_SONOTA;
-            property = "ghsDb2Sonota";
-        }
-
-
-    	try {
-    		InputStream is = new FileInputStream(prPath);
-    		InputStreamReader isr = new InputStreamReader(is, "UTF-8");
-    		pr.load(isr);
-            is.close();
-    	}catch(IOException e) {
-    		System.out.println("ghs_db_2の読み込みでエラーです");
-    		e.printStackTrace();
-    	}
-
-        //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
-    	file = pr.getProperty(property);
+    	file = GetPath.getPath("ghsDb2");
         encode = "utf-8";
         DownLoadCsv dlCsv = new DownLoadCsv(file, encode);
         ghsDb2 = dlCsv.getCsvData();

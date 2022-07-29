@@ -29,4 +29,5 @@ public class StructNite{
     public float ratio;
     public String sdsDisplayName;
     public String update;
+    public boolean isSuccess;
 }

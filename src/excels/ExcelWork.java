@@ -9,6 +9,7 @@ import java.util.List;
 
 //import excels.formats.BpoJap;
 import excels.formats.IppanJap;
+import excels.formats.MetalJap;
 import excels.formats.YuseiJap;
 //import excels.formats.MetalJap;
 //import excels.formats.YuseiJap;
@@ -44,7 +45,7 @@ public class ExcelWork {
 				sdsFormat = new YuseiJap(inputForm);
 				break;
         	case "Metal":
-//				sdsFormat = new MetalJap(inputForm);
+				sdsFormat = new MetalJap(inputForm);
 				break;
         	case "Bpo":
 //				sdsFormat = new BpoJap(inputForm);

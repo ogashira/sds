@@ -48,7 +48,7 @@ public class Component {
         //仕掛品番の百分率
         float total = ps.getTotal(psPurpose);
         ps.getPsRate(psPurpose, total); //psPurposeの参照渡し
-        
+
 
         //原料分解表のﾃﾞｰﾀ
         GenryouBunkai genryouBunkai = new GenryouBunkai();
@@ -69,7 +69,7 @@ public class Component {
         CreateStruct createStruct = new CreateStruct();
         List<StructSolDb> listStructSol = createStruct.getListStructSol(
                                                     solventDbData, dupliBunkai);
-        
+
 
 
         return listStructSol;
@@ -170,35 +170,83 @@ public class Component {
             List<StructSolDb> listStructSol, List<StructNite> multiStructNite){
 
         //ListStructSolのﾃﾞｰﾀを最新のniteﾃﾞｰﾀで更新する。
+    	//ｽｸﾚｲﾋﾟﾝｸﾞに成功した原料のみ行うisSuccess==trueの場合のみ
 
         for(StructNite nite : multiStructNite){
-            for(StructSolDb solDb : listStructSol){
-                if(nite.casNo.equals(solDb.casNo) /*&& solDb.ratio > 0*/){
-                    solDb.rouanMin             = nite.rangeOfNotification;
-                    solDb.prtr                 = nite.prtrNo4;
-                    solDb.niSsanEi             = nite.niSsanEiPpm;
-                    solDb.rouanTuuti           = nite.aneihouNo;
-                    solDb.kasinhouNo           = nite.kasinhouNo;
-                    solDb.kasinhouType         = nite.kasinhouType;
-                    solDb.prtrNo5              = nite.prtrNo5;
-                    solDb.prtrBunrui4          = nite.prtrBunrui4;
-                    solDb.prtrBunrui5          = nite.prtrBunrui5;
-                    solDb.tokkasokuKubun       = nite.tokkasokuKubun;
-                    solDb.tokkasokuNo          = nite.tokkasokuNo;
-                    solDb.tokkasokuTargetRange = nite.tokkasokuTargetRange;
-                    solDb.kanriNoudo           = nite.kanriNoudo;
-                    solDb.displayMin           = nite.rangeOfDisplay;
-                    solDb.yuukisokuKubun       = nite.yuukisokuKubun;
-                    solDb.yuukisokuNo          = nite.yuukisokuNo;
-                    solDb.dokugekiBunrui       = nite.dokugekiBunrui;
-                    solDb.dokugekiNo           = nite.dokugekiNo;
-                    solDb.unNo                 = nite.unNo;
-                    solDb.unClass              = nite.unClass;
-                    solDb.unName               = nite.unName;
-                    solDb.hsCode               = nite.hsCode;
-                    solDb.update               = nite.update;
-                }
-            }
+        	if(nite.isSuccess) {
+				for(StructSolDb solDb : listStructSol){
+					if(nite.casNo.equals(solDb.casNo) /*&& solDb.ratio > 0*/){
+						if(!(nite.rangeOfNotification==9999)) {
+							       solDb.rouanMin = nite.rangeOfNotification;
+						}
+						if(!(nite.prtrNo4.equals("null"))) {
+							       solDb.prtr = nite.prtrNo4;
+						}
+						if(!(nite.niSsanEiPpm==9999)) {
+							       solDb.niSsanEi = nite.niSsanEiPpm;
+						}
+						if(!(nite.aneihouNo.equals("null"))) {
+							       solDb.rouanTuuti = nite.aneihouNo;
+						}
+						if(!(nite.kasinhouNo.equals("null"))) {
+							       solDb.kasinhouNo = nite.kasinhouNo;
+						}
+						if(!(nite.kasinhouType.equals("null"))) {
+							       solDb.kasinhouType = nite.kasinhouType;
+						}
+						if(!(nite.prtrNo5.equals("null"))) {
+							       solDb.prtrNo5 = nite.prtrNo5;
+						}
+						if(!(nite.prtrBunrui4.equals("null"))) {
+							       solDb.prtrBunrui4 = nite.prtrBunrui4;
+						}
+						if(!(nite.prtrBunrui5.equals("null"))) {
+							       solDb.prtrBunrui5 = nite.prtrBunrui5;
+						}
+						if(!(nite.tokkasokuKubun.equals("null"))) {
+							       solDb.tokkasokuKubun = nite.tokkasokuKubun;
+						}
+						if(!(nite.tokkasokuNo.equals("null"))) {
+							       solDb.tokkasokuNo = nite.tokkasokuNo;
+						}
+						if(!(nite.tokkasokuTargetRange==9999)) {
+							       solDb.tokkasokuTargetRange = nite.tokkasokuTargetRange;
+						}
+						if(!(nite.kanriNoudo.equals("null"))) {
+							       solDb.kanriNoudo = nite.kanriNoudo;
+						}
+						if(!(nite.rangeOfDisplay==9999)) {
+							       solDb.displayMin = nite.rangeOfDisplay;
+						}
+						if(!(nite.yuukisokuKubun.equals("null"))) {
+							       solDb.yuukisokuKubun = nite.yuukisokuKubun;
+						}
+						if(!(nite.yuukisokuNo.equals("null"))) {
+							       solDb.yuukisokuNo = nite.yuukisokuNo;
+						}
+						if(!(nite.dokugekiBunrui.equals("null"))) {
+							       solDb.dokugekiBunrui = nite.dokugekiBunrui;
+						}
+						if(!(nite.dokugekiNo.equals("null"))) {
+							       solDb.dokugekiNo = nite.dokugekiNo;
+						}
+						if(!(nite.unNo.equals("null"))) {
+								   solDb.unNo = nite.unNo;
+						}
+						if(!(nite.unClass.equals("null"))) {
+							       solDb.unClass = nite.unClass;
+						}
+						if(!(nite.unName.equals("null"))) {
+							       solDb.unName = nite.unName;
+						}
+						if(!(nite.hsCode.equals("null"))) {
+							       solDb.hsCode = nite.hsCode;
+						}
+
+						solDb.update = nite.update;
+					}
+				}
+        	}
         }
         return listStructSol;
     }

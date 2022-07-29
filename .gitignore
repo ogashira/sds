@@ -1,5 +1,2 @@
 *.class
 jar/
-masterData/
-*.csv
-*.properties

@@ -1,68 +1,20 @@
 package csves;
 
 import java.util.List;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.Properties;
 
 import components.calcComponents.SolventDb;
 import structures.StructNite;
 
 
-
-
-
 public class UpdateCsv {
 
 
-    final String OS_NAME = System.getProperty("os.name").toLowerCase();
-    private final String PROPERTY_PATH_LINUX = "/mnt/c/sdsJava/sds/masterData/"
-                                                            + "sds.properties"; 
-    private final String PROPERTY_PATH_WIN = "C:/sdsJava/sds/masterData/"
-                                                            + "sds.properties"; 
-    private final String PROPERTY_PATH_MAC = "/Users/ogashira/Documents/"
-                                   + "MyProgram/sds/masterData/sds.properties"; 
-    private final String PROPERTY_PATH_SONOTA = "./sds.properties"; 
-
-
-
     public static void updateSolventDb(List<StructNite> multiStructNite){
-        
 
-        String filePath = "";
-        //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
-        Properties pr = new Properties();
-        String prPath = null;
-        String property = null;
-        if (OS_NAME.startsWith("linux")) {
-        	prPath = PROPERTY_PATH_LINUX;
-            property = "solDbLinux";
-        } else if (OS_NAME.startsWith("windows")) {
-        	prPath = PROPERTY_PATH_WIN;
-            property = "solDbWin";
-        } else if (OS_NAME.startsWith("mac")) {
-        	prPath = PROPERTY_PATH_MAC;
-            property = "solDbMac";
-        } else {
-        	prPath = PROPERTY_PATH_SONOTA;
-            property = "solDbSonota";
-        }
-
-
-    	try {
-    		InputStream is = new FileInputStream(prPath);
-    		InputStreamReader isr = new InputStreamReader(is, "UTF-8");
-    		pr.load(isr);
-            is.close();
-    	}catch(IOException e) {
-    		System.out.println("UpdateCsvの溶剤DB読み込みでエラーです");
-    		e.printStackTrace();
-    	}
 
         //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
-    	filePath = pr.getProperty(property);
+    	//PathsｸﾗｽのstaticﾒｿｯﾄﾞgetPath()で取得する。
+    	String filePath = GetPath.getPath("solDb");
 
 
         final String encode = "UTF-8";
@@ -73,33 +25,105 @@ public class UpdateCsv {
 
         //niteのﾃﾞｰﾀは％表示なので、溶剤DBに記入するときは100で割る
         for(StructNite niteLine : multiStructNite){
-            for(String[] solLine : solventDbAll){
-                if(solLine[4].equals(niteLine.casNo)){
-                    solLine[6] = Float.toString((niteLine.rangeOfNotification)/100);
-                    solLine[7] = niteLine.prtrNo4;
-                    solLine[19] = Float.toString(niteLine.niSsanEiPpm);
-                    solLine[25] = niteLine.aneihouNo;
-                    solLine[28] = niteLine.kasinhouNo;
-                    solLine[29] = niteLine.kasinhouType;
-                    solLine[30] = niteLine.prtrNo5;
-                    solLine[31] = niteLine.prtrBunrui4;
-                    solLine[32] = niteLine.prtrBunrui5;
-                    solLine[33] = niteLine.tokkasokuKubun;
-                    solLine[34] = niteLine.tokkasokuNo;
-                    solLine[35] = Float.toString((niteLine.tokkasokuTargetRange)/100);
-                    solLine[36] = niteLine.kanriNoudo;
-                    solLine[37] = Float.toString((niteLine.rangeOfDisplay)/100);
-                    solLine[38] = niteLine.yuukisokuKubun;
-                    solLine[39] = niteLine.yuukisokuNo;
-                    solLine[40] = niteLine.dokugekiBunrui;
-                    solLine[41] = niteLine.dokugekiNo;
-                    solLine[42] = niteLine.unNo;
-                    solLine[43] = niteLine.unClass;
-                    solLine[44] = niteLine.unName;
-                    solLine[45] = niteLine.hsCode;
-                    solLine[46] = niteLine.update;
-                }
-            }
+        	if(niteLine.isSuccess) {
+				for(String[] solLine : solventDbAll){
+					if(solLine[4].equals(niteLine.casNo)){
+
+						if(!(niteLine.rangeOfNotification==9999)) {
+							solLine[6] = Float.toString((
+									     niteLine.rangeOfNotification)/100);
+						}
+
+						if(!(niteLine.prtrNo4.equals("null"))) {
+							solLine[7] = niteLine.prtrNo4;
+						}
+
+						if(!(niteLine.niSsanEiPpm==9999)) {
+							solLine[19] = Float.toString(niteLine.niSsanEiPpm);
+						}
+
+						if(!(niteLine.aneihouNo.equals("null"))) {
+							solLine[25] = niteLine.aneihouNo;
+						}
+
+						if(!(niteLine.kasinhouNo.equals("null"))) {
+							solLine[28] = niteLine.kasinhouNo;
+						}
+
+						if(!(niteLine.kasinhouType.equals("null"))) {
+							solLine[29] = niteLine.kasinhouType;
+						}
+
+						if(!(niteLine.prtrNo5.equals("null"))) {
+							solLine[30] = niteLine.prtrNo5;
+						}
+
+						if(!(niteLine.prtrBunrui4.equals("null"))) {
+							solLine[31] = niteLine.prtrBunrui4;
+						}
+
+						if(!(niteLine.prtrBunrui5.equals("null"))) {
+							solLine[32] = niteLine.prtrBunrui5;
+						}
+
+						if(!(niteLine.tokkasokuKubun.equals("null"))) {
+							solLine[33] = niteLine.tokkasokuKubun;
+						}
+
+						if(!(niteLine.tokkasokuNo.equals("null"))) {
+							solLine[34] = niteLine.tokkasokuNo;
+						}
+
+						if(!(niteLine.tokkasokuTargetRange==9999)) {
+							solLine[35] = Float.toString((
+									niteLine.tokkasokuTargetRange)/100);
+						}
+
+						if(!(niteLine.kanriNoudo.equals("null"))) {
+							solLine[36] = niteLine.kanriNoudo;
+						}
+
+						if(!(niteLine.rangeOfDisplay==9999)) {
+							solLine[37] = Float.toString((
+									      niteLine.rangeOfDisplay)/100);
+						}
+
+						if(!(niteLine.yuukisokuKubun.equals("null"))) {
+							solLine[38] = niteLine.yuukisokuKubun;
+						}
+
+						if(!(niteLine.yuukisokuNo.equals("null"))) {
+							solLine[39] = niteLine.yuukisokuNo;
+						}
+
+						if(!(niteLine.dokugekiBunrui.equals("null"))) {
+							solLine[40] = niteLine.dokugekiBunrui;
+						}
+
+						if(!(niteLine.dokugekiNo.equals("null"))) {
+							solLine[41] = niteLine.dokugekiNo;
+						}
+
+						if(!(niteLine.unNo.equals("null"))) {
+							solLine[42] = niteLine.unNo;
+						}
+
+						if(!(niteLine.unClass.equals("null"))) {
+							solLine[43] = niteLine.unClass;
+						}
+
+						if(!(niteLine.unName.equals("null"))) {
+							solLine[44] = niteLine.unName;
+						}
+
+						if(!(niteLine.hsCode.equals("null"))) {
+							solLine[45] = niteLine.hsCode;
+						}
+
+						solLine[46] = niteLine.update;
+					}
+				}
+        	}
         }
 
         CreateCsv createCsv = new CreateCsv();
