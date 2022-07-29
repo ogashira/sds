@@ -19,6 +19,7 @@ import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.ss.util.CellReference;
 
+import csves.GetPath;
 import interfaces.SdsFormat;
 import structures.StructInputForm;
 import structures.StructTableForNotice;
@@ -90,9 +91,9 @@ public class IppanJap implements SdsFormat {
 	private final int[] LABEL_DISPLAY = {376, 10, 77};
 	//名称等を通知すべき有害物
 	private final int[] SDS_NOTIFICATION = {378, 10, 77};
-	//第一種特定化学物質prtrの行
+	//第一種指定化学物質prtrの行
 	private final int[] PRTR1 = {381, 10, 77};
-	//第二種特定化学物質prtrの行
+	//第二種指定化学物質prtrの行
 	private final int[] PRTR2 = {383, 10, 77};
 	//特定第一種特定化学物質prtrの行
 	private final int[] PRTR_TOKU1 = {385, 10, 77};
@@ -118,12 +119,12 @@ public class IppanJap implements SdsFormat {
 	private final Workbook wb;
 	private final Sheet sh;
 	private final FileInputStream in;
-    private final String OS_NAME = System.getProperty("os.name").toLowerCase();
 
 
 	public IppanJap(StructInputForm inputForm) throws FileNotFoundException, IOException{
 
         String ExcelPath = null;
+        /*
         if (OS_NAME.startsWith("linux")) {
             ExcelPath = "/mnt/public/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/sdsFormat/ippanJap.xlsx";
         } else if (OS_NAME.startsWith("windows")) {
@@ -133,6 +134,8 @@ public class IppanJap implements SdsFormat {
         } else {
             ExcelPath = "./ippanJap.xlsx";
         }
+        */
+        ExcelPath = GetPath.getPath("ippanJap");
 
         this.inputForm = inputForm;
 		in = new FileInputStream(ExcelPath);
@@ -362,34 +365,13 @@ public class IppanJap implements SdsFormat {
         String outPath = null;
         String hinban = inputForm.hinban;
 
-        if (OS_NAME.startsWith("linux")) {
-            outPath = "/mnt/public/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/output/"
-            		                                              + hinban + ".xlsx";
-        } else if (OS_NAME.startsWith("windows")) {
-            outPath = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/"
-            		                                  + "output/" + hinban + ".xlsx";
-        } else if (OS_NAME.startsWith("mac")) {
-            outPath = "/Users/ogashira/documents/MyProgram/sds/masterData/output/"
-            		                                              + hinban + ".xlsx";
-        } else {
-            outPath = "./" + hinban + ".xlsx";
-        }
+        outPath = GetPath.getPath("outJap");
+        String outFile = outPath + hinban + ".xlsx";
 
 		//出力用のｽﾄﾘｰﾑを用意
-		FileOutputStream out = new FileOutputStream(outPath);
+		FileOutputStream out = new FileOutputStream(outFile);
 		wb.write(out);  //ﾌｧｲﾙへ出力
-
     }
-
-
-
-
-
-
-
-
-
-
 
 
 

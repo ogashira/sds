@@ -70,7 +70,7 @@ public class Controller{
             multiStructNite =
                    component.addToMultiStructNite(resultDb, multiStructNite);
 
-            //溶剤db.csvを最新ﾃﾞｰﾀに書き換える
+            //溶剤db.csvを最新ﾃﾞｰﾀに書き換える(Staticﾒｿｯﾄﾞ)
             UpdateCsv.updateSolventDb(multiStructNite);
         }
 
@@ -94,6 +94,45 @@ public class Controller{
 
         //8 tableForLabelを作る
         tableForLabel = component.getListComponentForLabel(resultDb);
+
+        if(inputForm.isNiteScraping){
+            System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+            System.out.println("NITE情報");
+            System.out.println();
+            for(StructNite line : multiStructNite){
+
+                System.out.print(line.casNo + ",");
+                System.out.print(line.kasinhouNo + ",");
+                System.out.print(line.prtrNo4 + ",");
+                System.out.print(line.prtrNo5 + ",");
+                System.out.print(line.prtrBunrui4 + ",");
+                System.out.print(line.prtrBunrui5 + ",");
+                System.out.print(line.aneihouNo + ",");
+                System.out.print(line.rangeOfDisplay + ",");
+                System.out.print(line.rangeOfNotification + ",");
+                System.out.print(line.tokkasokuKubun + ",");
+                System.out.print(line.tokkasokuNo + ",");
+                System.out.print(line.tokkasokuTargetRange + ",");
+                System.out.print(line.yuukisokuKubun + ",");
+                System.out.print(line.yuukisokuNo + ",");
+                System.out.print(line.kanriNoudo + ",");
+                System.out.print(line.dokugekiBunrui + ",");
+                System.out.print(line.dokugekiNo + ",");
+                System.out.print(line.unNo + ",");
+                System.out.print(line.unClass + ",");
+                System.out.print(line.unName + ",");
+                System.out.print(line.hsCode + ",");
+                System.out.print(line.niSsanEiPpm + ",");
+                System.out.print(line.niSsanEiMgParM3 + ",");
+                System.out.print(line.ratio + ",");
+                System.out.print(line.sdsDisplayName + ",");
+
+
+
+                System.out.println();
+
+            }
+        }
     }
 
 
@@ -214,46 +253,6 @@ public class Controller{
 
 
 
-        /*
-        if(inputForm.isNiteScraping){
-            System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-            System.out.println("NITE情報");
-            System.out.println();
-            for(StructNite line : multiStructNite){
-
-                System.out.print(line.casNo + ",");
-                System.out.print(line.kasinhouNo + ",");
-                System.out.print(line.prtrNo4 + ",");
-                System.out.print(line.prtrNo5 + ",");
-                System.out.print(line.prtrBunrui4 + ",");
-                System.out.print(line.prtrBunrui5 + ",");
-                System.out.print(line.aneihouNo + ",");
-                System.out.print(line.rangeOfDisplay + ",");
-                System.out.print(line.rangeOfNotification + ",");
-                System.out.print(line.tokkasokuKubun + ",");
-                System.out.print(line.tokkasokuNo + ",");
-                System.out.print(line.tokkasokuTargetRange + ",");
-                System.out.print(line.yuukisokuKubun + ",");
-                System.out.print(line.yuukisokuNo + ",");
-                System.out.print(line.kanriNoudo + ",");
-                System.out.print(line.dokugekiBunrui + ",");
-                System.out.print(line.dokugekiNo + ",");
-                System.out.print(line.unNo + ",");
-                System.out.print(line.unClass + ",");
-                System.out.print(line.unName + ",");
-                System.out.print(line.hsCode + ",");
-                System.out.print(line.niSsanEiPpm + ",");
-                System.out.print(line.niSsanEiMgParM3 + ",");
-                System.out.print(line.ratio + ",");
-                System.out.print(line.sdsDisplayName + ",");
-
-
-
-                System.out.println();
-
-            }
-        }
-        */
 
 
     }
