@@ -75,6 +75,7 @@ public class Component {
         return listStructSol;
     }
 
+    /*
     private void displayData(List<String[]> data){
 
         for(String[] line : data){
@@ -84,6 +85,7 @@ public class Component {
             System.out.println();
         }
     }
+    */
 
 
 

@@ -80,7 +80,7 @@ public class GenryouBunkai {
                 dupliBunkai.put(line[1], Float.parseFloat(line[2]));
             }
         }
-    return dupliBunkai;
+		return dupliBunkai;
     }
 }
 

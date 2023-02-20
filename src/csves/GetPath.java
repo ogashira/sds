@@ -50,6 +50,7 @@ public class GetPath {
     		e.printStackTrace();
     	}
 
+
         //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
     	filePath = pr.getProperty(property);
 

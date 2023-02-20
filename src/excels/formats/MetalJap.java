@@ -1,25 +1,15 @@
 package excels.formats;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-import org.apache.poi.hssf.usermodel.HSSFFooter;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellValue;
 import org.apache.poi.ss.usermodel.CreationHelper;
 import org.apache.poi.ss.usermodel.FormulaEvaluator;
-import org.apache.poi.ss.usermodel.Header;
-import org.apache.poi.ss.usermodel.Row;
-import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
-import org.apache.poi.ss.usermodel.WorkbookFactory;
-import org.apache.poi.ss.util.CellRangeAddress;
-import org.apache.poi.ss.util.CellReference;
 
-import csves.GetPath;
+import excels.formats.insertToFormat.InsertJapFormat;
 import interfaces.SdsFormat;
 import structures.StructInputForm;
 import structures.StructTableForNotice;
@@ -81,87 +71,62 @@ public class MetalJap implements SdsFormat {
 	private final int[] UN_CLASS = {358, 9, 0};
 	//容器等級
 	private final int[] UN_YOUKI = {359, 9, 0};
+	//がん原生物質の挿入行
+	private final int[] GAN_GENSEI = {379, 10, 77};
 	//特化則の挿入行
-	private final int[] TOKKASOKU1 = {379, 10, 77};
-	private final int[] TOKKASOKU2 = {381, 10, 77};
-	private final int[] TOKKASOKU3 = {383, 10, 77};
+	private final int[] TOKKASOKU1 = {381, 10, 77};
+	private final int[] TOKKASOKU2 = {383, 10, 77};
+	private final int[] TOKKASOKU3 = {385, 10, 77};
 	//有機則の挿入行
-	private final int[] YUUKISOKU = {385, 10, 77};
+	private final int[] YUUKISOKU = {387, 10, 77};
 	//名称等を表示すべき有害物の行
-	private final int[] LABEL_DISPLAY = {387, 10, 77};
+	private final int[] LABEL_DISPLAY = {389, 10, 77};
 	//名称等を通知すべき有害物
-	private final int[] SDS_NOTIFICATION = {389, 10, 77};
+	private final int[] SDS_NOTIFICATION = {391, 10, 77};
 	//第一種指定化学物質prtrの行
-	private final int[] PRTR1 = {392, 10, 77};
+	private final int[] PRTR1 = {394, 10, 77};
 	//第二種指定化学物質prtrの行
-	private final int[] PRTR2 = {394, 10, 77};
+	private final int[] PRTR2 = {396, 10, 77};
 	//特定第一種特定化学物質prtrの行
-	private final int[] PRTR_TOKU1 = {396, 10, 77};
+	private final int[] PRTR_TOKU1 = {398, 10, 77};
 	//化審法優先評価化学物質の行
-	private final int[] KASINHOU_YUUSEN = {399, 10, 77};
+	private final int[] KASINHOU_YUUSEN = {401, 10, 77};
 	//消防法
-	private final int[] SHOUBOUHOU = {401, 9, 0};
+	private final int[] SHOUBOUHOU = {403, 9, 0};
 
 
 
-	//成分表の最初と最後の行
-	private final int TABLE_FOR_NOTICE_STT_ROW = 127;
-	private final int TABLE_FOR_NOTICE_END_ROW = 147;
+	//成分表の最初と最後の行、列の最大バイト数 MSｺﾞｼｯｸでﾌｫﾝﾄｻｲｽﾞ10の場合
+	private Map<String, Integer> tableComponentSize;
 
-	//成分表列の最大ﾊﾞｲﾄ数MSｺﾞｼｯｸでﾌｫﾝﾄｻｲｽﾞ10の場合
-	private final int MAX_COMPONENT = 28;
-	private final int MAX_CAS_NO = 12;
-	private final int MAX_ANEIHOU_NO = 12;
-	private final int MAX_PRTR_NO = 16;
-	private final int MAX_KASINHOU_NO = 12;
-
-	private StructInputForm inputForm;
-	private final Workbook wb;
-	private final Sheet sh;
-	private final FileInputStream in;
+	private InsertJapFormat insertJapFormat;
 
 
-	public MetalJap(StructInputForm inputForm) throws FileNotFoundException, IOException{
 
-        String ExcelPath = null;
-        /*
-        if (OS_NAME.startsWith("linux")) {
-            ExcelPath = "/mnt/public/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/sdsFormat/ippanJap.xlsx";
-        } else if (OS_NAME.startsWith("windows")) {
-            ExcelPath = "//192.168.1.247/共有/技術課ﾌｫﾙﾀﾞ/200. effit_data/ﾏｽﾀ/sds関連/sdsFormat/ippanJap.xlsx";
-        } else if (OS_NAME.startsWith("mac")) {
-            ExcelPath = "/Users/ogashira/documents/MyProgram/sds/masterData/sdsFormat/ippanJap.xlsx";
-        } else {
-            ExcelPath = "./ippanJap.xlsx";
-        }
-        */
-        ExcelPath = GetPath.getPath("metalJap");
 
-        this.inputForm = inputForm;
-		in = new FileInputStream(ExcelPath);
-		wb = WorkbookFactory.create(in);
-		sh = wb.getSheet("metalJap");
+	public MetalJap(StructInputForm inputForm) {
+
+		insertJapFormat = new InsertJapFormat(inputForm, "metalJap");
+
+		tableComponentSize = new HashMap<>();
+		tableComponentSize.put("tableForNoticeSttRow", 127);
+		tableComponentSize.put("tableForNoticeEndRow", 147);
+		tableComponentSize.put("maxComponentCol", 28);
+		tableComponentSize.put("maxCasNoCol", 12);
+		tableComponentSize.put("maxAneihouNoCol", 12);
+		tableComponentSize.put("maxPrtrNoCol", 16);
+		tableComponentSize.put("maxKasinhouNoCol", 12);
+
 	}
 
 
 	@Override
 	public void insertHeader() {
-		Header header = sh.getHeader();
-		String page = HSSFFooter.page() + "/" + HSSFFooter.numPages();
-		header.setRight(inputForm.displayName + " : " + page);
-
+		insertJapFormat.insertHeader();
 	}
 
 
 
-/*
-    public enum Cell {
-        CELL_TYPE_STRING,
-        CELL_TYPE_NUMERIC,
-        CELL_TYPE_BOOLEAN,
-        CELL_TYPE_FORMULA
-    }
-*/
 
 	@Override
     public void insertInfo(String str, String item) {
@@ -194,6 +159,7 @@ public class MetalJap implements SdsFormat {
 		case "unName"         :insertCell = UN_NAME         ;break;
 		case "unClass"        :insertCell = UN_CLASS        ;break;
 		case "unYouki"        :insertCell = UN_YOUKI        ;break;
+		case "ganGensei"      :insertCell = GAN_GENSEI      ;break;
 		case "tokkasoku1"     :insertCell = TOKKASOKU1      ;break;
 		case "tokkasoku2"     :insertCell = TOKKASOKU2      ;break;
 		case "tokkasoku3"     :insertCell = TOKKASOKU3      ;break;
@@ -207,170 +173,23 @@ public class MetalJap implements SdsFormat {
 		case "syoubouhou"     :insertCell = SHOUBOUHOU      ;break;
 		}
 
+		insertJapFormat.insertInfo(str, item, insertCell);
 
-		Row row = sh.getRow(insertCell[0] - 1);           //行を作成
-		Cell cell = row.getCell(insertCell[1] -1);        //列のｾﾙ作成
-		cell.setCellValue(str);
-
-		if(insertCell[2] != 0) {
-			try {
-				int rowMulti = getRowMulti(insertCell[2],
-							 str.getBytes("Shift_JIS").length);
-
-				//行高さをﾃﾞﾌｫﾙﾄのmaxMulti倍にする
-				row.setHeightInPoints(rowMulti * sh.getDefaultRowHeightInPoints());
-
-			}catch(UnsupportedEncodingException e) {
-				System.out.println("適用法令をexcelに入力中にｴﾗｰ出ました");
-			}
-		}
     }
 
 
 
 	@Override
 	public void insertTableOfComponent(
-                               List<StructTableForNotice> tableForNotice)
-                            		   throws UnsupportedEncodingException {
+                               List<StructTableForNotice> tableForNotice) {
 
-
-
-		//int rowMaxA = sh.getLastRowNum();
-		//int columnMax1 = sh.getLastColumnNum();
-
-		/*
-		//罫線ｽﾀｲﾙの設定
-		CellStyle styleLeft = wb.createCellStyle();
-		styleLeft.setBorderLeft(BorderStyle.THIN);
-		styleLeft.setBorderBottom(BorderStyle.THIN);
-
-		CellStyle styleBottom = wb.createCellStyle();
-		styleBottom.setBorderBottom(BorderStyle.THIN);
-
-		CellStyle styleRight = wb.createCellStyle();
-		styleRight.setBorderRight(BorderStyle.THIN);
-		styleRight.setBorderBottom(BorderStyle.THIN);
-		*/
-
-
-		int rowCnt = TABLE_FOR_NOTICE_STT_ROW - 1;  //119行目
-		for(StructTableForNotice line : tableForNotice){
-			Row row = sh.getRow(rowCnt);           //行を作成
-			Cell cellComponent = row.getCell(0);   //A列のｾﾙ作成
-			Cell cellContentRate = row.getCell(7); //H列のｾﾙ作成
-			Cell cellCasNo = row.getCell(9);       //J列のｾﾙ作成
-			Cell cellAneihouNo = row.getCell(12);  //M列のｾﾙ作成
-			Cell cellPrtrNo = row.getCell(15);     //P列のｾﾙ作成
-			Cell cellKasinhouNo = row.getCell(19); //T列のｾﾙ作成
-			//ｾﾙに値を代入
-			cellComponent.setCellValue(line.component);
-			cellContentRate.setCellValue(line.contentRate);
-			cellCasNo.setCellValue(line.casNo);
-			cellAneihouNo.setCellValue(line.aneihouNo);
-			cellPrtrNo.setCellValue(line.prtrNo);
-			cellKasinhouNo.setCellValue(line.kasinhouNo);
-
-			//行の高さを調整する
-			//行と最大ﾊﾞｲﾄ数とﾊﾞｲﾄ数をgetRowMultiに渡して、
-			//行の高さを何倍にするかを求めて、行高さを調整する。
-			//getRowMultiはinterfaces.SdsFormat.javaにdefaultﾒｿｯﾄﾞとして
-			//定義されている。
-			int componentMulti = getRowMulti(MAX_COMPONENT,
-						 line.component.getBytes("Shift_JIS").length);
-			int casNoMulti = getRowMulti(MAX_CAS_NO,
-							 line.casNo.getBytes("Shift_JIS").length);
-			int aneihouNoMulti = getRowMulti(MAX_ANEIHOU_NO,
-						 line.aneihouNo.getBytes("Shift_JIS").length);
-			int prtrNoMulti = getRowMulti(MAX_PRTR_NO,
-						   line.prtrNo.getBytes("Shift_JIS").length);
-			int kasinhouNoMulti = getRowMulti(MAX_KASINHOU_NO,
-					   line.kasinhouNo.getBytes("Shift_JIS").length);
-
-			//列のmultiの最大値を求める
-			int multies[] = {componentMulti, casNoMulti,
-					   aneihouNoMulti, prtrNoMulti, kasinhouNoMulti};
-			int maxMulti = multies[0];
-			for(int i = 1; i < multies.length; i++ ) {
-				maxMulti = Math.max(maxMulti, multies[i]);
-			}
-
-			//行高さをﾃﾞﾌｫﾙﾄのmaxMulti倍にする
-			row.setHeightInPoints(maxMulti * sh.getDefaultRowHeightInPoints());
-
-
-			//ｾﾙに罫線を適用する
-			/*
-			cellComponent.setCellStyle(styleLeft);
-			cell1.setCellStyle(styleBottom);
-			cell2.setCellStyle(styleBottom);
-			cell3.setCellStyle(styleBottom);
-			cell4.setCellStyle(styleBottom);
-			cell5.setCellStyle(styleBottom);
-			cell6.setCellStyle(styleBottom);
-			cellContentRate.setCellStyle(styleLeft);
-			cell8.setCellStyle(styleBottom);
-			cellCasNo.setCellStyle(styleLeft);
-			cell10.setCellStyle(styleBottom);
-			cell11.setCellStyle(styleBottom);
-			cellAneihouNo.setCellStyle(styleLeft);
-			cell13.setCellStyle(styleBottom);
-			cell14.setCellStyle(styleBottom);
-			cellPrtrNo.setCellStyle(styleLeft);
-			cell16.setCellStyle(styleBottom);
-			cell17.setCellStyle(styleBottom);
-			cell18.setCellStyle(styleBottom);
-			cellKasinhouNo.setCellStyle(styleLeft);
-			cell20.setCellStyle(styleBottom);
-			cell21.setCellStyle(styleRight);
-			*/
-
-			rowCnt++;
-		}
-
-		//余分な行を削除する
-		/*
-		 * 行の削除のﾒｿｯﾄﾞが無い。代わりに、shiftRowsを使って、行をｼﾌﾄさせて
-		 * 削除したように見せる。
-		 * ただし、shiftRowsは行中のｾﾙがmergeされているとうまく動いてくれない。
-		 * ので、mergeを解除してからshiftRowsを行った。
-		 * getNumMergedRegionsでsheet中のmergeされているセルの総数を求める
-		 * forで回してgetMergedRegion(int)でﾏｰｼﾞｾﾙを1個1個見ていって、
-		 * 該当するｾﾙにA119, H119, J119.....が含まれていたらmergeを解除する。
-		 * はっきり言って使いづらい。めんどくせえ！ でもできた!☺
-		 */
-		int delRow = TABLE_FOR_NOTICE_STT_ROW + tableForNotice.size() - 1;
-		int delLastRow = TABLE_FOR_NOTICE_END_ROW -1;
-		for(int i = delLastRow; i >= delRow; i--){
-			//Row row = sh.getRow(delRow);
-			int size = sh.getNumMergedRegions() -1;
-
-			for(int j = size; j>=0; j--) {
-				CellRangeAddress range = sh.getMergedRegion(j);
-				if(range.isInRange(i, CellReference.convertColStringToIndex("A"))
-						|| range.isInRange(i,CellReference.convertColStringToIndex("H"))
-						|| range.isInRange(i,CellReference.convertColStringToIndex("J"))
-						|| range.isInRange(i,CellReference.convertColStringToIndex("M"))
-						|| range.isInRange(i,CellReference.convertColStringToIndex("P"))
-						|| range.isInRange(i,CellReference.convertColStringToIndex("T"))) {
-					sh.removeMergedRegion(j);
-				}
-			}
-			sh.shiftRows(i + 1, sh.getLastRowNum(), -1);
-		}
-
+		insertJapFormat.insertTableOfComponent(tableForNotice,
+				                                       tableComponentSize);
     }
 
 	@Override
-    public void outputExcel() throws FileNotFoundException, IOException {
-        String outPath = null;
-        String hinban = inputForm.hinban;
-
-        outPath = GetPath.getPath("outJap");
-        String outFile = outPath + hinban + ".xlsx";
-
-		//出力用のｽﾄﾘｰﾑを用意
-		FileOutputStream out = new FileOutputStream(outFile);
-		wb.write(out);  //ﾌｧｲﾙへ出力
+    public void outputExcel() {
+		insertJapFormat.outputExcel();
     }
 
 
@@ -382,7 +201,7 @@ public class MetalJap implements SdsFormat {
 
 
 
-
+//これは使っていない
     public String getStringValue(Cell cell) {
 
         if (cell == null) {
