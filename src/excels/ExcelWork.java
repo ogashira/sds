@@ -1,18 +1,17 @@
 package excels;
 
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Map;
 
-//import excels.formats.BpoJap;
+import csves.DownLoadCsv;
+import csves.GetPath;
+import excels.formats.BpoJap;
 import excels.formats.IppanJap;
 import excels.formats.MetalJap;
 import excels.formats.YuseiJap;
-//import excels.formats.MetalJap;
-//import excels.formats.YuseiJap;
+import ghs.physicalHazards.HandOver;
 import interfaces.SdsFormat;
 import structures.StructInputForm;
 import structures.StructPhysicalData;
@@ -36,7 +35,7 @@ public class ExcelWork {
 	public void instanceExcel() {
         //excelのsdsFormatをｲﾝｽﾀﾝｽ化する
 		sdsFormat = null;
-        try {
+        //try {
         	switch (inputForm.paintType) {
         	case "Ippan":
 				sdsFormat = new IppanJap(inputForm);
@@ -48,14 +47,14 @@ public class ExcelWork {
 				sdsFormat = new MetalJap(inputForm);
 				break;
         	case "Bpo":
-//				sdsFormat = new BpoJap(inputForm);
+				sdsFormat = new BpoJap(inputForm);
 				break;
         	}
-        }catch(FileNotFoundException e) {
-        	System.out.println("Formatﾌｧｲﾙがみつかりません");
-        }catch(IOException e) {
-        	System.out.println("Formatﾌｧｲﾙにｱｸｾｽできません");
-        }
+        //}catch(FileNotFoundException e) {
+        //	System.out.println("Formatﾌｧｲﾙがみつかりません");
+        //}catch(IOException e) {
+        //	System.out.println("Formatﾌｧｲﾙにｱｸｾｽできません");
+        //}
 	}
 
 
@@ -297,6 +296,70 @@ public class ExcelWork {
 
 	}
 
+	public void insertGanGensei(List<StructSolDb> listStructSol) {
+		/*
+		 * がん原生物質.csvを取り込んで、そこに記載されているcasNoが
+		 * listStructSolに存在したら、物質名をinsertInfo(str, item)に
+		 * 渡す。閾値はsds通知義務と同じ。TMBZに関しては、123, 124, 135
+		 * それぞれのcasNoと全てを合計したTMBZ(25551-13-7)も調べる。
+		 */
+		//がん原生データのダウンロード
+		String filePath = GetPath.getPath("ganGensei");
+		DownLoadCsv dlCsv = new DownLoadCsv(filePath, "SHIFT-JIS");
+		List<String[]> listGanGensei = dlCsv.getCsvData();
+
+
+		//TMBZとしての合計と、25551-13-7のrouanMinを求めておく
+		float sumTMBZ = 0;
+		float sumTMBZrouanMin = 0;
+		for(StructSolDb line : listStructSol) {
+			if(line.casNo == "526-73-8"   ||
+				line.casNo == "95-63-6"    ||
+				line.casNo == "108-67-8"   ||
+				line.casNo == "25551-13-7"    ) {
+				sumTMBZ += line.ratio;
+				if(line.casNo == "25551-13-7") {
+					sumTMBZrouanMin = line.rouanMin;
+				}
+			}
+		}
+
+
+		//listStructSolのcasが25551-13-7ではない場合は、そのcasNoががん原生に
+		//あるか調べて、含有量がrouanMin以上だったら、String ganGenseiに追記する。
+		String ganGensei = "該当なし";
+		for(StructSolDb line : listStructSol) {
+			if(!(line.casNo.equals("25551-13-7"))) {
+				for(String[] ganLine : listGanGensei) {
+					if(line.casNo.equals(ganLine[0]) && (line.ratio * 100) >= line.rouanMin) {
+						if(ganGensei.equals("該当なし")) {
+							ganGensei = line.sdsDisplayName;
+						} else {
+							ganGensei = ganGensei + ", " + line.sdsDisplayName;
+						}
+					}
+				}
+			}
+		}
+		//sumTMBZがsumTMBZrouanMinよりも大きかったら25551-13-7ががん原生に
+		//あるか調べて、あったら、ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝを追記する。
+		if(sumTMBZ >= sumTMBZrouanMin) {
+			for(String[] ganLine : listGanGensei) {
+				if (ganLine[0].equals("25551-13-7")) {
+					if(ganGensei.equals("該当なし")) {
+						ganGensei = "ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝ" ;
+						break;
+					} else {
+						ganGensei = ganGensei + ", " + "ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝ";
+						break;
+					}
+				}
+			}
+		}
+
+		//strとitemをexcelFormatに渡す
+		sdsFormat.insertInfo(ganGensei, "ganGensei");
+	}
 
 
 
@@ -310,19 +373,22 @@ public class ExcelWork {
 
 		for (StructSolDb line : resultDb) {
 
-			if(line.tokkasokuKubun.equals("第一類物質")) {
+			if(line.tokkasokuKubun.equals("第一類物質") &&
+					       (line.ratio * 100)  > line.tokkasokuTargetRange) {
 				if(tokkasoku1.equals("該当なし")) {
 					tokkasoku1 = line.sdsDisplayName;
 				}else {
 					tokkasoku1 = tokkasoku1 + ", " + line.sdsDisplayName;
 				}
-			}else if(line.tokkasokuKubun.equals("第二類物質")) {
+			}else if(line.tokkasokuKubun.equals("第二類物質") &&
+					       (line.ratio * 100)  > line.tokkasokuTargetRange) {
 				if(tokkasoku2.equals("該当なし")) {
 					tokkasoku2 = line.sdsDisplayName;
 				}else {
 					tokkasoku2 = tokkasoku2 + ", " + line.sdsDisplayName;
 				}
-			}else if(line.tokkasokuKubun.equals("第三類物質")) {
+			}else if(line.tokkasokuKubun.equals("第三類物質") &&
+					       (line.ratio * 100)  > line.tokkasokuTargetRange) {
 				if(tokkasoku3.equals("該当なし")) {
 					tokkasoku3 = line.sdsDisplayName;
 				}else {
@@ -464,6 +530,39 @@ public class ExcelWork {
 
 
 
+	public void insertPhysicalHazards(List<StructPhysicalData> listPhysicalData) {
+		float flashPoint = 9999;
+		float boilingPoint = 9999;
+
+		for(StructPhysicalData line : listPhysicalData) {
+			if (line.item.equals("引火点")) {
+				flashPoint = line.value;
+				break;
+			}
+			if (line.item.equals("沸点")) {
+				boilingPoint = line.value;
+				break;
+			}
+		}
+
+		//inputFormのsingleMixtureがSingleでhinbanに"-MT-"が含まれていたら、resultDbを
+		//を渡して可燃性固体をインスタンス化する。それ以外は、flashPoint,boilingPoint
+		//を渡して引火性液体をインスタンス化する。オーバーロードでインスタンスが分岐する。
+
+		Map<String, String> physicalHazardsMap;
+		if(inputForm.singleMixture.equals("Single") &&
+				                            inputForm.hinban.contains("-MT-")) {
+			physicalHazardsMap = HandOver.getPhysicalHazardsMap(resultDb);
+		}else {
+			physicalHazardsMap =
+				 HandOver.getPhysicalHazardsMap(flashPoint, boilingPoint);
+		}
+
+		System.out.println("*******************************************************");
+		System.out.println(physicalHazardsMap.get("引火性液体"));
+		System.out.println(physicalHazardsMap.get("可燃性固体"));
+		System.out.println("*******************************************************");
+	}
 
 	public void insertShoubouhou() {
 
@@ -474,19 +573,16 @@ public class ExcelWork {
 
 	public void insertComponent(List<StructTableForNotice> tableForNotice) {
 
-        //最後に成分表を挿入して不要な行を削除し、ファイルに出力
+        //最後に成分表を挿入して不要な行を削除する。、ファイルに出力
+		sdsFormat.insertTableOfComponent(tableForNotice);
 
-        try {
-			sdsFormat.insertTableOfComponent(tableForNotice);
-        }catch(UnsupportedEncodingException e) {
-        	System.out.println("エンコードをｻﾎﾟｰﾄしてません");
-        }
+	}
 
-        try {
-			sdsFormat.outputExcel();
-        }catch(Exception e ) {
-        	System.out.println("excel出力ファイルが見つかりません");
-        }
+
+
+	public void outputExcel() {
+		sdsFormat.outputExcel();
+
 	}
 
 

@@ -534,8 +534,13 @@ public class ScrapingNite{
 				if(line[0].equals("日本産業衛生学会：許容濃度")){
 					for(int i=0; i<line.length; i++){
 						if(line[i].equals("許容濃度（ppm）")){
+							if(line[i+1].equals("-")) {
+								structNite.niSsanEiPpm = 9999;
+							}
+							else {
 							structNite.niSsanEiPpm =
 								ToFloat.getToFloat(line[i+1]);
+							}
 						}
 					}
 				}
