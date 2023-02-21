@@ -558,10 +558,8 @@ public class ExcelWork {
 				 HandOver.getPhysicalHazardsMap(flashPoint, boilingPoint);
 		}
 
-		System.out.println("*******************************************************");
-		System.out.println(physicalHazardsMap.get("引火性液体"));
-		System.out.println(physicalHazardsMap.get("可燃性固体"));
-		System.out.println("*******************************************************");
+
+
 	}
 
 	public void insertShoubouhou() {
