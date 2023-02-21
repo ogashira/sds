@@ -22,9 +22,10 @@ public class HandOver {
 	//オーバーロード flashPoint, boilingPointが渡ってきたら引火性液体をインスタンス化する
 	public static Map<String, String> getPhysicalHazardsMap(
 			                            float flashPoint, float boilingPoint) {
-		IFPhysicalHazards IPCH = new FlammableLiquid(flashPoint, boilingPoint);
+		IFPhysicalHazards physicalHazards = new FlammableLiquid(
+				                                       flashPoint, boilingPoint);
 
-		return IPCH.getPhysicalHazardsMap();
+		return physicalHazards.getPhysicalHazardsMap();
 	}
 
 	//オーバーロード resultDbがわたってきたら可燃性固体をインスタンス化する

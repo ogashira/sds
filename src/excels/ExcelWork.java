@@ -8,11 +8,11 @@ import java.util.Map;
 import csves.DownLoadCsv;
 import csves.GetPath;
 import excels.formats.BpoJap;
+import excels.formats.IFSdsFormat;
 import excels.formats.IppanJap;
 import excels.formats.MetalJap;
 import excels.formats.YuseiJap;
 import ghs.physicalHazards.HandOver;
-import interfaces.SdsFormat;
 import structures.StructInputForm;
 import structures.StructPhysicalData;
 import structures.StructSolDb;
@@ -24,7 +24,7 @@ public class ExcelWork {
 
 	private StructInputForm inputForm;
 	private List<StructSolDb> resultDb;
-	private SdsFormat sdsFormat;
+	private IFSdsFormat sdsFormat;
 
 	public ExcelWork(StructInputForm inputForm, List<StructSolDb> resultDb) {
 		this.inputForm = inputForm;

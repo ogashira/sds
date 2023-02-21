@@ -1,15 +1,17 @@
 package components.calcComponents;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+
 import structures.StructSolDb;
 
 public class ResultDb {
 
     private float allTMBZ;
-    private final String[] TMBZ = {"G-123TMBZ", "G-124TMBZ", "G-135TMBZ", 
+    private final String[] TMBZ = {"G-123TMBZ", "G-124TMBZ", "G-135TMBZ",
                                       "G-TMBZ", "G-ALL-TMBZ", "G-SONOTA"};
     private final int N_H_ZOKU_NO = 1999;
-    
+
 
 
     //listStructSolから配列TMBZ(ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝ)の要素が存在すれば、
@@ -46,11 +48,12 @@ public class ResultDb {
     }
 
 
-    public List<StructSolDb> createResultDb(List<StructSolDb> listTMBZ) {
+    @SuppressWarnings("unused")
+	public List<StructSolDb> createResultDb(List<StructSolDb> listTMBZ) {
 
         //resultDbには、その他(G-SONOTA)と、TMBZの計算結果をaddする
         //TMBZで必要なものを表示する。sonotaはｾﾞﾛでも後々使うので表示する。
-        
+
         List<StructSolDb> resultDb = new ArrayList<>();
 
         float ratio123 = 0;
@@ -89,8 +92,8 @@ public class ResultDb {
                 indexSonota = i;
             }
         }
-               
-        
+
+
         //必要なTMBZを追加する。配合量も計算する。
         if (ratio124 >= 0.01 && ratio135 >= 0.01) {
             resultDb.add(listTMBZ.get(index124));
@@ -127,7 +130,7 @@ public class ResultDb {
                 resultDb.add(listTMBZ.get(indexSonota));
             }
         } else if (ratio135 < 0.01 && ratio124 < 0.01) {
-            ratioOtherTMBZ = ratio123 + ratio124 + ratio135 + 
+            ratioOtherTMBZ = ratio123 + ratio124 + ratio135 +
                                                                 ratioOtherTMBZ;
             if (ratioOtherTMBZ >= 0.01) {
                 listTMBZ.get(indexAllTMBZ).ratio = ratioOtherTMBZ;
@@ -140,11 +143,11 @@ public class ResultDb {
         }
 
 
-        return resultDb;                
+        return resultDb;
     }
 
     //TMBZとsonota以外の残りの原料をresultDbに追加する
-    public void addResultDb(List<StructSolDb> resultDb, 
+    public void addResultDb(List<StructSolDb> resultDb,
                                               List<StructSolDb> listStructSol) {
 
         for (StructSolDb line : listStructSol) {
@@ -253,7 +256,7 @@ public class ResultDb {
 
 
         return resultDbN_H;
-        
+
     }
 
 
