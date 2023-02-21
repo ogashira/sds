@@ -2,7 +2,6 @@ package components.calcComponents;
 
 import structures.*;
 import java.util.*;
-import interfaces.PhysicalValue;
 
 
 public class PhysicalData{
@@ -19,7 +18,7 @@ public class PhysicalData{
     public List<StructPhysicalData> createListPhysicalData() {
             
 
-        PhysicalValue[] objItems = {
+        IFPhysicalValue[] objItems = {
             new ImpMinValue("引火点"),
             new ImpMinValue("発火点"),
             new ImpMinValue("爆発限界下限値"),
@@ -36,7 +35,7 @@ public class PhysicalData{
 
         List<StructPhysicalData> listPhysicalData = new ArrayList<>();
 
-        for(PhysicalValue objItem : objItems) {
+        for(IFPhysicalValue objItem : objItems) {
             StructPhysicalData structPhysicalData = 
                                   objItem.getStructPhysicalData(this.listStructSol);
             listPhysicalData.add(structPhysicalData); 

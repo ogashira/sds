@@ -1,11 +1,10 @@
 package components.calcComponents;
 
-import interfaces.PhysicalValue;
 import structures.*;
 import java.util.*;
 
 
-public class ImpMaxValue implements PhysicalValue {
+public class ImpMaxValue implements IFPhysicalValue {
 
     private String physicalItem;
 

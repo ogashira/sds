@@ -9,15 +9,13 @@ import org.apache.poi.ss.usermodel.CreationHelper;
 import org.apache.poi.ss.usermodel.FormulaEvaluator;
 import org.apache.poi.ss.usermodel.Workbook;
 
-import excels.formats.insertToFormat.InsertJapFormat;
-import interfaces.SdsFormat;
 import structures.StructInputForm;
 import structures.StructTableForNotice;
 
 
 
 
-public class BpoJap implements SdsFormat {
+public class BpoJap implements IFSdsFormat{
 	//列も行もexcelのとおり1ｽﾀｰﾄ。実際に使うときは-1
 	//{行, 列, MAX文字数}
 
@@ -97,8 +95,8 @@ public class BpoJap implements SdsFormat {
 
 	//成分表の最初と最後の行、列の最大バイト数 MSｺﾞｼｯｸでﾌｫﾝﾄｻｲｽﾞ10の場合
 	private Map<String, Integer> tableComponentSize;
-
 	private InsertJapFormat insertJapFormat;
+
 
 
 

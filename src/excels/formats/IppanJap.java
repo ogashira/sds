@@ -9,24 +9,16 @@ import org.apache.poi.ss.usermodel.CreationHelper;
 import org.apache.poi.ss.usermodel.FormulaEvaluator;
 import org.apache.poi.ss.usermodel.Workbook;
 
-import excels.formats.insertToFormat.InsertJapFormat;
-import interfaces.SdsFormat;
 import structures.StructInputForm;
 import structures.StructTableForNotice;
 
 
 
 
-public class IppanJap implements SdsFormat {
+public class IppanJap implements IFSdsFormat {
 	//列も行もexcelのとおり1ｽﾀｰﾄ。実際に使うときは-1
 	//{行, 列, MAX文字数}
 
-	//作成・改訂
-	private final int[] DATE = {1, 22, 0};
-	//製品名
-	private final int[] HINMEI = {7, 9, 0};
-	//作成者名
-	private final int[] TANTOU = {11, 9, 0};
 	//推奨用途
 	private final int[] YOUTO = {15, 9, 0};
 	//国/地域情報
@@ -98,15 +90,12 @@ public class IppanJap implements SdsFormat {
 
 	//成分表の最初と最後の行、列の最大バイト数 MSｺﾞｼｯｸでﾌｫﾝﾄｻｲｽﾞ10の場合
 	private Map<String, Integer> tableComponentSize;
-
 	private InsertJapFormat insertJapFormat;
 
 
+
 	public IppanJap(StructInputForm inputForm) {
-
-
-		insertJapFormat = new InsertJapFormat(inputForm, "ippanJap");
-
+		insertJapFormat = new InsertJapFormat(inputForm, "ippanJap"); //ippanJap : sdsType
 		tableComponentSize = new HashMap<>();
 		tableComponentSize.put("tableForNoticeSttRow", 127);
 		tableComponentSize.put("tableForNoticeEndRow", 147);
