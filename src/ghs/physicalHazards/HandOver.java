@@ -30,9 +30,9 @@ public class HandOver {
 
 	//オーバーロード resultDbがわたってきたら可燃性固体をインスタンス化する
 	public static Map<String, String> getPhysicalHazardsMap(List<StructSolDb> resultDb) {
-		IFPhysicalHazards IPCH = new CombustibleSolid(resultDb);
+		IFPhysicalHazards physicalHazards = new CombustibleSolid(resultDb);
 
-		return IPCH.getPhysicalHazardsMap();
+		return physicalHazards.getPhysicalHazardsMap();
 	}
 
 
