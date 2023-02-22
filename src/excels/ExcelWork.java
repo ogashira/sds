@@ -7,11 +7,8 @@ import java.util.Map;
 
 import csves.DownLoadCsv;
 import csves.GetPath;
-import excels.formats.BpoJap;
+import excels.formats.FormatObjFactory;
 import excels.formats.IFSdsFormat;
-import excels.formats.IppanJap;
-import excels.formats.MetalJap;
-import excels.formats.YuseiJap;
 import ghs.physicalHazards.HandOver;
 import structures.StructInputForm;
 import structures.StructPhysicalData;
@@ -25,77 +22,62 @@ public class ExcelWork {
 	private StructInputForm inputForm;
 	private List<StructSolDb> resultDb;
 	private IFSdsFormat sdsFormat;
+	private HandOver handOver;
 
 	public ExcelWork(StructInputForm inputForm, List<StructSolDb> resultDb) {
 		this.inputForm = inputForm;
 		this.resultDb = resultDb;
+		sdsFormat = FormatObjFactory.create(inputForm);
+		handOver = new HandOver();
 	}
 
 
+	/*
 	public void instanceExcel() {
         //excelのsdsFormatをｲﾝｽﾀﾝｽ化する
-		sdsFormat = null;
-        //try {
-        	switch (inputForm.paintType) {
-        	case "Ippan":
-				sdsFormat = new IppanJap(inputForm);
-				break;
-        	case "Yusei":
-				sdsFormat = new YuseiJap(inputForm);
-				break;
-        	case "Metal":
-				sdsFormat = new MetalJap(inputForm);
-				break;
-        	case "Bpo":
-				sdsFormat = new BpoJap(inputForm);
-				break;
-        	}
-        //}catch(FileNotFoundException e) {
-        //	System.out.println("Formatﾌｧｲﾙがみつかりません");
-        //}catch(IOException e) {
-        //	System.out.println("Formatﾌｧｲﾙにｱｸｾｽできません");
-        //}
+		sdsFormat = FormatObjFactory.create(inputForm);
 	}
+	*/
 
 
 	public void insertHeader() {
 		sdsFormat.insertHeader();
 	}
 
-	public void insertDate() {
+	void insertDate() {
 		Calendar cal = Calendar.getInstance();
 		SimpleDateFormat dtf = new SimpleDateFormat("yyyy年MM月dd日");
 		String date = dtf.format(cal.getTime());
-		sdsFormat.insertInfo(date, "date");
+		sdsFormat.insertSection1(date, "date");
 	}
 
-	public void insertHinmei() {
-		sdsFormat.insertInfo(inputForm.displayName, "hinmei");
+	void insertHinmei() {
+		sdsFormat.insertSection1(inputForm.displayName, "hinmei");
 	}
 
-	public void insertTantou() {
-		sdsFormat.insertInfo(inputForm.tantou, "tantou");
+	void insertTantou() {
+		sdsFormat.insertSection1(inputForm.tantou, "tantou");
 	}
 
-	public void insertYouto() {
+	void insertYouto() {
 
 	}
 
-	public void insertIsSingle() {
+	void insertIsSingle() {
 		String isSingle = "";
 		if(inputForm.singleMixture.equals("Single")) {
 			isSingle = "化学物質";
 		}else {
 			isSingle = "混合物";
 		}
-		sdsFormat.insertInfo(isSingle, "isSingle");
+		sdsFormat.insertSection3(isSingle, "isSingle");
 	}
 
-	public void insertHinmei2() {
-		sdsFormat.insertInfo(inputForm.displayName, "hinmei2");
+	void insertHinmei2() {
+		sdsFormat.insertSection3(inputForm.displayName, "hinmei2");
 	}
 
-	public void insertKanriNoudo() {
+	void insertKanriNoudo() {
 		String kanriNoudo = "";
 		float smaller = 9999;
 		for(StructSolDb line : resultDb) {
@@ -107,10 +89,10 @@ public class ExcelWork {
 		}else {
 			kanriNoudo = smaller + "ppm";
 		}
-		sdsFormat.insertInfo(kanriNoudo, "kanriNoudo");
+		sdsFormat.insertSection8(kanriNoudo, "kanriNoudo");
 	}
 
-	public void insertAcgih() {
+	void insertAcgih() {
 		String acgih = "";
 		String acgihYouso = "";
 		float smaller = 9999;
@@ -137,12 +119,12 @@ public class ExcelWork {
 			acgih = smaller + "ppm";
 			acgihYouso = "(" + acgihYouso + "により類推)";
 		}
-		sdsFormat.insertInfo(acgih, "acgih");
-		sdsFormat.insertInfo(acgihYouso, "acgihYouso");
+		sdsFormat.insertSection8(acgih, "acgih");
+		sdsFormat.insertSection8(acgihYouso, "acgihYouso");
 	}
 
 
-	public void insertNiSsanEi() {
+	void insertNiSsanEi() {
 		String niSsanEi = "";
 		String niSsanEiYouso = "";
 		float smaller = 9999;
@@ -169,12 +151,12 @@ public class ExcelWork {
 			niSsanEi = smaller + "ppm";
 			niSsanEiYouso = "(" + niSsanEiYouso + "により類推)";
 		}
-		sdsFormat.insertInfo(niSsanEi, "niSsanEi");
-		sdsFormat.insertInfo(niSsanEiYouso, "niSsanEiYouso");
+		sdsFormat.insertSection8(niSsanEi, "niSsanEi");
+		sdsFormat.insertSection8(niSsanEiYouso, "niSsanEiYouso");
 
 	}
 
-	public void insertCondition() {
+	void insertCondition() {
 		/*
 		 * 物理的状態と色を求めて、insertInfoに送る
 		 * 塗料外観の文字列中に"液体"が含まれていれば、状態は液体で、色は
@@ -193,14 +175,14 @@ public class ExcelWork {
 			color = "銀色";
 		}
 
-		sdsFormat.insertInfo(condition, "condition");
-		sdsFormat.insertInfo(color, "color");
+		sdsFormat.insertSection9(condition, "condition");
+		sdsFormat.insertSection9(color, "color");
 	}
 
 
 
 
-	public void insertPhysicalData(List<StructPhysicalData> listPhysicalData) {
+	void insertPhysicalData(List<StructPhysicalData> listPhysicalData) {
 		String boilPoint = "";
 		String expLowerLimit = "";
 		String expUpperLimit = "";
@@ -247,23 +229,23 @@ public class ExcelWork {
 				}
 			}
 		}
-		sdsFormat.insertInfo(boilPoint, "boilPoint");
-		sdsFormat.insertInfo(expLowerLimit, "lowerLimit");
-		sdsFormat.insertInfo(expUpperLimit, "upperLimit");
-		sdsFormat.insertInfo(flashPoint, "flashPoint");
-		sdsFormat.insertInfo(ignitionPoint, "ignitionPoint");
-		sdsFormat.insertInfo(vaporPressure, "vaporPressure");
+		sdsFormat.insertSection9(boilPoint, "boilPoint");
+		sdsFormat.insertSection9(expLowerLimit, "lowerLimit");
+		sdsFormat.insertSection9(expUpperLimit, "upperLimit");
+		sdsFormat.insertSection9(flashPoint, "flashPoint");
+		sdsFormat.insertSection9(ignitionPoint, "ignitionPoint");
+		sdsFormat.insertSection9(vaporPressure, "vaporPressure");
 	}
 
 
 
-	public void insertSG() {
+	void insertSG() {
 		String SG = inputForm.SG;
-		sdsFormat.insertInfo(SG, "SG");
+		sdsFormat.insertSection9(SG, "SG");
 	}
 
 
-	public void insertUnInfo(StructUnInfo unInfo,
+	void insertUnInfo(StructUnInfo unInfo,
 			                List<StructPhysicalData> listPhysicalData) {
 		float flashPoint = 9999;
 		if(inputForm.singleMixture == "Single") {
@@ -289,14 +271,14 @@ public class ExcelWork {
 				unInfo.unYouki = "非危険物";
 			}
 		}
-		sdsFormat.insertInfo(unInfo.unNo, "unNo");
-		sdsFormat.insertInfo(unInfo.unName, "unName");
-		sdsFormat.insertInfo(unInfo.unClass, "unClass");
-		sdsFormat.insertInfo(unInfo.unYouki, "unYouki");
+		sdsFormat.insertSection14(unInfo.unNo, "unNo");
+		sdsFormat.insertSection14(unInfo.unName, "unName");
+		sdsFormat.insertSection14(unInfo.unClass, "unClass");
+		sdsFormat.insertSection14(unInfo.unYouki, "unYouki");
 
 	}
 
-	public void insertGanGensei(List<StructSolDb> listStructSol) {
+	void insertGanGensei(List<StructSolDb> listStructSol) {
 		/*
 		 * がん原生物質.csvを取り込んで、そこに記載されているcasNoが
 		 * listStructSolに存在したら、物質名をinsertInfo(str, item)に
@@ -358,12 +340,12 @@ public class ExcelWork {
 		}
 
 		//strとitemをexcelFormatに渡す
-		sdsFormat.insertInfo(ganGensei, "ganGensei");
+		sdsFormat.insertSection15(ganGensei, "ganGensei");
 	}
 
 
 
-	public void insertTokkasoku() {
+	void insertTokkasoku() {
 		//tableForNoticeから、特化則の第一類、第二類、第三類に挿入する文字を
 		//作って、excelFormatに渡す。
 
@@ -398,13 +380,13 @@ public class ExcelWork {
 		}
 
 		//それぞれの文字列をexcelFormatに渡す
-		sdsFormat.insertInfo(tokkasoku1, "tokkasoku1");
-		sdsFormat.insertInfo(tokkasoku2, "tokkasoku2");
-		sdsFormat.insertInfo(tokkasoku3, "tokkasoku3");
+		sdsFormat.insertSection15(tokkasoku1, "tokkasoku1");
+		sdsFormat.insertSection15(tokkasoku2, "tokkasoku2");
+		sdsFormat.insertSection15(tokkasoku3, "tokkasoku3");
 	}
 
 
-	public void insertYuukisoku() {
+	void insertYuukisoku() {
 
         //有機則第一種が５％以上含有している場合は第一種、第二種が５％以上
         //含有している場合は第二種、第三種が５％以上含有している場合は
@@ -434,11 +416,11 @@ public class ExcelWork {
 			yuukisokuKubun = "第三種有機溶剤等";
 		}
 
-		sdsFormat.insertInfo(yuukisokuKubun, "yuukisoku");
+		sdsFormat.insertSection15(yuukisokuKubun, "yuukisoku");
 	}
 
 
-	public void insertLabelDisplay(List<StructTableForLabel> tableForLabel) {
+	void insertLabelDisplay(List<StructTableForLabel> tableForLabel) {
 
         //名称を表示する物質 tableForLabelのStructTableForLabel.isDisplay
         //がtrueのものを挿入する。
@@ -454,11 +436,11 @@ public class ExcelWork {
 				}
 			}
 		}
-		sdsFormat.insertInfo(labelDisplay, "labelDisplay");
+		sdsFormat.insertSection15(labelDisplay, "labelDisplay");
 	}
 
 
-	public void insertSdsNotification() {
+	void insertSdsNotification() {
 
 		//ratioが、StructSolDb rouanMin以上の物質を挿入する
 
@@ -473,12 +455,12 @@ public class ExcelWork {
 				}
 			}
 		}
-		sdsFormat.insertInfo(sdsNotification, "sdsNotification");
+		sdsFormat.insertSection15(sdsNotification, "sdsNotification");
 
 	}
 
 
-	public void insertPrtr() {
+	void insertPrtr() {
 
 		String prtr1 = "該当なし";
 		String prtr2 = "該当なし";
@@ -507,13 +489,13 @@ public class ExcelWork {
 				}
 			}
 		}
-		sdsFormat.insertInfo(prtr1, "prtr1");
-		sdsFormat.insertInfo(prtr2, "prtr2");
-		sdsFormat.insertInfo(prtrToku1, "prtrToku1");
+		sdsFormat.insertSection15(prtr1, "prtr1");
+		sdsFormat.insertSection15(prtr2, "prtr2");
+		sdsFormat.insertSection15(prtrToku1, "prtrToku1");
 	}
 
 
-	public void insertKasinhouYuusen() {
+	void insertKasinhouYuusen() {
 
 		String kasinhouYuusen = "該当なし";
 		for(StructSolDb line : resultDb) {
@@ -525,12 +507,12 @@ public class ExcelWork {
 				}
 			}
 		}
-		sdsFormat.insertInfo(kasinhouYuusen, "kasinhouYuusen");
+		sdsFormat.insertSection15(kasinhouYuusen, "kasinhouYuusen");
 	}
 
 
 
-	public void insertPhysicalHazards(List<StructPhysicalData> listPhysicalData) {
+	void insertPhysicalHazards(List<StructPhysicalData> listPhysicalData) {
 		float flashPoint = 9999;
 		float boilingPoint = 9999;
 
@@ -552,24 +534,24 @@ public class ExcelWork {
 		Map<String, String> physicalHazardsMap;
 		if(inputForm.singleMixture.equals("Single") &&
 				                            inputForm.hinban.contains("-MT-")) {
-			physicalHazardsMap = HandOver.getPhysicalHazardsMap(resultDb);
+			physicalHazardsMap = handOver.getPhysicalHazardsMap(resultDb);
 		}else {
 			physicalHazardsMap =
-				 HandOver.getPhysicalHazardsMap(flashPoint, boilingPoint);
+				 handOver.getPhysicalHazardsMap(flashPoint, boilingPoint);
 		}
 
 
 
 	}
 
-	public void insertShoubouhou() {
+	void insertShoubouhou() {
 
 	}
 
 
 
 
-	public void insertComponent(List<StructTableForNotice> tableForNotice) {
+	void insertComponent(List<StructTableForNotice> tableForNotice) {
 
         //最後に成分表を挿入して不要な行を削除する。、ファイルに出力
 		sdsFormat.insertTableOfComponent(tableForNotice);
@@ -578,7 +560,7 @@ public class ExcelWork {
 
 
 
-	public void outputExcel() {
+	void outputExcel() {
 		sdsFormat.outputExcel();
 
 	}

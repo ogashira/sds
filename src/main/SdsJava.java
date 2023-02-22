@@ -1,4 +1,5 @@
 package main;
+
 import gui.InputForm;
 
 public class SdsJava {

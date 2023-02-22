@@ -14,8 +14,8 @@ import structures.StructTableForNotice;
 
 
 
-
-public class BpoJap extends ABSJapFormat{
+public class BpoJap {
+//public class BpoJap extends ABSJapFormat{
 	//列も行もexcelのとおり1ｽﾀｰﾄ。実際に使うときは-1
 	//{行, 列, MAX文字数}
 
@@ -115,7 +115,6 @@ public class BpoJap extends ABSJapFormat{
 	}
 
 
-	@Override
 	public void insertHeader() {
 		insertJapFormat.insertHeader();
 
@@ -124,7 +123,6 @@ public class BpoJap extends ABSJapFormat{
 
 
 
-	@Override
     public void insertInfo(String str, String item) {
 		// str : 実際に挿入する文字列
 		// item : "tokkasoku1", "hinmei" など
@@ -175,7 +173,6 @@ public class BpoJap extends ABSJapFormat{
 
 
 
-	@Override
 	public void insertTableOfComponent(
                                List<StructTableForNotice> tableForNotice) {
 
@@ -184,46 +181,36 @@ public class BpoJap extends ABSJapFormat{
 				                                       tableComponentSize);
     }
 
-	@Override
     public void outputExcel() {
 		insertJapFormat.outputExcel();
     }
 
 
 
-	@Override
 	public void insertSection3() {
 	}
 
-	@Override
 	public void insertComponents() {
 	}
 
-	@Override
 	public void insertSection8() {
 	}
 
-	@Override
 	public void insertSection9() {
 	}
 
-	@Override
 	public void insertSection11() {
 	}
 
-	@Override
 	public void insertSection12() {
 	}
 
-	@Override
 	public void insertSection13() {
 	}
 
-	@Override
 	public void insertSection14() {
 	}
 
-	@Override
 	public void insertSection15() {
 	}
 

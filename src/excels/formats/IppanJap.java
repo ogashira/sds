@@ -1,4 +1,5 @@
 package excels.formats;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,14 +20,16 @@ public class IppanJap extends ABSJapFormat {
 	//列も行もexcelのとおり1ｽﾀｰﾄ。実際に使うときは-1
 	//{行, 列, MAX文字数}
 
-	//推奨用途
-	private final int[] YOUTO = {15, 9, 0};
 	//国/地域情報
 	private final int[] TIIKI_INFO = {117, 6, 0};
+
+	//Section3
 	//単一化学物質・混合物の区別
 	private final int[] IS_SINGLE = {121, 7, 0};
 	//製品名２
 	private final int[] HINMEI2 = {122, 3, 0};
+
+	//Section8
 	//管理濃度
 	private final int[] KANRI_NOUDO = {240, 7, 0};
 	//ACGIH
@@ -37,6 +40,8 @@ public class IppanJap extends ABSJapFormat {
 	private final int[] NISSANEI = {243, 7, 0};
 	//日本産業衛生学会 要素　～より類推
 	private final int[] NISSANEI_YOUSO = {243, 9, 79};
+
+	//Section9
 	//物理的状態
 	private final int[] CONDITION = {258, 9, 0};
 	//色
@@ -55,6 +60,8 @@ public class IppanJap extends ABSJapFormat {
 	private final int[] VAPOR_PRESSURE = {275, 9, 0};
 	//密度/相対密度
 	private final int[] SG = {276, 9, 0};
+
+	//Section14
 	//国連番号
 	private final int[] UN_NO = {345, 9, 0};
 	//品名（国連輸送名）
@@ -63,6 +70,8 @@ public class IppanJap extends ABSJapFormat {
 	private final int[] UN_CLASS = {347, 9, 0};
 	//容器等級
 	private final int[] UN_YOUKI = {348, 9, 0};
+
+	//Section15
 	//がん原生物質の挿入行
 	private final int[] GAN_GENSEI = {368, 10, 77};
 	//特化則の挿入行
@@ -95,6 +104,7 @@ public class IppanJap extends ABSJapFormat {
 
 
 	public IppanJap(StructInputForm inputForm) {
+		super();
 		insertJapFormat = new InsertJapFormat(inputForm, "ippanJap"); //ippanJap : sdsType
 		tableComponentSize = new HashMap<>();
 		tableComponentSize.put("tableForNoticeSttRow", 127);
@@ -107,17 +117,13 @@ public class IppanJap extends ABSJapFormat {
 
 	}
 
-
-	@Override
 	public void insertHeader() {
+		//super.insertHeader();
 		insertJapFormat.insertHeader();
 	}
 
-
-
-
 	@Override
-    public void insertInfo(String str, String item) {
+	public void insertSection1(String str, String item) {
 		// str : 実際に挿入する文字列
 		// item : "tokkasoku1", "hinmei" など
 		//tiikiInfo, syoubouhouはここでは挿入しない。GHS関連データ
@@ -128,14 +134,42 @@ public class IppanJap extends ABSJapFormat {
 		case "hinmei"         :insertCell = HINMEI          ;break;
 		case "tantou"         :insertCell = TANTOU          ;break;
 		case "youto"          :insertCell = YOUTO           ;break;
+		}
+		insertJapFormat.insertInfo(str, item, insertCell);
+	}
+
+	@Override
+    public void insertSection3(String str, String item) {
+		// str : 実際に挿入する文字列
+		// item : "tokkasoku1", "hinmei" など
+		//tiikiInfo, syoubouhouはここでは挿入しない。GHS関連データ
+		//挿入の時に行う。
+		int[] insertCell = null;
+		switch(item) {
 		case "tiikiInfo"      :insertCell = TIIKI_INFO      ;break;
 		case "isSingle"       :insertCell = IS_SINGLE       ;break;
 		case "hinmei2"        :insertCell = HINMEI2         ;break;
+		}
+		insertJapFormat.insertInfo(str, item, insertCell);
+	}
+
+	@Override
+	public void insertSection8(String str, String item) {
+		int[] insertCell = null;
+		switch(item) {
 		case "kanriNoudo"     :insertCell = KANRI_NOUDO     ;break;
 		case "acgih"          :insertCell = ACGIH           ;break;
 		case "acgihYouso"     :insertCell = ACGIH_YOUSO     ;break;
 		case "niSsanEi"       :insertCell = NISSANEI        ;break;
 		case "niSsanEiYouso"  :insertCell = NISSANEI_YOUSO  ;break;
+		}
+		insertJapFormat.insertInfo(str, item, insertCell);
+	}
+
+	@Override
+	public void insertSection9(String str, String item) {
+		int[] insertCell = null;
+		switch(item) {
 		case "condition"      :insertCell = CONDITION       ;break;
 		case "color"          :insertCell = COLOR           ;break;
 		case "boilPoint"      :insertCell = BOIL_POINT      ;break;
@@ -145,10 +179,38 @@ public class IppanJap extends ABSJapFormat {
 		case "ignitionPoint"  :insertCell = IGNITION_POINT  ;break;
 		case "vaporPressure"  :insertCell = VAPOR_PRESSURE  ;break;
 		case "SG"             :insertCell = SG              ;break;
+		}
+		insertJapFormat.insertInfo(str, item, insertCell);
+	}
+
+
+	@Override
+	public void insertSection11() {
+	}
+
+
+
+	@Override
+	public void insertSection12() {
+	}
+
+	@Override
+	public void insertSection14(String str, String item) {
+		int[] insertCell = null;
+		switch(item) {
 		case "unNo"           :insertCell = UN_NO           ;break;
 		case "unName"         :insertCell = UN_NAME         ;break;
 		case "unClass"        :insertCell = UN_CLASS        ;break;
 		case "unYouki"        :insertCell = UN_YOUKI        ;break;
+		}
+		insertJapFormat.insertInfo(str, item, insertCell);
+	}
+
+
+	@Override
+	public void insertSection15(String str, String item) {
+		int[] insertCell = null;
+		switch(item) {
 		case "ganGensei"      :insertCell = GAN_GENSEI      ;break;
 		case "tokkasoku1"     :insertCell = TOKKASOKU1      ;break;
 		case "tokkasoku2"     :insertCell = TOKKASOKU2      ;break;
@@ -162,7 +224,6 @@ public class IppanJap extends ABSJapFormat {
 		case "kasinhouYuusen" :insertCell = KASINHOU_YUUSEN ;break;
 		case "syoubouhou"     :insertCell = SHOUBOUHOU      ;break;
 		}
-
 
 		insertJapFormat.insertInfo(str, item, insertCell);
     }
@@ -188,41 +249,13 @@ public class IppanJap extends ABSJapFormat {
 
 
 
-	@Override
-	public void insertSection3() {
-	}
 
-	@Override
-	public void insertComponents() {
-	}
 
-	@Override
-	public void insertSection8() {
-	}
 
-	@Override
-	public void insertSection9() {
-	}
 
-	@Override
-	public void insertSection11() {
-	}
 
-	@Override
-	public void insertSection12() {
-	}
 
-	@Override
-	public void insertSection13() {
-	}
 
-	@Override
-	public void insertSection14() {
-	}
-
-	@Override
-	public void insertSection15() {
-	}
 
 
 
@@ -269,6 +302,62 @@ public class IppanJap extends ABSJapFormat {
         }
 
     }
+
+
+
+	@Override
+	public void insertSection11(String str, String item) {
+		// TODO 自動生成されたメソッド・スタブ
+
+	}
+
+
+
+	@Override
+	public void insertSection12(String str, String item) {
+		// TODO 自動生成されたメソッド・スタブ
+
+	}
+
+
+
+	@Override
+	public void insertSection3() {
+		// TODO 自動生成されたメソッド・スタブ
+
+	}
+
+
+
+	@Override
+	public void insertSection8() {
+		// TODO 自動生成されたメソッド・スタブ
+
+	}
+
+
+
+	@Override
+	public void insertSection9() {
+		// TODO 自動生成されたメソッド・スタブ
+
+	}
+
+
+
+	@Override
+	public void insertSection14() {
+		// TODO 自動生成されたメソッド・スタブ
+
+	}
+
+
+
+	@Override
+	public void insertSection15() {
+		// TODO 自動生成されたメソッド・スタブ
+
+	}
 
 
 }
