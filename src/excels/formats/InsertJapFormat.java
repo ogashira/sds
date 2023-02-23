@@ -35,7 +35,11 @@ class InsertJapFormat {
 	private FileInputStream in;
 
 
-	InsertJapFormat(StructInputForm inputForm, String sdsType) {
+	public InsertJapFormat(){
+
+	}
+
+	public InsertJapFormat(StructInputForm inputForm, String sdsType) {
 		// sdsType = ippanJap, yuseiJap, bpoJap, metalJap...
         String ExcelPath = GetPath.getPath(sdsType);
         this.inputForm = inputForm;
@@ -52,7 +56,7 @@ class InsertJapFormat {
 	}
 
 
-	void insertHeader() {
+	public void insertHeader() {
 		Header header = sh.getHeader();
 		String page = HSSFFooter.page() + "/" + HSSFFooter.numPages();
 		header.setRight(inputForm.displayName + " : " + page);

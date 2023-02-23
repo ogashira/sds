@@ -63,7 +63,7 @@ public class InsertExcel {
 
         //エクセルのformatをｲﾝｽﾀﾝｽ化する。ippan or bpo or metal or yusei
         ExcelWork excelWork = new ExcelWork(inputForm, resultDb);
-        excelWork.instanceExcel();
+        //excelWork.instanceExcel();
 
         excelWork.insertHeader();
         excelWork.insertDate();

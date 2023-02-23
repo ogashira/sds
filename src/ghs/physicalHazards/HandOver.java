@@ -10,61 +10,62 @@ public class HandOver {
 	 * 物理化学的危険性データの受け渡しを行う。
 	 * physicalHazardsパッケージでは唯一のpublicｸﾗｽ
 	 */
-	private static String physicoKubun;
-	private static String physicoPictogram;
-	private static String physicoSignalWord;
-	private static String physicoHazardInfo;
-	private static String syoubouhou;
-
-
+	private String physicalKubun;
+	private String physicalPictogram;
+	private String physicalSignalWord;
+	private String physicalHazardInfo;
+	private String syoubouhou;
 
 
 	//オーバーロード flashPoint, boilingPointが渡ってきたら引火性液体をインスタンス化する
-	public static Map<String, String> getPhysicalHazardsMap(
-			                            float flashPoint, float boilingPoint) {
-		IFPhysicalHazards physicalHazards = new FlammableLiquid(
-				                                       flashPoint, boilingPoint);
+	public Map<String, String> getPhysicalHazardsMap(float flashPoint,
+			                                             float boilingPoint){
 
-		return physicalHazards.getPhysicalHazardsMap();
+		IFPhysicalHazards hazardsObj = Factory.create(flashPoint, boilingPoint);
+
+		return hazardsObj.getPhysicalHazardsMap();
 	}
+
 
 	//オーバーロード resultDbがわたってきたら可燃性固体をインスタンス化する
-	public static Map<String, String> getPhysicalHazardsMap(List<StructSolDb> resultDb) {
-		IFPhysicalHazards physicalHazards = new CombustibleSolid(resultDb);
+	public Map<String, String> getPhysicalHazardsMap(
+			                                      List<StructSolDb> resultDb) {
 
-		return physicalHazards.getPhysicalHazardsMap();
+		IFPhysicalHazards hazardsObj = Factory.create(resultDb);
+
+		return hazardsObj.getPhysicalHazardsMap();
 	}
 
 
-	public static String getPhysicoKubun() {
-		return physicoKubun;
-	}
-
-
-
-
-	public static String getPhysicoPictogram() {
-		return physicoPictogram;
+	public String getPhysicalKubun() {
+		return physicalKubun;
 	}
 
 
 
 
-	public static String getPhysicoSignalWord() {
-		return physicoSignalWord;
+	public String getPhysicalPictogram() {
+		return physicalPictogram;
 	}
 
 
 
 
-	public static String getPhysicoHazardInfo() {
-		return physicoHazardInfo;
+	public String getPhysicalSignalWord() {
+		return physicalSignalWord;
 	}
 
 
 
 
-	public static String getSyoubouhou() {
+	public String getPhysicalHazardInfo() {
+		return physicalHazardInfo;
+	}
+
+
+
+
+	public String getSyoubouhou() {
 		return syoubouhou;
 	}
 
