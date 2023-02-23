@@ -35,11 +35,14 @@ class InsertJapFormat {
 	private FileInputStream in;
 
 
+    /*
 	public InsertJapFormat(){
-
+        System.out.println("引数なし");
 	}
+    */
 
-	public InsertJapFormat(StructInputForm inputForm, String sdsType) {
+	InsertJapFormat(StructInputForm inputForm, String sdsType) {
+        System.out.println("引数あり");
 		// sdsType = ippanJap, yuseiJap, bpoJap, metalJap...
         String ExcelPath = GetPath.getPath(sdsType);
         this.inputForm = inputForm;
@@ -56,7 +59,7 @@ class InsertJapFormat {
 	}
 
 
-	public void insertHeader() {
+	void insertHeader() {
 		Header header = sh.getHeader();
 		String page = HSSFFooter.page() + "/" + HSSFFooter.numPages();
 		header.setRight(inputForm.displayName + " : " + page);
@@ -282,5 +285,52 @@ class InsertJapFormat {
     }
 
 
+
+
+
+
+/*
+//これは使っていない
+    public String getStringValue(Cell cell) {
+
+        if (cell == null) {
+            return null;
+        }
+
+        switch (cell.getCellType()) {
+
+        case STRING:
+            return cell.getStringCellValue();
+
+        case NUMERIC:
+            return Double.toString(cell.getNumericCellValue());
+
+        case BOOLEAN:
+            return Boolean.toString(cell.getBooleanCellValue());
+
+        case FORMULA:
+            //計算結果を取得する
+            Workbook book = cell.getSheet().getWorkbook();
+            CreationHelper helper = book.getCreationHelper();
+            FormulaEvaluator evaluator = helper.createFormulaEvaluator();
+            CellValue value = evaluator.evaluate(cell);
+            switch (value.getCellType()) {
+                case STRING:
+                    return cell.getStringCellValue();
+                case NUMERIC:
+                    return Double.toString(cell.getNumericCellValue());
+                case BOOLEAN:
+                    return Boolean.toString(cell.getBooleanCellValue());
+                default:
+            }
+
+
+        default:
+            return null;
+
+        }
+
+    }
+    */
 
 }

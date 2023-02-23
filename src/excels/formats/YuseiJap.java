@@ -15,25 +15,21 @@ import structures.StructTableForNotice;
 
 
 
-public class YuseiJap  {
+public class YuseiJap extends ABSJapFormat  {
 //public class YuseiJap extends ABSJapFormat {
 	//列も行もexcelのとおり1ｽﾀｰﾄ。実際に使うときは-1
 	//{行, 列, MAX文字数}
 
-	//作成・改訂
-	private final int[] DATE = {1, 22, 0};
-	//製品名
-	private final int[] HINMEI = {7, 9, 0};
-	//作成者名
-	private final int[] TANTOU = {11, 9, 0};
-	//推奨用途
-	private final int[] YOUTO = {15, 9, 0};
 	//国/地域情報
 	private final int[] TIIKI_INFO = {117, 6, 0};
+    
+    //Section3
 	//単一化学物質・混合物の区別
 	private final int[] IS_SINGLE = {121, 7, 0};
 	//製品名２
 	private final int[] HINMEI2 = {122, 3, 0};
+    
+    //Section8
 	//管理濃度
 	private final int[] KANRI_NOUDO = {241, 7, 0};
 	//ACGIH
@@ -44,6 +40,8 @@ public class YuseiJap  {
 	private final int[] NISSANEI = {244, 7, 0};
 	//日本産業衛生学会 要素　～より類推
 	private final int[] NISSANEI_YOUSO = {244, 9, 79};
+
+    //Section9
 	//物理的状態
 	private final int[] CONDITION = {259, 9, 0};
 	//色
@@ -62,6 +60,8 @@ public class YuseiJap  {
 	private final int[] VAPOR_PRESSURE = {276, 9, 0};
 	//密度/相対密度
 	private final int[] SG = {277, 9, 0};
+
+    //Section14
 	//国連番号
 	private final int[] UN_NO = {346, 9, 0};
 	//品名（国連輸送名）
@@ -70,6 +70,8 @@ public class YuseiJap  {
 	private final int[] UN_CLASS = {348, 9, 0};
 	//容器等級
 	private final int[] UN_YOUKI = {349, 9, 0};
+
+    //Section15
 	//がん原生物質の挿入行
 	private final int[] GAN_GENSEI = {369, 10, 77};
 	//特化則の挿入行
@@ -97,7 +99,6 @@ public class YuseiJap  {
 
 	//成分表の最初と最後の行、列の最大バイト数 MSｺﾞｼｯｸでﾌｫﾝﾄｻｲｽﾞ10の場合
 	private Map<String, Integer> tableComponentSize;
-	private InsertJapFormat insertJapFormat;
 
 
 
@@ -118,29 +119,40 @@ public class YuseiJap  {
 
 
 
-	public void insertHeader() {
-		insertJapFormat.insertHeader();
-	}
-
-
-
-    public void insertInfo(String str, String item) {
+    @Override
+    public void insertSection3(String str, String item) {
 		// str : 実際に挿入する文字列
 		// item : "tokkasoku1", "hinmei" など
 		int[] insertCell = null;
 		switch(item) {
-		case "date"           :insertCell = DATE            ;break;
-		case "hinmei"         :insertCell = HINMEI          ;break;
-		case "tantou"         :insertCell = TANTOU          ;break;
-		case "youto"          :insertCell = YOUTO           ;break;
 		case "tiikiInfo"      :insertCell = TIIKI_INFO      ;break;
 		case "isSingle"       :insertCell = IS_SINGLE       ;break;
 		case "hinmei2"        :insertCell = HINMEI2         ;break;
+        }
+        insertJapFormat.insertInfo(str, item, insertCell);
+    }
+
+    @Override
+    public void insertSection8(String str, String item) {
+		// str : 実際に挿入する文字列
+		// item : "tokkasoku1", "hinmei" など
+		int[] insertCell = null;
+		switch(item) {
 		case "kanriNoudo"     :insertCell = KANRI_NOUDO     ;break;
 		case "acgih"          :insertCell = ACGIH           ;break;
 		case "acgihYouso"     :insertCell = ACGIH_YOUSO     ;break;
 		case "niSsanEi"       :insertCell = NISSANEI        ;break;
 		case "niSsanEiYouso"  :insertCell = NISSANEI_YOUSO  ;break;
+        }
+        insertJapFormat.insertInfo(str, item, insertCell);
+    }
+
+    @Override
+    public void insertSection9(String str, String item) {
+		// str : 実際に挿入する文字列
+		// item : "tokkasoku1", "hinmei" など
+		int[] insertCell = null;
+		switch(item) {
 		case "condition"      :insertCell = CONDITION       ;break;
 		case "color"          :insertCell = COLOR           ;break;
 		case "boilPoint"      :insertCell = BOIL_POINT      ;break;
@@ -150,10 +162,36 @@ public class YuseiJap  {
 		case "ignitionPoint"  :insertCell = IGNITION_POINT  ;break;
 		case "vaporPressure"  :insertCell = VAPOR_PRESSURE  ;break;
 		case "SG"             :insertCell = SG              ;break;
+        }
+		insertJapFormat.insertInfo(str, item, insertCell);
+    }
+
+    @Override
+    public void insertSection11(String str, String item) {
+    }
+
+
+
+    @Override
+    public void insertSection12(String str, String item) {
+    }
+
+	@Override
+	public void insertSection14(String str, String item) {
+		int[] insertCell = null;
+		switch(item) {
 		case "unNo"           :insertCell = UN_NO           ;break;
 		case "unName"         :insertCell = UN_NAME         ;break;
 		case "unClass"        :insertCell = UN_CLASS        ;break;
 		case "unYouki"        :insertCell = UN_YOUKI        ;break;
+        }
+		insertJapFormat.insertInfo(str, item, insertCell);
+    }
+
+	@Override
+	public void insertSection15(String str, String item) {
+		int[] insertCell = null;
+		switch(item) {
 		case "ganGensei"      :insertCell = GAN_GENSEI      ;break;
 		case "tokkasoku1"     :insertCell = TOKKASOKU1      ;break;
 		case "tokkasoku2"     :insertCell = TOKKASOKU2      ;break;
@@ -168,13 +206,12 @@ public class YuseiJap  {
 		case "syoubouhou"     :insertCell = SHOUBOUHOU      ;break;
 		}
 
-
 		insertJapFormat.insertInfo(str, item, insertCell);
     }
 
 
 
-
+    @Override
 	public void insertTableOfComponent(
                                List<StructTableForNotice> tableForNotice) {
 
@@ -183,101 +220,8 @@ public class YuseiJap  {
 	}
 
 
-
+    @Override
     public void outputExcel() {
 		insertJapFormat.outputExcel();
     }
-
-
-
-
-	public void insertSection3() {
-	}
-
-
-	public void insertComponents() {
-	}
-
-
-	public void insertSection8() {
-	}
-
-
-	public void insertSection9() {
-	}
-
-
-	public void insertSection11() {
-	}
-
-
-	public void insertSection12() {
-	}
-
-
-	public void insertSection13() {
-	}
-
-
-	public void insertSection14() {
-	}
-
-
-	public void insertSection15() {
-	}
-
-
-
-
-
-
-
-//これは使っていない
-    public String getStringValue(Cell cell) {
-
-        if (cell == null) {
-            return null;
-        }
-
-        switch (cell.getCellType()) {
-
-        case STRING:
-            return cell.getStringCellValue();
-
-        case NUMERIC:
-            return Double.toString(cell.getNumericCellValue());
-
-        case BOOLEAN:
-            return Boolean.toString(cell.getBooleanCellValue());
-
-        case FORMULA:
-            //計算結果を取得する
-            Workbook book = cell.getSheet().getWorkbook();
-            CreationHelper helper = book.getCreationHelper();
-            FormulaEvaluator evaluator = helper.createFormulaEvaluator();
-            CellValue value = evaluator.evaluate(cell);
-            switch (value.getCellType()) {
-                case STRING:
-                    return cell.getStringCellValue();
-                case NUMERIC:
-                    return Double.toString(cell.getNumericCellValue());
-                case BOOLEAN:
-                    return Boolean.toString(cell.getBooleanCellValue());
-                default:
-            }
-
-
-        default:
-            return null;
-
-        }
-
-    }
-
-
-
-
-
-
-
 }

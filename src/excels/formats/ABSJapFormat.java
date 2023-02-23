@@ -60,13 +60,18 @@ abstract class ABSJapFormat implements IFSdsFormat {
 	//危険有害性情報
 	final int[] HAZARDS_INFO = {68, 6, 0};
 
-	private InsertJapFormat insertJapFormat;
+	protected InsertJapFormat insertJapFormat;
 
+    /*
 	public ABSJapFormat(){
 		insertJapFormat = new InsertJapFormat();
+        System.out.println("super construter");
+
 	}
+    */
 
 
+	@Override
 	public void insertHeader() {
 		insertJapFormat.insertHeader();
 	}
@@ -105,6 +110,7 @@ abstract class ABSJapFormat implements IFSdsFormat {
 	}
 
 
+    /*
 	abstract public void insertSection3();
 
 	abstract public void insertTableOfComponent(List<StructTableForNotice> tableForNotice);
@@ -120,4 +126,5 @@ abstract class ABSJapFormat implements IFSdsFormat {
 	abstract public void insertSection14();
 
 	abstract public void insertSection15();
+    */
 }

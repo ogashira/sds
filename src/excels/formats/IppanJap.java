@@ -99,12 +99,11 @@ public class IppanJap extends ABSJapFormat {
 
 	//成分表の最初と最後の行、列の最大バイト数 MSｺﾞｼｯｸでﾌｫﾝﾄｻｲｽﾞ10の場合
 	private Map<String, Integer> tableComponentSize;
-	private InsertJapFormat insertJapFormat;
+	//private InsertJapFormat insertJapFormat;
 
 
 
 	public IppanJap(StructInputForm inputForm) {
-		super();
 		insertJapFormat = new InsertJapFormat(inputForm, "ippanJap"); //ippanJap : sdsType
 		tableComponentSize = new HashMap<>();
 		tableComponentSize.put("tableForNoticeSttRow", 127);
@@ -117,26 +116,6 @@ public class IppanJap extends ABSJapFormat {
 
 	}
 
-	public void insertHeader() {
-		//super.insertHeader();
-		insertJapFormat.insertHeader();
-	}
-
-	@Override
-	public void insertSection1(String str, String item) {
-		// str : 実際に挿入する文字列
-		// item : "tokkasoku1", "hinmei" など
-		//tiikiInfo, syoubouhouはここでは挿入しない。GHS関連データ
-		//挿入の時に行う。
-		int[] insertCell = null;
-		switch(item) {
-		case "date"           :insertCell = DATE            ;break;
-		case "hinmei"         :insertCell = HINMEI          ;break;
-		case "tantou"         :insertCell = TANTOU          ;break;
-		case "youto"          :insertCell = YOUTO           ;break;
-		}
-		insertJapFormat.insertInfo(str, item, insertCell);
-	}
 
 	@Override
     public void insertSection3(String str, String item) {
@@ -185,13 +164,13 @@ public class IppanJap extends ABSJapFormat {
 
 
 	@Override
-	public void insertSection11() {
+	public void insertSection11(String str, String item) {
 	}
 
 
 
 	@Override
-	public void insertSection12() {
+	public void insertSection12(String str, String item) {
 	}
 
 	@Override
@@ -246,118 +225,6 @@ public class IppanJap extends ABSJapFormat {
 		insertJapFormat.outputExcel();
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//これは使っていない
-    public String getStringValue(Cell cell) {
-
-        if (cell == null) {
-            return null;
-        }
-
-        switch (cell.getCellType()) {
-
-        case STRING:
-            return cell.getStringCellValue();
-
-        case NUMERIC:
-            return Double.toString(cell.getNumericCellValue());
-
-        case BOOLEAN:
-            return Boolean.toString(cell.getBooleanCellValue());
-
-        case FORMULA:
-            //計算結果を取得する
-            Workbook book = cell.getSheet().getWorkbook();
-            CreationHelper helper = book.getCreationHelper();
-            FormulaEvaluator evaluator = helper.createFormulaEvaluator();
-            CellValue value = evaluator.evaluate(cell);
-            switch (value.getCellType()) {
-                case STRING:
-                    return cell.getStringCellValue();
-                case NUMERIC:
-                    return Double.toString(cell.getNumericCellValue());
-                case BOOLEAN:
-                    return Boolean.toString(cell.getBooleanCellValue());
-                default:
-            }
-
-
-        default:
-            return null;
-
-        }
-
-    }
-
-
-
-	@Override
-	public void insertSection11(String str, String item) {
-		// TODO 自動生成されたメソッド・スタブ
-
-	}
-
-
-
-	@Override
-	public void insertSection12(String str, String item) {
-		// TODO 自動生成されたメソッド・スタブ
-
-	}
-
-
-
-	@Override
-	public void insertSection3() {
-		// TODO 自動生成されたメソッド・スタブ
-
-	}
-
-
-
-	@Override
-	public void insertSection8() {
-		// TODO 自動生成されたメソッド・スタブ
-
-	}
-
-
-
-	@Override
-	public void insertSection9() {
-		// TODO 自動生成されたメソッド・スタブ
-
-	}
-
-
-
-	@Override
-	public void insertSection14() {
-		// TODO 自動生成されたメソッド・スタブ
-
-	}
-
-
-
-	@Override
-	public void insertSection15() {
-		// TODO 自動生成されたメソッド・スタブ
-
-	}
 
 
 }

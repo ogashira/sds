@@ -32,11 +32,13 @@ public class Controller{
     	insertExcel.insertExcel();
 
     	insertExcel.printUnInfo();
+        /*
     	insertExcel.printInputForm();
     	insertExcel.printListPhysicalData();
     	insertExcel.printListStructSol();
     	insertExcel.printResultDb();
     	insertExcel.printTableForNotice();
+        */
 
 
 

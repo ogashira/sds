@@ -15,7 +15,7 @@ import structures.StructTableForNotice;
 
 
 
-public class MetalJap {
+public class MetalJap extends ABSJapFormat {
 //public class MetalJap extends ABSJapFormat{
 	//列も行もexcelのとおり1ｽﾀｰﾄ。実際に使うときは-1
 	//{行, 列, MAX文字数}
@@ -97,9 +97,6 @@ public class MetalJap {
 
 	//成分表の最初と最後の行、列の最大バイト数 MSｺﾞｼｯｸでﾌｫﾝﾄｻｲｽﾞ10の場合
 	private Map<String, Integer> tableComponentSize;
-	private InsertJapFormat insertJapFormat;
-
-
 
 
 
@@ -119,32 +116,36 @@ public class MetalJap {
 	}
 
 
-
-	public void insertHeader() {
-		insertJapFormat.insertHeader();
-	}
-
-
-
-
-
-    public void insertInfo(String str, String item) {
+    @Override
+    public void insertSection3(String str, String item) {
 		// str : 実際に挿入する文字列
 		// item : "tokkasoku1", "hinmei" など
 		int[] insertCell = null;
 		switch(item) {
-		case "date"           :insertCell = DATE            ;break;
-		case "hinmei"         :insertCell = HINMEI          ;break;
-		case "tantou"         :insertCell = TANTOU          ;break;
-		case "youto"          :insertCell = YOUTO           ;break;
 		case "tiikiInfo"      :insertCell = TIIKI_INFO      ;break;
 		case "isSingle"       :insertCell = IS_SINGLE       ;break;
 		case "hinmei2"        :insertCell = HINMEI2         ;break;
+		}
+		insertJapFormat.insertInfo(str, item, insertCell);
+	}
+
+	@Override
+	public void insertSection8(String str, String item) {
+		int[] insertCell = null;
+		switch(item) {
 		case "kanriNoudo"     :insertCell = KANRI_NOUDO     ;break;
 		case "acgih"          :insertCell = ACGIH           ;break;
 		case "acgihYouso"     :insertCell = ACGIH_YOUSO     ;break;
 		case "niSsanEi"       :insertCell = NISSANEI        ;break;
 		case "niSsanEiYouso"  :insertCell = NISSANEI_YOUSO  ;break;
+		}
+		insertJapFormat.insertInfo(str, item, insertCell);
+	}
+
+	@Override
+	public void insertSection9(String str, String item) {
+		int[] insertCell = null;
+		switch(item) {
 		case "condition"      :insertCell = CONDITION       ;break;
 		case "color"          :insertCell = COLOR           ;break;
 		case "boilPoint"      :insertCell = BOIL_POINT      ;break;
@@ -154,10 +155,37 @@ public class MetalJap {
 		case "ignitionPoint"  :insertCell = IGNITION_POINT  ;break;
 		case "vaporPressure"  :insertCell = VAPOR_PRESSURE  ;break;
 		case "SG"             :insertCell = SG              ;break;
+		}
+		insertJapFormat.insertInfo(str, item, insertCell);
+	}
+
+
+	@Override
+	public void insertSection11(String str, String item) {
+	}
+
+
+
+	@Override
+	public void insertSection12(String str, String item) {
+	}
+
+	@Override
+	public void insertSection14(String str, String item) {
+		int[] insertCell = null;
+		switch(item) {
 		case "unNo"           :insertCell = UN_NO           ;break;
 		case "unName"         :insertCell = UN_NAME         ;break;
 		case "unClass"        :insertCell = UN_CLASS        ;break;
 		case "unYouki"        :insertCell = UN_YOUKI        ;break;
+		}
+		insertJapFormat.insertInfo(str, item, insertCell);
+	}
+
+	@Override
+	public void insertSection15(String str, String item) {
+		int[] insertCell = null;
+		switch(item) {
 		case "ganGensei"      :insertCell = GAN_GENSEI      ;break;
 		case "tokkasoku1"     :insertCell = TOKKASOKU1      ;break;
 		case "tokkasoku2"     :insertCell = TOKKASOKU2      ;break;
@@ -171,14 +199,10 @@ public class MetalJap {
 		case "kasinhouYuusen" :insertCell = KASINHOU_YUUSEN ;break;
 		case "syoubouhou"     :insertCell = SHOUBOUHOU      ;break;
 		}
-
 		insertJapFormat.insertInfo(str, item, insertCell);
-
     }
 
-
-
-
+    @Override
 	public void insertTableOfComponent(
                                List<StructTableForNotice> tableForNotice) {
 
@@ -186,101 +210,10 @@ public class MetalJap {
 				                                       tableComponentSize);
     }
 
-
+    @Override
     public void outputExcel() {
 		insertJapFormat.outputExcel();
     }
-
-
-
-
-	public void insertSection3() {
-	}
-
-
-	public void insertComponents() {
-	}
-
-
-	public void insertSection8() {
-	}
-
-
-	public void insertSection9() {
-	}
-
-
-	public void insertSection11() {
-	}
-
-
-	public void insertSection12() {
-	}
-
-
-	public void insertSection13() {
-	}
-
-
-	public void insertSection14() {
-	}
-
-
-	public void insertSection15() {
-	}
-
-
-
-
-
-
-
-//これは使っていない
-    public String getStringValue(Cell cell) {
-
-        if (cell == null) {
-            return null;
-        }
-
-        switch (cell.getCellType()) {
-
-        case STRING:
-            return cell.getStringCellValue();
-
-        case NUMERIC:
-            return Double.toString(cell.getNumericCellValue());
-
-        case BOOLEAN:
-            return Boolean.toString(cell.getBooleanCellValue());
-
-        case FORMULA:
-            //計算結果を取得する
-            Workbook book = cell.getSheet().getWorkbook();
-            CreationHelper helper = book.getCreationHelper();
-            FormulaEvaluator evaluator = helper.createFormulaEvaluator();
-            CellValue value = evaluator.evaluate(cell);
-            switch (value.getCellType()) {
-                case STRING:
-                    return cell.getStringCellValue();
-                case NUMERIC:
-                    return Double.toString(cell.getNumericCellValue());
-                case BOOLEAN:
-                    return Boolean.toString(cell.getBooleanCellValue());
-                default:
-            }
-
-
-        default:
-            return null;
-
-        }
-
-    }
-
-
-
-
-
 
 
 }
