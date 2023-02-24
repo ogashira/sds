@@ -15,26 +15,31 @@ public class HandOver {
 	private String physicalSignalWord;
 	private String physicalHazardInfo;
 	private String syoubouhou;
+	private IFPhysicalHazards hazardsObj;
+	//FlammableLiquidまたはCombustibleSolidのインスタンス
 
 
-	//オーバーロード flashPoint, boilingPointが渡ってきたら引火性液体をインスタンス化する
-	public Map<String, String> getPhysicalHazardsMap(float flashPoint,
-			                                             float boilingPoint){
+	//コンストラクタオーバーロード flashPoint, boilingPointが
+	//渡ってきたら引火性液体をインスタンス化する
+	public HandOver(float flashPoint, float boilingPoint) {
 
-		IFPhysicalHazards hazardsObj = Factory.create(flashPoint, boilingPoint);
+		hazardsObj = Factory.create(flashPoint, boilingPoint);
+	}
+
+	//コンストラクタオーバーロード resultDbがわたってきたら
+	//可燃性固体をインスタンス化する
+	public HandOver(List<StructSolDb> resultDb) {
+
+		hazardsObj = Factory.create(resultDb);
+	}
+
+
+	public Map<String, String> getPhysicalHazardsMap(){
 
 		return hazardsObj.getPhysicalHazardsMap();
 	}
 
 
-	//オーバーロード resultDbがわたってきたら可燃性固体をインスタンス化する
-	public Map<String, String> getPhysicalHazardsMap(
-			                                      List<StructSolDb> resultDb) {
-
-		IFPhysicalHazards hazardsObj = Factory.create(resultDb);
-
-		return hazardsObj.getPhysicalHazardsMap();
-	}
 
 
 	public String getPhysicalKubun() {
@@ -66,7 +71,8 @@ public class HandOver {
 
 
 	public String getSyoubouhou() {
-		return syoubouhou;
+
+		return hazardsObj.getSyoubouhou();
 	}
 
 

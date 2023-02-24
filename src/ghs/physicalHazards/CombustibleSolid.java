@@ -75,8 +75,8 @@ class CombustibleSolid extends ABSPhysicalHazards{
 
 	@Override
 	public String getSyoubouhou() {
-		// TODO 自動生成されたメソッド・スタブ
-		return null;
+
+		return combustibleSolid.get(index)[5];
 	}
 
 	@Override
@@ -84,9 +84,12 @@ class CombustibleSolid extends ABSPhysicalHazards{
 		//物理化学的危険性の表physicalHazardsから、固体
 		//(3列目)のデータのHashMapを作る
 		Map<String, String> physicalHazardsMap = new HashMap<>();
-		for(String[] line: physicalHazards) {
-			physicalHazardsMap.put(line[0], line[2]);
+		for(int i=1; i<physicalHazards.size(); i++) {
+			physicalHazardsMap.put(physicalHazards.get(i)[0],
+					                          physicalHazards.get(i)[2]);
 			//line[0]は項目、line[2]は3列目だから、固体のデータ
+			//１行目の項目は抜くのでi=1から
+
 		}
 		String physicalKubun = this.getPhysicalKubun(index);
 		physicalHazardsMap.put("可燃性固体", physicalKubun);

@@ -3,12 +3,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.CellValue;
-import org.apache.poi.ss.usermodel.CreationHelper;
-import org.apache.poi.ss.usermodel.FormulaEvaluator;
-import org.apache.poi.ss.usermodel.Workbook;
-
 import structures.StructInputForm;
 import structures.StructTableForNotice;
 
@@ -19,14 +13,6 @@ public class BpoJap extends ABSJapFormat {
 	//列も行もexcelのとおり1ｽﾀｰﾄ。実際に使うときは-1
 	//{行, 列, MAX文字数}
 
-	//作成・改訂
-	private final int[] DATE = {1, 22, 0};
-	//製品名
-	private final int[] HINMEI = {7, 9, 0};
-	//作成者名
-	private final int[] TANTOU = {11, 9, 0};
-	//推奨用途
-	private final int[] YOUTO = {15, 9, 0};
 	//国/地域情報
 	private final int[] TIIKI_INFO = {127, 6, 0};
 	//単一化学物質・混合物の区別

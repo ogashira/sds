@@ -27,13 +27,6 @@ abstract class ABSPhysicalHazards implements
         DownLoadCsv dlCsv = new DownLoadCsv(file, encode);
         physicalHazards = dlCsv.getCsvData();
 
-
 	}
-
-
-
-
-
-
 
 }

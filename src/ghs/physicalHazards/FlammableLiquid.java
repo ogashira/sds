@@ -80,9 +80,11 @@ class FlammableLiquid extends ABSPhysicalHazards{
 		//物理化学的危険性の表physicalHazardsから、液体
 		//(２列目)のデータのHashMapを作る
 		Map<String, String> physicalHazardsMap = new HashMap<>();
-		for(String[] line: physicalHazards) {
-			physicalHazardsMap.put(line[0], line[1]);
+		for(int i=1; i<physicalHazards.size(); i++) {
+			physicalHazardsMap.put(physicalHazards.get(i)[0],
+					                          physicalHazards.get(i)[1]);
 			//line[0]は項目、line[1]は２列目だから、液体のデータ
+			//１行目の項目は抜くのでi=1から
 
 		}
 		String physicalKubun = this.getPhysicalKubun(index);

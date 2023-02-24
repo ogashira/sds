@@ -24,11 +24,37 @@ public class ExcelWork {
 	private IFSdsFormat sdsFormat;
 	private HandOver handOver;
 
-	public ExcelWork(StructInputForm inputForm, List<StructSolDb> resultDb) {
+	public ExcelWork(StructInputForm inputForm,
+		List<StructSolDb> resultDb, List<StructPhysicalData> listPhysicalData) {
+
 		this.inputForm = inputForm;
 		this.resultDb = resultDb;
 		sdsFormat = FormatObjFactory.create(inputForm);
-		handOver = new HandOver();
+
+		float flashPoint = 9999;
+		float boilingPoint = 9999;
+
+		for(StructPhysicalData line : listPhysicalData) {
+			if (line.item.equals("引火点")) {
+				flashPoint = line.value;
+				break;
+			}
+			if (line.item.equals("沸点")) {
+				boilingPoint = line.value;
+				break;
+			}
+		}
+		/*
+		 * Single, -MT- ならば、resultDbを与えて、固体をインスタンス化する
+		 * そうでなければ、flashPoint, boilingPoint を与えて液体を
+		 * インスタンス化する。
+		 */
+		if(inputForm.singleMixture.equals("Single") &&
+				                            inputForm.hinban.contains("-MT-")) {
+			handOver = new HandOver(resultDb);
+		}else {
+			handOver = new HandOver(flashPoint, boilingPoint);
+		}
 	}
 
 
@@ -512,39 +538,21 @@ public class ExcelWork {
 
 
 
-	void insertPhysicalHazards(List<StructPhysicalData> listPhysicalData) {
-		float flashPoint = 9999;
-		float boilingPoint = 9999;
+	void insertPhysicalHazards() {
 
-		for(StructPhysicalData line : listPhysicalData) {
-			if (line.item.equals("引火点")) {
-				flashPoint = line.value;
-				break;
-			}
-			if (line.item.equals("沸点")) {
-				boilingPoint = line.value;
-				break;
-			}
-		}
-
-		//inputFormのsingleMixtureがSingleでhinbanに"-MT-"が含まれていたら、resultDbを
-		//を渡して可燃性固体をインスタンス化する。それ以外は、flashPoint,boilingPoint
-		//を渡して引火性液体をインスタンス化する。オーバーロードでインスタンスが分岐する。
 
 		Map<String, String> physicalHazardsMap;
-		if(inputForm.singleMixture.equals("Single") &&
-				                            inputForm.hinban.contains("-MT-")) {
-			physicalHazardsMap = handOver.getPhysicalHazardsMap(resultDb);
-		}else {
-			physicalHazardsMap =
-				 handOver.getPhysicalHazardsMap(flashPoint, boilingPoint);
+			physicalHazardsMap = handOver.getPhysicalHazardsMap();
+
+		for(Map.Entry<String, String> entry : physicalHazardsMap.entrySet()) {
+			sdsFormat.insertSection2(entry.getValue(), entry.getKey());
 		}
-
-
-
 	}
 
+
 	void insertShoubouhou() {
+
+		sdsFormat.insertSection15(handOver.getSyoubouhou(), "syoubouhou");
 
 	}
 

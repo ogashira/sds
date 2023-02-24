@@ -62,7 +62,8 @@ public class InsertExcel {
 
 
         //エクセルのformatをｲﾝｽﾀﾝｽ化する。ippan or bpo or metal or yusei
-        ExcelWork excelWork = new ExcelWork(inputForm, resultDb);
+        ExcelWork excelWork = new ExcelWork(inputForm, resultDb,
+        		                                      listPhysicalData);
         //excelWork.instanceExcel();
 
         excelWork.insertHeader();
@@ -117,7 +118,7 @@ public class InsertExcel {
 
 
         //物理化学的危険性を挿入する
-        excelWork.insertPhysicalHazards(listPhysicalData);
+        excelWork.insertPhysicalHazards();
 
 
         excelWork.insertShoubouhou();

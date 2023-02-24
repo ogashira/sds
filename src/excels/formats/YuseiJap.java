@@ -3,15 +3,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.CellValue;
-import org.apache.poi.ss.usermodel.CreationHelper;
-import org.apache.poi.ss.usermodel.FormulaEvaluator;
-import org.apache.poi.ss.usermodel.Workbook;
-
 import structures.StructInputForm;
 import structures.StructTableForNotice;
-
 
 
 
@@ -22,13 +15,13 @@ public class YuseiJap extends ABSJapFormat  {
 
 	//国/地域情報
 	private final int[] TIIKI_INFO = {117, 6, 0};
-    
+
     //Section3
 	//単一化学物質・混合物の区別
 	private final int[] IS_SINGLE = {121, 7, 0};
 	//製品名２
 	private final int[] HINMEI2 = {122, 3, 0};
-    
+
     //Section8
 	//管理濃度
 	private final int[] KANRI_NOUDO = {241, 7, 0};

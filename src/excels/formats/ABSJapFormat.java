@@ -1,9 +1,5 @@
 package excels.formats;
 
-import java.util.List;
-
-import structures.StructTableForNotice;
-
 abstract class ABSJapFormat implements IFSdsFormat {
 
 	//Section1
@@ -96,7 +92,27 @@ abstract class ABSJapFormat implements IFSdsFormat {
 
 	@Override
 	public void insertSection2(String str, String item) {
-
+		int[] insertCell = null;
+		switch(item) {
+		case "爆発物"             :insertCell = 爆発物             ;break;
+		case "可燃性ガス"         :insertCell = 可燃性ガス         ;break;
+		case "エアゾール"         :insertCell = エアゾール         ;break;
+		case "酸化性ガス"         :insertCell = 酸化性ガス         ;break;
+		case "高圧ガス"           :insertCell = 高圧ガス           ;break;
+		case "引火性液体"         :insertCell = 引火性液体         ;break;
+		case "可燃性固体"         :insertCell = 可燃性固体         ;break;
+		case "自己反応性化学品"   :insertCell = 自己反応性化学品   ;break;
+		case "自然発火性液体"     :insertCell = 自然発火性液体     ;break;
+		case "自然発火性固体"     :insertCell = 自然発火性固体     ;break;
+		case "自己発熱性化学品"   :insertCell = 自己発熱性化学品   ;break;
+		case "水反応可燃性化学品" :insertCell = 水反応可燃性化学品 ;break;
+		case "酸化性液体"         :insertCell = 酸化性液体         ;break;
+		case "酸化性固体"         :insertCell = 酸化性固体         ;break;
+		case "有機過酸化物"       :insertCell = 有機過酸化物       ;break;
+		case "金属腐食性化学品"   :insertCell = 金属腐食性化学品   ;break;
+		case "純性化爆発物"       :insertCell = 純性化爆発物       ;break;
+		}
+		insertJapFormat.insertInfo(str, item, insertCell);
 	}
 
 	@Override
