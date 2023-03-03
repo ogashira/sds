@@ -8,9 +8,10 @@ class Factory {
 
 
 	//オーバーロード flashPoint, boilingPointが渡ってきたら引火性液体をインスタンス化する
-	static IFPhysicalHazards create(float flashPoint, float boilingPoint) {
+	static IFPhysicalHazards create(float flashPoint, float boilingPoint,
+			                                             float ignitionPoint) {
 
-		return new FlammableLiquid(flashPoint, boilingPoint);
+		return new FlammableLiquid(flashPoint, boilingPoint, ignitionPoint);
 	}
 
 

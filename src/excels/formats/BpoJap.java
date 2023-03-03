@@ -15,10 +15,14 @@ public class BpoJap extends ABSJapFormat {
 
 	//国/地域情報
 	private final int[] TIIKI_INFO = {127, 6, 0};
+
+	//Section3
 	//単一化学物質・混合物の区別
 	private final int[] IS_SINGLE = {131, 7, 0};
 	//製品名２
 	private final int[] HINMEI2 = {132, 3, 0};
+
+	//Section8
 	//管理濃度
 	private final int[] KANRI_NOUDO = {258, 7, 0};
 	//ACGIH
@@ -29,6 +33,8 @@ public class BpoJap extends ABSJapFormat {
 	private final int[] NISSANEI = {261, 7, 0};
 	//日本産業衛生学会 要素　～より類推
 	private final int[] NISSANEI_YOUSO = {261, 9, 79};
+
+	//Section9
 	//物理的状態
 	private final int[] CONDITION = {276, 9, 0};
 	//色
@@ -47,6 +53,71 @@ public class BpoJap extends ABSJapFormat {
 	private final int[] VAPOR_PRESSURE = {293, 9, 0};
 	//密度/相対密度
 	private final int[] SG = {294, 9, 0};
+
+
+	//Section11
+	//急性毒性経口
+	final int[] s11急毒経口 = {314, 10, 77};   //この70は仮(適当)
+	//急性毒性経皮
+	final int[] s11急毒経皮 = {315, 10, 77};
+	//急性毒性吸入：気体
+	final int[] s11急毒気体 = {316, 10, 77};
+	//急性毒性吸入：蒸気
+	final int[] s11急毒蒸気 = {317, 10, 77};
+	//急性毒性吸入：粉塵、ミスト
+	final int[] s11急毒粉塵 = {318, 10, 77};
+	//皮膚刺激/腐食性
+	final int[] s11皮膚刺激         = {319, 10, 77};
+	//眼に対する重篤な損傷性/眼刺激性
+	final int[] s11眼刺激性         = {320, 10, 77};
+	//呼吸器感さ性 固体/液体
+	final int[] s11呼吸器感作固液体 = {321, 10, 77};
+	//呼吸器感さ性 気体
+	final int[] s11呼吸器感作気体   = {322, 10, 77};
+	//皮膚感さ性
+	final int[] s11皮膚感作性       = {323, 10, 77};
+	//生殖細胞変異原性
+	final int[] s11変異原性         = {324, 10, 77};
+	//発がん性
+	final int[] s11発がん性         = {325, 10, 77};
+	//生殖毒性
+	final int[] s11生殖毒性         = {326, 10, 77};
+	//生殖毒性・授乳影響
+	final int[] s11生殖毒性授乳     = {327, 10, 77};
+	//特定標的臓器毒性(単回暴露) 区分1
+	final int[] s11単回ばく露1      = {328, 10, 77};
+	//特定標的臓器毒性(単回暴露) 区分2
+	final int[] s11単回ばく露2      = {329, 10, 77};
+	//特定標的臓器毒性(単回暴露) 区分3
+	final int[] s11単回ばく露3      = {330, 10, 77};
+	//特定標的臓器毒性(反復暴露) 区分1
+	final int[] s11反復ばく露1      = {331, 10, 77};
+	//特定標的臓器毒性(反復暴露) 区分2
+	final int[] s11反復ばく露2      = {332, 10, 77};
+	//誤えん有害性
+	final int[] s11誤えん有害性     = {333, 10, 77};
+
+	//Section12
+	//水生環境有害性 短期(急性)
+	final int[] s12水生環境急性     = {339, 10, 77};
+	//水生環境有害性 長期(慢性)
+	final int[] s12水生環境慢性     = {340, 10, 77};
+	//残留性・分解性
+	final int[] s12残留性分解性   = {341, 10, 77};
+	//生態蓄積性
+	final int[] s12生態蓄積性     = {342, 10, 77};
+	//土壌中の移動性
+	final int[] s12土壌中の移動性 = {343, 10, 77};
+	//オゾン層への有害性
+	final int[] s12オゾン層有害性   = {344, 10, 77};
+
+
+
+
+
+
+
+	//Section14
 	//国連番号
 	private final int[] UN_NO = {363, 9, 0};
 	//品名（国連輸送名）
@@ -55,6 +126,8 @@ public class BpoJap extends ABSJapFormat {
 	private final int[] UN_CLASS = {365, 9, 0};
 	//容器等級
 	private final int[] UN_YOUKI = {366, 9, 0};
+
+	//Section15
 	//がん原生物質の挿入行
 	private final int[] GAN_GENSEI = {386, 10, 77};
 	//特化則の挿入行
@@ -76,7 +149,7 @@ public class BpoJap extends ABSJapFormat {
 	//化審法優先評価化学物質の行
 	private final int[] KASINHOU_YUUSEN = {408, 10, 77};
 	//消防法
-	private final int[] SHOUBOUHOU = {410, 9, 0};
+	private final int[] SYOUBOUHOU = {410, 9, 0};
 
 
 	//成分表の最初と最後の行、列の最大バイト数 MSｺﾞｼｯｸでﾌｫﾝﾄｻｲｽﾞ10の場合
@@ -147,12 +220,45 @@ public class BpoJap extends ABSJapFormat {
 
 	@Override
 	public void insertSection11(String str, String item) {
+		int[] insertCell = null;
+		switch(item) {
+		case "s11急毒経口"           :insertCell = s11急毒経口           ;break;
+		case "s11急毒経皮"           :insertCell = s11急毒経皮           ;break;
+		case "s11急毒気体"           :insertCell = s11急毒気体           ;break;
+		case "s11急毒蒸気"           :insertCell = s11急毒蒸気           ;break;
+		case "s11急毒粉塵"           :insertCell = s11急毒粉塵           ;break;
+		case "s11皮膚刺激"           :insertCell = s11皮膚刺激           ;break;
+		case "s11眼刺激性"           :insertCell = s11眼刺激性           ;break;
+		case "s11呼吸器感作固液体"   :insertCell = s11呼吸器感作固液体   ;break;
+		case "s11呼吸器感作気体"     :insertCell = s11呼吸器感作気体     ;break;
+		case "s11皮膚感作性"         :insertCell = s11皮膚感作性         ;break;
+		case "s11変異原性"           :insertCell = s11変異原性           ;break;
+		case "s11発がん性"           :insertCell = s11発がん性           ;break;
+		case "s11生殖毒性"           :insertCell = s11生殖毒性           ;break;
+		case "s11生殖毒性授乳"       :insertCell = s11生殖毒性授乳       ;break;
+		case "s11単回ばく露1"        :insertCell = s11単回ばく露1        ;break;
+		case "s11単回ばく露2"        :insertCell = s11単回ばく露2        ;break;
+		case "s11単回ばく露3"        :insertCell = s11単回ばく露3        ;break;
+		case "s11反復ばく露1"        :insertCell = s11反復ばく露1        ;break;
+		case "s11反復ばく露2"        :insertCell = s11反復ばく露2        ;break;
+		case "s11誤えん有害性"       :insertCell = s11誤えん有害性       ;break;
+		}
+		insertJapFormat.insertInfo(str, item, insertCell);
 	}
-
 
 
 	@Override
 	public void insertSection12(String str, String item) {
+		int[] insertCell = null;
+		switch(item) {
+		case "s12水生環境急性"       :insertCell = s12水生環境急性       ;break;
+		case "s12水生環境慢性"       :insertCell = s12水生環境慢性       ;break;
+		case "s12残留性分解性"       :insertCell = s12残留性分解性       ;break;
+		case "s12生態蓄積性"         :insertCell = s12生態蓄積性         ;break;
+		case "s12土壌中の移動性"     :insertCell = s12土壌中の移動性     ;break;
+		case "s12オゾン層有害性"     :insertCell = s12オゾン層有害性     ;break;
+		}
+		insertJapFormat.insertInfo(str, item, insertCell);
 	}
 
 	@Override
@@ -182,7 +288,7 @@ public class BpoJap extends ABSJapFormat {
 		case "prtr2"          :insertCell = PRTR2           ;break;
 		case "prtrToku1"      :insertCell = PRTR_TOKU1      ;break;
 		case "kasinhouYuusen" :insertCell = KASINHOU_YUUSEN ;break;
-		case "syoubouhou"     :insertCell = SHOUBOUHOU      ;break;
+		case "syoubouhou"     :insertCell = SYOUBOUHOU      ;break;
 		}
 		insertJapFormat.insertInfo(str, item, insertCell);
     }

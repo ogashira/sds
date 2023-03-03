@@ -9,7 +9,7 @@ import csves.DownLoadCsv;
 import csves.GetPath;
 import excels.formats.FormatObjFactory;
 import excels.formats.IFSdsFormat;
-import ghs.physicalHazards.HandOver;
+import ghs.physicalHazards.HandOverPhysical;
 import structures.StructInputForm;
 import structures.StructPhysicalData;
 import structures.StructSolDb;
@@ -22,7 +22,7 @@ public class ExcelWork {
 	private StructInputForm inputForm;
 	private List<StructSolDb> resultDb;
 	private IFSdsFormat sdsFormat;
-	private HandOver handOver;
+	private HandOverPhysical handOver;
 
 	public ExcelWork(StructInputForm inputForm,
 		List<StructSolDb> resultDb, List<StructPhysicalData> listPhysicalData) {
@@ -33,17 +33,21 @@ public class ExcelWork {
 
 		float flashPoint = 9999;
 		float boilingPoint = 9999;
+		float ignitionPoint = 9999;
 
 		for(StructPhysicalData line : listPhysicalData) {
 			if (line.item.equals("引火点")) {
 				flashPoint = line.value;
-				break;
 			}
 			if (line.item.equals("沸点")) {
 				boilingPoint = line.value;
-				break;
+			}
+			if (line.item.equals("発火点")) {
+				ignitionPoint = line.value;
 			}
 		}
+
+		System.out.println(flashPoint + "," + boilingPoint + "," + ignitionPoint);
 		/*
 		 * Single, -MT- ならば、resultDbを与えて、固体をインスタンス化する
 		 * そうでなければ、flashPoint, boilingPoint を与えて液体を
@@ -51,9 +55,9 @@ public class ExcelWork {
 		 */
 		if(inputForm.singleMixture.equals("Single") &&
 				                            inputForm.hinban.contains("-MT-")) {
-			handOver = new HandOver(resultDb);
+			handOver = new HandOverPhysical(resultDb);
 		}else {
-			handOver = new HandOver(flashPoint, boilingPoint);
+			handOver = new HandOverPhysical(flashPoint, boilingPoint, ignitionPoint);
 		}
 	}
 
@@ -550,9 +554,13 @@ public class ExcelWork {
 	}
 
 
-	void insertShoubouhou() {
+	void insertSyoubouhou() {
+		String syoubouhou = handOver.getSyoubouhou();
+		String tiiki = "消防法" + "  " + syoubouhou;
 
-		sdsFormat.insertSection15(handOver.getSyoubouhou(), "syoubouhou");
+		sdsFormat.insertSection15(syoubouhou, "syoubouhou");
+		sdsFormat.insertSection3(tiiki, "tiikiInfo");
+
 
 	}
 

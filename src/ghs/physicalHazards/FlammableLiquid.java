@@ -16,10 +16,12 @@ class FlammableLiquid extends ABSPhysicalHazards{
 	private int index;      //表の何行目かのindex
 	private float flashPoint;
 	private float boilingPoint;
+	private float ignitionPoint;
 
 	//private List<String[]> physiccalHazards;
 
-	FlammableLiquid(float flashPoint, float boilingPoint) {
+	FlammableLiquid(float flashPoint, float boilingPoint,
+			                                       float ignitionPoint) {
 		//スーパークラスでphysiccalHazardsが作られる。
 		super();
         //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
@@ -30,6 +32,7 @@ class FlammableLiquid extends ABSPhysicalHazards{
 
         this.flashPoint = flashPoint;
         this.boilingPoint = boilingPoint;
+        this.ignitionPoint = ignitionPoint;
 		index = this.getIndex();
 
 	}
@@ -71,9 +74,29 @@ class FlammableLiquid extends ABSPhysicalHazards{
 
 	@Override
 	public String getSyoubouhou() {
-		// TODO 自動生成されたメソッド・スタブ
-		return null;
+
+		if(flashPoint <= -20 && boilingPoint <= 40) {
+			return "危険物第４類  特殊引火物  危険等級Ⅰ";
+		}
+		if(flashPoint < 100 && ignitionPoint <= 100) {
+			return "危険物第４類  特殊引火物  危険等級Ⅰ";
+		}
+		if(flashPoint < 21) {
+			return "危険物第４類  第１石油類  危険等級Ⅱ";
+		}
+		if(flashPoint < 70) {
+			return "危険物第４類  第２石油類  危険等級Ⅲ";
+		}
+		if(flashPoint < 200) {
+			return "危険物第４類  第３石油類  危険等級Ⅲ";
+		}
+		if(flashPoint < 250) {
+			return "危険物第４類  第４石油類  危険等級Ⅲ";
+		}
+
+		return "危険物第４類  動植物油類  危険等級Ⅲ";
 	}
+
 
 	@Override
 	public Map<String, String> getPhysicalHazardsMap() {

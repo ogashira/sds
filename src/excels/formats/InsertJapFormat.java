@@ -71,9 +71,24 @@ class InsertJapFormat {
 		// item : "tokkasoku1", "hinmei" など
 
 
+    	/* nullが来ても何もしないcodeは危険！！！！
+    	try {
+			if (str==null || item==null || insertCell==null) {
+				throw new NullPointerException("Nullだよ");
+			}
+
+		}catch (NullPointerException e) {
+			System.out.println(e.getMessage());
+			return;
+		}
+		*/
+
 		Row row = sh.getRow(insertCell[0] - 1);           //行を作成
 		Cell cell = row.getCell(insertCell[1] -1);        //列のｾﾙ作成
 		cell.setCellValue(str);
+
+
+
 
 		if(insertCell[2] != 0) {
 			try {

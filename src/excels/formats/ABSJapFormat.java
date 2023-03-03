@@ -47,6 +47,52 @@ abstract class ABSJapFormat implements IFSdsFormat {
 	final int[] 金属腐食性化学品 = {36, 13, 0};
 	//純性化爆発物
 	final int[] 純性化爆発物 = {37, 13, 0};
+	//急性毒性経口
+	final int[] 急毒経口 = {38, 13, 0};
+	//急性毒性経皮
+	final int[] 急毒経皮 = {39, 13, 0};
+	//急性毒性吸入：気体
+	final int[] 急毒気体 = {40, 13, 0};
+	//急性毒性吸入：蒸気
+	final int[] 急毒蒸気 = {41, 13, 0};
+	//急性毒性吸入：粉塵、ミスト
+	final int[] 急毒粉塵 = {42, 13, 0};
+	//皮膚刺激/腐食性
+	final int[] 皮膚刺激         = {43, 13, 0};
+	//眼に対する重篤な損傷性/眼刺激性
+	final int[] 眼刺激性         = {44, 13, 0};
+	//呼吸器感さ性 固体/液体
+	final int[] 呼吸器感作固液体 = {45, 13, 0};
+	//呼吸器感さ性 気体
+	final int[] 呼吸器感作気体   = {46, 13, 0};
+	//皮膚感さ性
+	final int[] 皮膚感作性       = {47, 13, 0};
+	//生殖細胞変異原性
+	final int[] 変異原性         = {48, 13, 0};
+	//発がん性
+	final int[] 発がん性         = {49, 13, 0};
+	//生殖毒性
+	final int[] 生殖毒性         = {50, 13, 0};
+	//生殖毒性・授乳影響
+	final int[] 生殖毒性授乳     = {51, 13, 70}; //この70は仮(適当)
+	//特定標的臓器毒性(単回暴露) 区分1
+	final int[] 単回ばく露1      = {52, 13, 70};
+	//特定標的臓器毒性(単回暴露) 区分2
+	final int[] 単回ばく露2      = {53, 13, 70};
+	//特定標的臓器毒性(単回暴露) 区分3
+	final int[] 単回ばく露3      = {54, 13, 70};
+	//特定標的臓器毒性(反復暴露) 区分1
+	final int[] 反復ばく露1      = {55, 13, 70};
+	//特定標的臓器毒性(反復暴露) 区分2
+	final int[] 反復ばく露2      = {56, 13, 70};
+	//誤えん有害性
+	final int[] 誤えん有害性     = {57, 13, 0};
+	//水生環境有害性 短期(急性)
+	final int[] 水生環境急性     = {58, 13, 0};
+	//水生環境有害性 長期(慢性)
+	final int[] 水生環境慢性     = {59, 13, 0};
+	//オゾン層への有害性
+	final int[] オゾン層有害性   = {60, 13, 0};
 
 	//絵表示
 	final int[] PICTOGRAM = {63, 6, 0};
@@ -111,6 +157,29 @@ abstract class ABSJapFormat implements IFSdsFormat {
 		case "有機過酸化物"       :insertCell = 有機過酸化物       ;break;
 		case "金属腐食性化学品"   :insertCell = 金属腐食性化学品   ;break;
 		case "純性化爆発物"       :insertCell = 純性化爆発物       ;break;
+		case "急毒経口"           :insertCell = 急毒経口           ;break;
+		case "急毒経皮"           :insertCell = 急毒経皮           ;break;
+		case "急毒気体"           :insertCell = 急毒気体           ;break;
+		case "急毒蒸気"           :insertCell = 急毒蒸気           ;break;
+		case "急毒粉塵"           :insertCell = 急毒粉塵           ;break;
+		case "皮膚刺激"           :insertCell = 皮膚刺激           ;break;
+		case "眼刺激性"           :insertCell = 眼刺激性           ;break;
+		case "呼吸器感作固液体"   :insertCell = 呼吸器感作固液体   ;break;
+		case "呼吸器感作気体"     :insertCell = 呼吸器感作気体     ;break;
+		case "皮膚感作性"         :insertCell = 皮膚感作性         ;break;
+		case "変異原性"           :insertCell = 変異原性           ;break;
+		case "発がん性"           :insertCell = 発がん性           ;break;
+		case "生殖毒性"           :insertCell = 生殖毒性           ;break;
+		case "生殖毒性授乳"       :insertCell = 生殖毒性授乳       ;break;
+		case "単回ばく露1"        :insertCell = 単回ばく露1        ;break;
+		case "単回ばく露2"        :insertCell = 単回ばく露2        ;break;
+		case "単回ばく露3"        :insertCell = 単回ばく露3        ;break;
+		case "反復ばく露1"        :insertCell = 反復ばく露1        ;break;
+		case "反復ばく露2"        :insertCell = 反復ばく露2        ;break;
+		case "誤えん有害性"       :insertCell = 誤えん有害性       ;break;
+		case "水生環境急性"       :insertCell = 水生環境急性       ;break;
+		case "水生環境慢性"       :insertCell = 水生環境慢性       ;break;
+		case "オゾン層有害性"     :insertCell = オゾン層有害性     ;break;
 		}
 		insertJapFormat.insertInfo(str, item, insertCell);
 	}
@@ -124,6 +193,8 @@ abstract class ABSJapFormat implements IFSdsFormat {
 	public void insertHazardsInfo() {
 
 	}
+
+
 
 
     /*

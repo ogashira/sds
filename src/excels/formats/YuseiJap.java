@@ -54,6 +54,64 @@ public class YuseiJap extends ABSJapFormat  {
 	//密度/相対密度
 	private final int[] SG = {277, 9, 0};
 
+
+	//Section11
+	//急性毒性経口
+	final int[] s11急毒経口 = {297, 10, 77};   //この70は仮(適当)
+	//急性毒性経皮
+	final int[] s11急毒経皮 = {298, 10, 77};
+	//急性毒性吸入：気体
+	final int[] s11急毒気体 = {299, 10, 77};
+	//急性毒性吸入：蒸気
+	final int[] s11急毒蒸気 = {300, 10, 77};
+	//急性毒性吸入：粉塵、ミスト
+	final int[] s11急毒粉塵 = {301, 10, 77};
+	//皮膚刺激/腐食性
+	final int[] s11皮膚刺激         = {302, 10, 77};
+	//眼に対する重篤な損傷性/眼刺激性
+	final int[] s11眼刺激性         = {303, 10, 77};
+	//呼吸器感さ性 固体/液体
+	final int[] s11呼吸器感作固液体 = {304, 10, 77};
+	//呼吸器感さ性 気体
+	final int[] s11呼吸器感作気体   = {305, 10, 77};
+	//皮膚感さ性
+	final int[] s11皮膚感作性       = {306, 10, 77};
+	//生殖細胞変異原性
+	final int[] s11変異原性         = {307, 10, 77};
+	//発がん性
+	final int[] s11発がん性         = {308, 10, 77};
+	//生殖毒性
+	final int[] s11生殖毒性         = {309, 10, 77};
+	//生殖毒性・授乳影響
+	final int[] s11生殖毒性授乳     = {310, 10, 77};
+	//特定標的臓器毒性(単回暴露) 区分1
+	final int[] s11単回ばく露1      = {311, 10, 77};
+	//特定標的臓器毒性(単回暴露) 区分2
+	final int[] s11単回ばく露2      = {312, 10, 77};
+	//特定標的臓器毒性(単回暴露) 区分3
+	final int[] s11単回ばく露3      = {313, 10, 77};
+	//特定標的臓器毒性(反復暴露) 区分1
+	final int[] s11反復ばく露1      = {314, 10, 77};
+	//特定標的臓器毒性(反復暴露) 区分2
+	final int[] s11反復ばく露2      = {315, 10, 77};
+	//誤えん有害性
+	final int[] s11誤えん有害性     = {316, 10, 77};
+
+	//Section12
+	//水生環境有害性 短期(急性)
+	final int[] s12水生環境急性     = {322, 10, 77};
+	//水生環境有害性 長期(慢性)
+	final int[] s12水生環境慢性     = {323, 10, 77};
+	//残留性・分解性
+	final int[] s12残留性分解性   = {324, 10, 77};
+	//生態蓄積性
+	final int[] s12生態蓄積性     = {325, 10, 77};
+	//土壌中の移動性
+	final int[] s12土壌中の移動性 = {326, 10, 77};
+	//オゾン層への有害性
+	final int[] s12オゾン層有害性   = {327, 10, 77};
+
+
     //Section14
 	//国連番号
 	private final int[] UN_NO = {346, 9, 0};
@@ -86,7 +144,7 @@ public class YuseiJap extends ABSJapFormat  {
 	//化審法優先評価化学物質の行
 	private final int[] KASINHOU_YUUSEN = {391, 10, 77};
 	//消防法
-	private final int[] SHOUBOUHOU = {393, 9, 0};
+	private final int[] SYOUBOUHOU = {393, 9, 0};
 
 
 
@@ -161,12 +219,46 @@ public class YuseiJap extends ABSJapFormat  {
 
     @Override
     public void insertSection11(String str, String item) {
+		int[] insertCell = null;
+		switch(item) {
+		case "s11急毒経口"           :insertCell = s11急毒経口           ;break;
+		case "s11急毒経皮"           :insertCell = s11急毒経皮           ;break;
+		case "s11急毒気体"           :insertCell = s11急毒気体           ;break;
+		case "s11急毒蒸気"           :insertCell = s11急毒蒸気           ;break;
+		case "s11急毒粉塵"           :insertCell = s11急毒粉塵           ;break;
+		case "s11皮膚刺激"           :insertCell = s11皮膚刺激           ;break;
+		case "s11眼刺激性"           :insertCell = s11眼刺激性           ;break;
+		case "s11呼吸器感作固液体"   :insertCell = s11呼吸器感作固液体   ;break;
+		case "s11呼吸器感作気体"     :insertCell = s11呼吸器感作気体     ;break;
+		case "s11皮膚感作性"         :insertCell = s11皮膚感作性         ;break;
+		case "s11変異原性"           :insertCell = s11変異原性           ;break;
+		case "s11発がん性"           :insertCell = s11発がん性           ;break;
+		case "s11生殖毒性"           :insertCell = s11生殖毒性           ;break;
+		case "s11生殖毒性授乳"       :insertCell = s11生殖毒性授乳       ;break;
+		case "s11単回ばく露1"        :insertCell = s11単回ばく露1        ;break;
+		case "s11単回ばく露2"        :insertCell = s11単回ばく露2        ;break;
+		case "s11単回ばく露3"        :insertCell = s11単回ばく露3        ;break;
+		case "s11反復ばく露1"        :insertCell = s11反復ばく露1        ;break;
+		case "s11反復ばく露2"        :insertCell = s11反復ばく露2        ;break;
+		case "s11誤えん有害性"       :insertCell = s11誤えん有害性       ;break;
+		}
+		insertJapFormat.insertInfo(str, item, insertCell);
     }
 
 
 
     @Override
     public void insertSection12(String str, String item) {
+		int[] insertCell = null;
+		switch(item) {
+		case "s12水生環境急性"       :insertCell = s12水生環境急性       ;break;
+		case "s12水生環境慢性"       :insertCell = s12水生環境慢性       ;break;
+		case "s12残留性分解性"       :insertCell = s12残留性分解性       ;break;
+		case "s12生態蓄積性"         :insertCell = s12生態蓄積性         ;break;
+		case "s12土壌中の移動性"     :insertCell = s12土壌中の移動性     ;break;
+		case "s12オゾン層有害性"     :insertCell = s12オゾン層有害性     ;break;
+		}
+		insertJapFormat.insertInfo(str, item, insertCell);
     }
 
 	@Override
@@ -196,7 +288,7 @@ public class YuseiJap extends ABSJapFormat  {
 		case "prtr2"          :insertCell = PRTR2           ;break;
 		case "prtrToku1"      :insertCell = PRTR_TOKU1      ;break;
 		case "kasinhouYuusen" :insertCell = KASINHOU_YUUSEN ;break;
-		case "syoubouhou"     :insertCell = SHOUBOUHOU      ;break;
+		case "syoubouhou"     :insertCell = SYOUBOUHOU      ;break;
 		}
 
 		insertJapFormat.insertInfo(str, item, insertCell);

@@ -121,7 +121,7 @@ public class InsertExcel {
         excelWork.insertPhysicalHazards();
 
 
-        excelWork.insertShoubouhou();
+        excelWork.insertSyoubouhou();
 
 
         //成分表を挿入して余分な行を削除する
@@ -130,6 +130,12 @@ public class InsertExcel {
         //excelファイルに出力する。
         excelWork.outputExcel();
 
+	}
+
+
+	//todo 後で消す
+	public List<StructSolDb> getListStructSol(){
+		return listStructSol;
 	}
 
 
