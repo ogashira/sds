@@ -1,6 +1,7 @@
 package main;
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import excels.InsertExcel;
 import ghs.hazardToHealth.HandOverHealth;
@@ -46,49 +47,16 @@ public class Controller{
         */
 
     	List<StructSolDb> listStructSol = insertExcel.getListStructSol();
-    	HandOverHealth handOver = new HandOverHealth();
-    	List<String[]> listFilterdGmiccs = handOver.getListFilterdGmiccs(listStructSol);
+    	HandOverHealth handOver = new HandOverHealth(listStructSol);
 
-    	float total = 0;
-    	for(String[] line : listFilterdGmiccs) {
-    		total += Float.parseFloat(line[129]);
-			System.out.print(line[2] + "," + line[129]);
-			System.out.println();
-    	}
-		System.out.println();
-    	System.out.println("total:" + total);
-    	System.out.println();
-
-    	List<String> nonList = new ArrayList<>();
-    	float nonTotal = 0;
-    	boolean isIn = false;
-    	for(StructSolDb line : listStructSol) {
-    		isIn = false;
-    		for(String[] Gline:listFilterdGmiccs) {
-    			if(line.casNo.equals(Gline[2])) {
-    				isIn = true;
-    				break;
-    			}
-    		}
-    		if(isIn==false) {
-    			nonList.add(line.casNo);
-    			if(!(line.hinban.equals("G-SONOTA") || line.hinban.equals("G-ALL-TMBZ"))) {
-					nonTotal += line.ratio;
-    			}
-    		}
+    	Map<String, String> mapOral = handOver.getMapInhalationDust();
+    	for(HashMap.Entry<String, String> entry : mapOral.entrySet()) {
+    		System.out.println(entry.getKey() + ":" + entry.getValue() );
     	}
 
-    	for(String str : nonList) {
-    		System.out.println(str);
-    	}
-    	System.out.println();
-    	System.out.println("nonTotal:" + nonTotal);
 
-    	for(StructSolDb line : listStructSol) {
-    		System.out.println(line.hinban + "," + line.casNo);
-    		}
+    }
 
-	}
 
 
 

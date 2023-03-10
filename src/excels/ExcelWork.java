@@ -1,5 +1,6 @@
 package excels;
 
+import java.text.Normalizer;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.List;
@@ -9,6 +10,7 @@ import csves.DownLoadCsv;
 import csves.GetPath;
 import excels.formats.FormatObjFactory;
 import excels.formats.IFSdsFormat;
+import ghs.hazardToHealth.HandOverHealth;
 import ghs.physicalHazards.HandOverPhysical;
 import structures.StructInputForm;
 import structures.StructPhysicalData;
@@ -22,7 +24,7 @@ public class ExcelWork {
 	private StructInputForm inputForm;
 	private List<StructSolDb> resultDb;
 	private IFSdsFormat sdsFormat;
-	private HandOverPhysical handOver;
+	private HandOverPhysical handOverPhysical;
 
 	public ExcelWork(StructInputForm inputForm,
 		List<StructSolDb> resultDb, List<StructPhysicalData> listPhysicalData) {
@@ -55,9 +57,9 @@ public class ExcelWork {
 		 */
 		if(inputForm.singleMixture.equals("Single") &&
 				                            inputForm.hinban.contains("-MT-")) {
-			handOver = new HandOverPhysical(resultDb);
+			handOverPhysical = new HandOverPhysical(resultDb);
 		}else {
-			handOver = new HandOverPhysical(flashPoint, boilingPoint, ignitionPoint);
+			handOverPhysical = new HandOverPhysical(flashPoint, boilingPoint, ignitionPoint);
 		}
 	}
 
@@ -544,9 +546,8 @@ public class ExcelWork {
 
 	void insertPhysicalHazards() {
 
-
 		Map<String, String> physicalHazardsMap;
-			physicalHazardsMap = handOver.getPhysicalHazardsMap();
+			physicalHazardsMap = handOverPhysical.getPhysicalHazardsMap();
 
 		for(Map.Entry<String, String> entry : physicalHazardsMap.entrySet()) {
 			sdsFormat.insertSection2(entry.getValue(), entry.getKey());
@@ -554,8 +555,95 @@ public class ExcelWork {
 	}
 
 
+	void insertAcuteToxicity(List<StructSolDb> listStructSol) {
+
+		//Section2
+		Map<String,String> mapOral =            new HandOverHealth(
+				                                   listStructSol).getMapOral();
+		Map<String,String> mapTransdermal =     new HandOverHealth(
+				                            listStructSol).getMapTransdermal();
+		Map<String,String> mapInhalationGas =   new HandOverHealth(
+				                          listStructSol).getMapInhalationGas();
+		Map<String,String> mapInhalationSteam = new HandOverHealth(
+				                        listStructSol).getMapInhalationSteam();
+		Map<String,String> mapInhalationDust =  new HandOverHealth(
+				                         listStructSol).getMapInhalationDust();
+
+		sdsFormat.insertSection2(mapOral.get("kubun"),             "急毒経口");
+		sdsFormat.insertSection2(mapTransdermal.get("kubun"),      "急毒経皮");
+		sdsFormat.insertSection2(mapInhalationGas.get("kubun"),    "急毒気体");
+		sdsFormat.insertSection2(mapInhalationSteam.get("kubun"),  "急毒蒸気");
+		sdsFormat.insertSection2(mapInhalationDust.get("kubun"),   "急毒粉塵");
+
+		//Section11
+		String strOral = mapOral.get("kubun");
+		if(kubunToInt(strOral) > 0) {
+			strOral =                       strOral +
+					                       " LD50 " +
+					          mapOral.get("ateMix") +
+					           "mg/kg(ATEmix, 経口)";
+		}
+
+		String strTransdermal = mapTransdermal.get("kubun");
+		if(kubunToInt(strTransdermal) > 0) {
+			strTransdermal =         strTransdermal +
+					                       " LD50 " +
+					   mapTransdermal.get("ateMix") +
+					           "mg/kg(ATEmix, 経皮)";
+		}
+
+		String strInhalationGas = mapInhalationGas.get("kubun");
+		if(kubunToInt(strInhalationGas) > 0) {
+			strInhalationGas =     strInhalationGas +
+					                       " LD50 " +
+				     mapInhalationGas.get("ateMix") +
+					      "mg/kg(ATEmix, 吸入:気体)";
+		}
+
+		String strInhalationSteam = mapInhalationSteam.get("kubun");
+		if(kubunToInt(strInhalationSteam) > 0) {
+			strInhalationSteam = strInhalationSteam +
+					                       " LD50 " +
+		           mapInhalationSteam.get("ateMix") +
+		                  "mg/kg(ATEmix, 吸入:蒸気)";
+		}
+
+		String strInhalationDust = mapInhalationDust.get("kubun");
+		if(kubunToInt(strInhalationDust) > 0) {
+			strInhalationDust =   strInhalationDust +
+					                       " LD50 " +
+	   	            mapInhalationDust.get("ateMix") +
+				   "mg/kg(ATEmix, 吸入:粉塵,ミスト)";
+		}
+
+		sdsFormat.insertSection11(strOral,             "s11急毒経口");
+		sdsFormat.insertSection11(strTransdermal,      "s11急毒経皮");
+		sdsFormat.insertSection11(strInhalationGas,    "s11急毒気体");
+		sdsFormat.insertSection11(strInhalationSteam,  "s11急毒蒸気");
+		sdsFormat.insertSection11(strInhalationDust,   "s11急毒粉塵");
+
+
+	}
+	private int kubunToInt(String str) {
+			int intKubun = 0;
+			//文字に含まれる数字を半角にする。
+			String smallStr = Normalizer.normalize(str, Normalizer.Form.NFKC);
+			//数字以外の文字を空文字にする
+			smallStr = smallStr.replaceAll("[^0-9]", "");
+
+			//空文字しかなかったら即リターン
+			if(smallStr.equals("")) {
+				return intKubun;
+			}
+
+			intKubun = Integer.parseInt(smallStr);
+
+
+			return intKubun;
+		}
+
 	void insertSyoubouhou() {
-		String syoubouhou = handOver.getSyoubouhou();
+		String syoubouhou = handOverPhysical.getSyoubouhou();
 		String tiiki = "消防法" + "  " + syoubouhou;
 
 		sdsFormat.insertSection15(syoubouhou, "syoubouhou");

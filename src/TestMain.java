@@ -1,15 +1,15 @@
 import java.util.List;
 
-import ghs.hazardToHealth.HandOverHealth;
+import ghs.hazardToHealth.acuteToxicity.HandOverToxicity;
 
 public class TestMain {
 
 	public static void main(String[] args) {
-		HandOverHealth handOver = new HandOverHealth();
-		List<String[]> listGmiccsRegistered = handOver.getListGmiccsRegistered();
+		HandOverToxicity handOver = new HandOverToxicity();
+		List<String[]> listOral = handOver.getListOral();
 
-		for (int i = 0; i < 10; i++) {
-			for(String str : listGmiccsRegistered.get(i)) {
+		for (String[] line : listOral) {
+			for(String str : line) {
 				System.out.print(str + ", ");
 			}
 			System.out.println();

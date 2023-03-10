@@ -120,7 +120,11 @@ public class InsertExcel {
         //物理化学的危険性を挿入する
         excelWork.insertPhysicalHazards();
 
+        //急性毒性を挿入する
+        excelWork.insertAcuteToxicity(listStructSol);
 
+
+        //sec3地域情報、sec15消防法を挿入する
         excelWork.insertSyoubouhou();
 
 
@@ -133,7 +137,7 @@ public class InsertExcel {
 	}
 
 
-	//todo 後で消す
+	//TODO 後で消す
 	public List<StructSolDb> getListStructSol(){
 		return listStructSol;
 	}
