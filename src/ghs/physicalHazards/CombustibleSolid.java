@@ -7,7 +7,6 @@ import java.util.Map;
 import csves.DownLoadCsv;
 import csves.GetPath;
 import structures.StructSolDb;
-import tools.GetIndex;
 
 class CombustibleSolid extends ABSPhysicalHazards{
 
@@ -27,51 +26,29 @@ class CombustibleSolid extends ABSPhysicalHazards{
         DownLoadCsv dlCsv = new DownLoadCsv(file, encode);
         combustibleSolid = dlCsv.getCsvData();
         this.resultDb = resultDb;
-        index = this.getIndex();
+        index = this.getIndex(combustibleSolid, this.resultDb);
 
 
         //System.out.println(combustibleSolid.get(1)[5]);
 	}
 
 
-	private int getIndex(){
-		//indexが0なら中止する
-		index = GetIndex.getCombustibleSolidIndex(combustibleSolid, resultDb);
-		try {
-			if(index == 0) {
-				throw new Exception("引火性固体のindex検索でエラーです");
-			}
-		}catch(Exception e){
-			System.out.println("indexが0のため中止です。");
-			System.exit(0);
-		}
-		return index;
-	}
-
-
 	@Override
-	public String getPhysicalKubun(int index) {
+	public Map<String, String> getMapPhysical(){
+		Map<String, String> mapPhysical = new HashMap<>();
 
-		return combustibleSolid.get(index)[1];
+		mapPhysical.put("ateMix", "0");
+		mapPhysical.put("kubun", combustibleSolid.get(index)[0]);
+		mapPhysical.put("pictogram", combustibleSolid.get(index)[1]);
+		mapPhysical.put("signalWord", combustibleSolid.get(index)[2]);
+		mapPhysical.put("hazardInfo", combustibleSolid.get(index)[3]);
+
+
+		return mapPhysical;
+
 	}
 
-	@Override
-	public String getPhysicalPictogram(int index) {
 
-		return combustibleSolid.get(index)[2];
-	}
-
-	@Override
-	public String getPhysicalSignalWord(int index) {
-
-		return combustibleSolid.get(index)[3];
-	}
-
-	@Override
-	public String getPhysicalHazardInfo(int index) {
-
-		return combustibleSolid.get(index)[4];
-	}
 
 	@Override
 	public String getSyoubouhou() {
@@ -91,9 +68,32 @@ class CombustibleSolid extends ABSPhysicalHazards{
 			//１行目の項目は抜くのでi=1から
 
 		}
-		String physicalKubun = this.getPhysicalKubun(index);
+		String physicalKubun = combustibleSolid.get(index)[0];
 		physicalHazardsMap.put("可燃性固体", physicalKubun);
 
 		return physicalHazardsMap;
+	}
+
+
+	private int getIndex(List<String[]> combustibleSolid,
+			                                          List<StructSolDb> resultDb) {
+
+		int index = 0;
+		for(String[] line : combustibleSolid) {
+			for(StructSolDb result : resultDb) {
+				if(line[0].equals(result.hinban))
+					return index;
+			}
+			index ++;
+		}
+		try {
+			if(index == 0) {
+				throw new Exception("引火性固体のindex検索でエラーです");
+			}
+		}catch(Exception e){
+			System.out.println("indexが0のため中止です。");
+			System.exit(0);
+		}
+		return index;
 	}
 }

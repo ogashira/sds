@@ -121,6 +121,8 @@ public class UpdateCsv {
 						}
 
 						solLine[46] = niteLine.update;
+						//TODO 後で消す
+						System.out.println(niteLine.update);
 					}
 				}
         	}

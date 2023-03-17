@@ -119,7 +119,7 @@ abstract class ABSAcuteToxicity {
 		 * <=の記号と ATEの文字列(数字)とateMixをjudgeRowに渡して、
 		 * true,falseの判定をしてもらう。trueならば、その時点でfor文を
 		 * 抜け、その時のrowCntの値が表の行数となる。
-		 * その行数を使ってMap(ateMix,kubun,pictgram,signalWord,hazardInfo)を作る。
+		 * その行数を使ってMap(ateMix,kubun,pictogram,signalWord,hazardInfo)を作る。
 		 */
 		Map<String, String> mapToxicity = new HashMap<>();
 
@@ -143,7 +143,7 @@ abstract class ABSAcuteToxicity {
 
 		mapToxicity.put("ateMix", new DecimalFormat("#.0").format(ateMix));
 		mapToxicity.put("kubun", listToxicity.get(rowCnt)[0]);
-		mapToxicity.put("pictgram", listToxicity.get(rowCnt)[1]);
+		mapToxicity.put("pictogram", listToxicity.get(rowCnt)[1]);
 		mapToxicity.put("signalWord", listToxicity.get(rowCnt)[2]);
 		mapToxicity.put("hazardInfo", listToxicity.get(rowCnt)[3]);
 

@@ -1,12 +1,10 @@
 package main;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import excels.InsertExcel;
-import ghs.hazardToHealth.HandOverHealth;
+import ghs.HandOverGhs;
 import structures.StructInputForm;
-import structures.StructSolDb;
 
 
 
@@ -33,7 +31,7 @@ public class Controller{
     public void start() {
     	//component, un, 法令データを取得する
     	InsertExcel insertExcel = new InsertExcel(inputForm);
-    	insertExcel.getExcelData();
+    	insertExcel.updateSolbentDb();
     	//excelにcomponent,un,法令データを入力する
     	insertExcel.insertExcel();
 
@@ -46,13 +44,20 @@ public class Controller{
     	insertExcel.printTableForNotice();
         */
 
-    	List<StructSolDb> listStructSol = insertExcel.getListStructSol();
-    	HandOverHealth handOver = new HandOverHealth(listStructSol);
+    	float flashPoint = 60;
+    	float boilingPoint = 35;
+    	float ignitionPoint = 10;
+    	HandOverGhs handOver = new HandOverGhs(flashPoint, boilingPoint, ignitionPoint);
 
-    	Map<String, String> mapOral = handOver.getMapInhalationDust();
-    	for(HashMap.Entry<String, String> entry : mapOral.entrySet()) {
+    	Map<String, String> physicalHazardsMap = handOver.getPhysicalHazardsMap();
+    	Map<String, String> mapPhysical = handOver.getMapPhysical();
+    	for(HashMap.Entry<String, String> entry : physicalHazardsMap.entrySet()) {
     		System.out.println(entry.getKey() + ":" + entry.getValue() );
     	}
+    	for(HashMap.Entry<String, String> entry : mapPhysical.entrySet()) {
+    		System.out.println(entry.getKey() + ":" + entry.getValue() );
+    	}
+
 
 
     }

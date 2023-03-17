@@ -10,12 +10,10 @@ public class HandOverPhysical {
 	 * 物理化学的危険性データの受け渡しを行う。
 	 * physicalHazardsパッケージでは唯一のpublicｸﾗｽ
 	 */
-	private String physicalKubun;
-	private String physicalPictogram;
-	private String physicalSignalWord;
-	private String physicalHazardInfo;
-	private IFPhysicalHazards hazardsObj;
+
 	//FlammableLiquidまたはCombustibleSolidのインスタンス
+	private IFPhysicalHazards hazardsObj;
+	private Map<String, String> mapPhysical;
 
 
 	//コンストラクタオーバーロード flashPoint, boilingPointが
@@ -34,40 +32,12 @@ public class HandOverPhysical {
 	}
 
 
+
+
 	public Map<String, String> getPhysicalHazardsMap(){
 
 		return hazardsObj.getPhysicalHazardsMap();
 	}
-
-
-
-
-	public String getPhysicalKubun() {
-		return physicalKubun;
-	}
-
-
-
-
-	public String getPhysicalPictogram() {
-		return physicalPictogram;
-	}
-
-
-
-
-	public String getPhysicalSignalWord() {
-		return physicalSignalWord;
-	}
-
-
-
-
-	public String getPhysicalHazardInfo() {
-		return physicalHazardInfo;
-	}
-
-
 
 
 	public String getSyoubouhou() {
@@ -76,6 +46,10 @@ public class HandOverPhysical {
 	}
 
 
+	public Map<String, String> getMapPhysical(){
+		mapPhysical = hazardsObj.getMapPhysical();
+		return mapPhysical;
+	}
 
 
 }

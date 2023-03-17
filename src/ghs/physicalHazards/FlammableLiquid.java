@@ -6,7 +6,6 @@ import java.util.Map;
 
 import csves.DownLoadCsv;
 import csves.GetPath;
-import tools.GetIndex;
 
 class FlammableLiquid extends ABSPhysicalHazards{
 
@@ -34,43 +33,132 @@ class FlammableLiquid extends ABSPhysicalHazards{
         this.boilingPoint = boilingPoint;
         this.ignitionPoint = ignitionPoint;
 		index = this.getIndex();
-
 	}
 
 
 	private int getIndex() {
+	/*
+	 * 		|------------------|----------|--------------------|------------|
+	 * 		|flashPointOperator|flashPoint|boilingPointOperator|boilingPoint|
+	 * 		|------------------|----------|--------------------|------------|
+	 * 		|     <            |   23     |        <=          |    35      |
+	 * 		|------------------|----------|--------------------|------------|
+	 * 		|     <            |   23     |        >           |    35      |
+	 * 		|------------------|----------|--------------------|------------|
+	 * 		|     <=           |   60     |        -           |    -       |
+	 * 		|------------------|----------|--------------------|------------|
+	 * 		|     <=           |   93     |        -           |    -       |
+	 * 		|------------------|----------|--------------------|------------|
+	 * 		|     -            |   -      |        -           |    -       |
+	 * 		|------------------|----------|--------------------|------------|
+	 * 	このような表に対応するため、getIndexからboolFlashを呼び出して、true
+	 * になったらboolBoilを呼び出して、判定する。getIndexにtrueが返ってきた
+	 * 時のrowCntの値がインデックスの行となる。
+	 */
+        int rowCnt = 1;
+        Map<String, String> operators = new HashMap<>();
+        Map<String, String> points = new HashMap<>();
+        for(int i = 1; i<flammableLiquid.size(); i++) {
+        	operators.put("flashOperator", flammableLiquid.get(i)[4]);
+        	operators.put("boilingOperator", flammableLiquid.get(i)[6]);
+        	points.put("strFlash", flammableLiquid.get(i)[5]);
+        	points.put("strBoil", flammableLiquid.get(i)[7]);
 
-		index = GetIndex.getFlammableLiquidIndex(flashPoint, boilingPoint);
+        	if(boolFlash(operators, points, flashPoint, boilingPoint)) {
+        		return rowCnt;
 
-		return index;
+        	}
+        	rowCnt ++;
+        }
+        //ここに来ることはない。がreturnを書かないとビルドが通らない。
+        return 0;
 	}
 
 
+	private boolean boolFlash(Map<String,String> operators,
+			  Map<String, String> points, float flashPoint, float boilingPoint ) {
+		boolean result = false;
+		if(operators.get("flashOperator").equals("-")) {
+			result = boolBoil(operators.get("boilingOperator"),points.get("strBoil"),
+					boilingPoint);
+			return result;
+		}
+		if(operators.get("flashOperator").equals("<")) {
+			if(flashPoint < Float.parseFloat(points.get("strFlash")) ) {
+				result = boolBoil(operators.get("boilingOperator"),points.get("strBoil"),
+						boilingPoint);
+				return result;
+			}
+		}
+		if(operators.get("flashOperator").equals("<=")) {
+			if(flashPoint <= Float.parseFloat(points.get("strFlash")) ) {
+				result = boolBoil(operators.get("boilingOperator"),points.get("strBoil"),
+						boilingPoint);
+				return result;
+			}
+		}
+		if(operators.get("flashOperator").equals(">")) {
+			if(flashPoint > Float.parseFloat(points.get("strFlash")) ) {
+				result = boolBoil(operators.get("boilingOperator"),points.get("strBoil"),
+						boilingPoint);
+				return result;
+			}
+		}
+		if(operators.get("flashOperator").equals(">=")) {
+			if(flashPoint < Float.parseFloat(points.get("strFlash")) ) {
+				result = boolBoil(operators.get("boilingOperator"),points.get("strBoil"),
+						boilingPoint);
+				return result;
+			}
+		}
+		return result;
 
+	}
+
+	private boolean boolBoil(String operator, String strPoint, float boilingPoint ) {
+		if(operator.equals("-")) {
+			return true;
+		}
+		if(operator.equals("<")) {
+			if(boilingPoint < Float.parseFloat(strPoint)) {
+				return true;
+			}
+		}
+		if(operator.equals("<=")) {
+			if(boilingPoint <= Float.parseFloat(strPoint)) {
+				return true;
+			}
+		}
+		if(operator.equals(">")) {
+			if(boilingPoint > Float.parseFloat(strPoint)) {
+				return true;
+			}
+		}
+		if(operator.equals(">=")) {
+			if(boilingPoint < Float.parseFloat(strPoint)) {
+				return true;
+			}
+		}
+		return false;
+
+	}
 
 	@Override
-	public String getPhysicalKubun(int index) {
+	public Map<String, String> getMapPhysical(){
+		Map<String, String> mapPhysical = new HashMap<>();
 
-		return flammableLiquid.get(index)[0];
+		mapPhysical.put("ateMix", "0");
+		mapPhysical.put("kubun", flammableLiquid.get(index)[0]);
+		mapPhysical.put("pictogram", flammableLiquid.get(index)[1]);
+		mapPhysical.put("signalWord", flammableLiquid.get(index)[2]);
+		mapPhysical.put("hazardInfo", flammableLiquid.get(index)[3]);
+
+
+
+		return mapPhysical;
+
 	}
 
-	@Override
-	public String getPhysicalPictogram(int index) {
-
-		return flammableLiquid.get(index)[1];
-	}
-
-	@Override
-	public String getPhysicalSignalWord(int index) {
-
-		return flammableLiquid.get(index)[2];
-	}
-
-	@Override
-	public String getPhysicalHazardInfo(int index) {
-
-		return flammableLiquid.get(index)[3];
-	}
 
 	@Override
 	public String getSyoubouhou() {
@@ -110,7 +198,7 @@ class FlammableLiquid extends ABSPhysicalHazards{
 			//１行目の項目は抜くのでi=1から
 
 		}
-		String physicalKubun = this.getPhysicalKubun(index);
+		String physicalKubun = flammableLiquid.get(index)[0];
 		physicalHazardsMap.put("引火性液体", physicalKubun);
 
 
@@ -118,4 +206,22 @@ class FlammableLiquid extends ABSPhysicalHazards{
 		return physicalHazardsMap;
 	}
 
+	/*
+	private int getIndex() {
+
+		if(flashPoint < 23 && boilingPoint <= 35 ) {
+			return 1;
+		}
+		if(flashPoint < 23 && boilingPoint > 35 ) {
+			return 2;
+		}
+		if(flashPoint <= 60) {
+			return 3;
+		}
+		if(flashPoint <= 93) {
+			return 4;
+		}
+		return 5;
+	}
+	*/
 }

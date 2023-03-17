@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import ghs.hazardToHealth.acuteToxicity.HandOverToxicity;
+import ghs.hazardToHealth.skinIrritation.HandOverSkin;
 import structures.StructSolDb;
 
 public class HandOverHealth {
@@ -12,6 +13,7 @@ public class HandOverHealth {
 	List<StructSolDb> listStructSol;
 	float nonListRatio;
 	HandOverToxicity handOverToxicity;
+	HandOverSkin handOverSkin;
 
 
 
@@ -25,6 +27,7 @@ public class HandOverHealth {
 
 		handOverToxicity = new HandOverToxicity(
 				                              listFilterdGmiccs, nonListRatio);
+		handOverSkin = new HandOverSkin(listFilterdGmiccs, nonListRatio);
 	}
 
 

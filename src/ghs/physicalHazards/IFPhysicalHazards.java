@@ -5,16 +5,12 @@ import java.util.Map;
 interface IFPhysicalHazards {
 
 
+	//key: ateMix, kubun, pictogram, signalWord, hazardInfo
+	Map<String, String> getMapPhysical();
 
-	String getPhysicalKubun(int index);
-
-	String getPhysicalPictogram(int index);
-
-	String getPhysicalSignalWord(int index);
-
-	String getPhysicalHazardInfo(int index);
-
+	//key: 爆発物、可燃性ガス、エアゾール、酸化性ガス、.....など
 	Map<String, String> getPhysicalHazardsMap();
 
 	String getSyoubouhou();
+
 }
