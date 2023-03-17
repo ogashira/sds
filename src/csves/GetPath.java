@@ -15,7 +15,7 @@ public class GetPath {
     private static final String PROPERTY_PATH_WIN = "C:/sdsJava/sds/"
     		                                  + "masterData/sds.properties";
     private static final String PROPERTY_PATH_MAC = "/Users/ogashira/"
-    		          + "Documents/MyProgram/sds/masterData/sds.properties";
+    		          + "sdsJava/sds/masterData/sds.properties";
     private static final String PROPERTY_PATH_SONOTA = "./sds.properties";
 
 
