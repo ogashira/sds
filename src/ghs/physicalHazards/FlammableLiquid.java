@@ -23,7 +23,7 @@ class FlammableLiquid extends ABSPhysicalHazards{
 			                                       float ignitionPoint) {
 		//スーパークラスでphysiccalHazardsが作られる。
 		super();
-        //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
+        //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflammableLiquid.csvのﾊﾟｽを取得する
     	file = GetPath.getPath("flammableLiquid");
         encode = "shift-JIS";
         DownLoadCsv dlCsv = new DownLoadCsv(file, encode);

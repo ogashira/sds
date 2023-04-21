@@ -21,7 +21,7 @@ abstract class ABSPhysicalHazards implements
 
 	ABSPhysicalHazards() {
 
-        //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
+        //ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからphysicalHazards.csvのﾊﾟｽを取得する
     	file = GetPath.getPath("physicalHazards");
         encode = "shift-JIS";
         DownLoadCsv dlCsv = new DownLoadCsv(file, encode);

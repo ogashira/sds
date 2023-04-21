@@ -42,7 +42,6 @@ class InsertJapFormat {
     */
 
 	InsertJapFormat(StructInputForm inputForm, String sdsType) {
-        System.out.println("引数あり");
 		// sdsType = ippanJap, yuseiJap, bpoJap, metalJap...
         String ExcelPath = GetPath.getPath(sdsType);
         this.inputForm = inputForm;

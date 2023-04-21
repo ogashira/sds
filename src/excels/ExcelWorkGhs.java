@@ -13,7 +13,8 @@ import structures.StructSolDb;
 class ExcelWorkGhs {
 
 	private IFSdsFormat sdsFormat;
-	private HandOverGhs handOverGhs;
+	private HandOverGhs handOverGhsPhysical;
+	private HandOverGhs handOverGhsHealth;
 	private StructInputForm inputForm;
 	private List<StructSolDb> resultDb;
 	private List<StructSolDb> listStructSol;
@@ -57,10 +58,13 @@ class ExcelWorkGhs {
 		 */
 		if(this.inputForm.singleMixture.equals("Single") &&
 				                            inputForm.hinban.contains("-MT-")) {
-			handOverGhs = new HandOverGhs(this.resultDb);
+			handOverGhsPhysical = new HandOverGhs(this.resultDb, "physical");
 		}else {
-			handOverGhs = new HandOverGhs(flashPoint, boilingPoint, ignitionPoint);
+			handOverGhsPhysical = new HandOverGhs(flashPoint, boilingPoint, ignitionPoint);
 		}
+
+
+
 	}
 
 	void insertGhs() {
@@ -70,6 +74,8 @@ class ExcelWorkGhs {
         //急性毒性を挿入する
         this.insertAcuteToxicity();
 
+        this.insertSkinIrritation();
+
         //sec3地域情報、sec15消防法を挿入する
         this.insertSyoubouhou();
 	}
@@ -78,7 +84,7 @@ class ExcelWorkGhs {
 	private void insertPhysicalHazards() {
 
 		Map<String, String> physicalHazardsMap;
-		physicalHazardsMap = handOverGhs.getPhysicalHazardsMap();
+		physicalHazardsMap = handOverGhsPhysical.getPhysicalHazardsMap();
 
 		for(Map.Entry<String, String> entry : physicalHazardsMap.entrySet()) {
 			sdsFormat.insertSection2(entry.getValue(), entry.getKey());
@@ -89,16 +95,13 @@ class ExcelWorkGhs {
 	private void insertAcuteToxicity() {
 
 		//Section2
-		Map<String,String> mapOral =            new HandOverGhs(
-				                                   listStructSol).getMapOral();
-		Map<String,String> mapTransdermal =     new HandOverGhs(
-				                            listStructSol).getMapTransdermal();
-		Map<String,String> mapInhalationGas =   new HandOverGhs(
-				                          listStructSol).getMapInhalationGas();
-		Map<String,String> mapInhalationSteam = new HandOverGhs(
-				                        listStructSol).getMapInhalationSteam();
-		Map<String,String> mapInhalationDust =  new HandOverGhs(
-				                         listStructSol).getMapInhalationDust();
+		handOverGhsHealth = new HandOverGhs(listStructSol, "health");
+
+		Map<String,String> mapOral = handOverGhsHealth.getMapOral();
+		Map<String,String> mapTransdermal = handOverGhsHealth.getMapTransdermal();
+		Map<String,String> mapInhalationGas = handOverGhsHealth.getMapInhalationGas();
+		Map<String,String> mapInhalationSteam = handOverGhsHealth.getMapInhalationSteam();
+		Map<String,String> mapInhalationDust = handOverGhsHealth.getMapInhalationDust();
 
 		sdsFormat.insertSection2(mapOral.get("kubun"),             "急毒経口");
 		sdsFormat.insertSection2(mapTransdermal.get("kubun"),      "急毒経皮");
@@ -138,7 +141,7 @@ class ExcelWorkGhs {
 			strInhalationSteam = strInhalationSteam +
 					                       " LD50 " +
 		           mapInhalationSteam.get("ateMix") +
-		                  "mg/kg(ATEmix, 吸入:蒸気)";
+		                  "mg/L(ATEmix, 吸入:蒸気)";
 		}
 
 		String strInhalationDust = mapInhalationDust.get("kubun");
@@ -175,8 +178,29 @@ class ExcelWorkGhs {
 			return intKubun;
 		}
 
+	private void insertSkinIrritation() {
+		Map<String,Float> mapSkinIrritationRatio = handOverGhsHealth.
+				                                     getMapSkinIrritationRatio();
+
+		System.out.println("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
+    	for(Map.Entry<String, Float> entry : mapSkinIrritationRatio.entrySet()) {
+    		System.out.println(entry.getKey() + ":" + entry.getValue() );
+    	}
+		System.out.println("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
+
+		Map<String, List<String>> mapSkinIrritationCas = handOverGhsHealth.
+														getMapSkinIrritationCas();
+		System.out.println("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
+    	for(Map.Entry<String, List<String>> entry : mapSkinIrritationCas.entrySet()) {
+    		System.out.println(entry.getKey() + ":" + entry.getValue() );
+    	}
+		System.out.println("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
+
+
+	}
+
 	private void insertSyoubouhou() {
-		String syoubouhou = handOverGhs.getSyoubouhou();
+		String syoubouhou = handOverGhsPhysical.getSyoubouhou();
 		String tiiki = "消防法" + "  " + syoubouhou;
 
 		sdsFormat.insertSection15(syoubouhou, "syoubouhou");

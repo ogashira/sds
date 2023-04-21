@@ -479,7 +479,7 @@ public class ScrapingNite{
          *また、G-NFの場合は、国連番号、ｸﾗｽ、名前が２回出てくる。すると、
          *unNameを取るときに２番目に出てくる情報が全部つながってしまうので、
          *一番最初の情報を取ることにした。descriptionの後の文字を繋げていって、
-         *２番目の情報[国連番号]が出たら、forを抜ける。escapeをtrueにして
+         *２番目の情報[参考和訳]が出たら、forを抜ける。escapeをtrueにして
          *上の階層のforも次々抜けるようにした。
          * */
     	boolean escape = false;
@@ -491,7 +491,7 @@ public class ScrapingNite{
 						if(escape) {break;}
 						if(line[i].equals("Description")){
 							for(int j= i+1; j<line.length; j++){
-								if(line[j].equals("国連番号")) { escape = true; break;}
+								if(line[j].equals("参考和訳")) { escape = true; break;}
 								if(structNite.unName.equals("null")){
 									structNite.unName = line[j].replace(",", " ");
 								}else{

@@ -15,11 +15,13 @@ class Oral extends ABSAcuteToxicity {
 
 
 	Oral(List<String[]> listFilterdGmiccs, float nonListRatio){
+		//nonListRatio: gmiccsに載っていない原料の合計(float)
 		super(listFilterdGmiccs, nonListRatio);
 
 		String filePath = GetPath.getPath("oral");
 		DownLoadCsv dl = new DownLoadCsv(filePath, "shift-jis");
 		listOral = dl.getCsvData();
+		// nonAteRatio 区分が1~5以外でATEが空白である原料の合計量
 		nonAteRatio = super.getNonAteRatio(listOral);
 		unknownRatio = nonListRatio + nonAteRatio;
 		ateMix = super.getAteMix(listOral, unknownRatio);

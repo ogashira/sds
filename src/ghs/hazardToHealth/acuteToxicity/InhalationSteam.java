@@ -44,6 +44,8 @@ class InhalationSteam extends ABSAcuteToxicity{
 	Map<String, String> getMapToxicity() {
 		mapInhalationSteam = super.getMapToxicity(listSteam, ateMix,
 				                                             unknownRatio);
+		
+		
 		return mapInhalationSteam;
 	}
 

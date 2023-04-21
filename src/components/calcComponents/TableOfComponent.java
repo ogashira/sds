@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import print.DataPrint;
 import structures.StructSolDb;
 import structures.StructTableForLabel;
 import structures.StructTableForNotice;
@@ -16,6 +17,8 @@ import tools.CopyStruct;
 public class TableOfComponent{
 
     public List<StructSolDb> summaryComponentForNotice(List<StructSolDb> resultDb){
+        DataPrint print = new DataPrint();
+
         /**
          * 渡ってくるのはcopiedResultDb
          *  -> 樹脂分のlist(listResin)
@@ -78,6 +81,8 @@ public class TableOfComponent{
         }
         sonota.casNo = "-"; //その他のcasも-に変更
 
+
+
         //listTuutiのSDS表示名をhinmeiに変更しておく。
         //TMPTAの表示名はｱｸﾘﾙ樹脂であったが、法令改訂により、TMPTAの通知義務が
         //発生した。データベースは通知義務なしとなっているが、
@@ -136,18 +141,58 @@ public class TableOfComponent{
             ratioArr[i] = line.ratio;
             i++;
         }
-        Arrays.sort(ratioArr);
+
+        //ratioArrのダブりをなくしておく 20230406に発見したバグ
+        //これをやらないと、成分表に重複する原料が発生してしまう
+        //ratioArrを上から順に見ていき、自分より下に同じratioが
+        //あったらtrueを返す。同じものがあったらuniquRatioAttに
+        //0を入れ、無ければratioをいれる。
+        float uniqueRatioArr[] = new float[ratioArr.length];
+        int cnt = 0;
+        for(i=0; i<(ratioArr.length -1); i++) {
+			boolean isDist = false;
+        	for (int j = i+1; j<ratioArr.length; j++ )
+        		if(ratioArr[i] == ratioArr[j]) {
+        			isDist = true;
+        		}
+        	if(! isDist) {
+        		uniqueRatioArr[cnt] = ratioArr[i];
+        		cnt++;
+        	}else {
+				uniqueRatioArr[cnt] = 0;
+				cnt++;
+        	}
+
+        //ratioArrの最後は無条件で入れる
+        uniqueRatioArr[cnt] = ratioArr[ratioArr.length -1];
+
+        }
+
+
+
+        //uniqueRatioArrをソートする
+        Arrays.sort(uniqueRatioArr);
 
         //listTuutiをsortする
         //ratioArrの逆順にlistTuutiSortedに追加していく
         List<StructSolDb> listTuutiSorted = new ArrayList<>();
         for(i = ratioArr.length - 1; i >=0; i--){
             for(StructSolDb line : listTuuti){
-                if(ratioArr[i] == line.ratio){
+                if(uniqueRatioArr[i] == line.ratio){
                     listTuutiSorted.add(line);
                 }
             }
         }
+
+
+        System.out.println("ooooooooooooooooooooooooooooooooooooooooooooooo");
+        print.printResultDb(listTuuti);
+        System.out.println("ooooooooooooooooooooooooooooooooooooooooooooooo");
+        print.printResultDb(listTuutiSorted);
+        System.out.println("ooooooooooooooooooooooooooooooooooooooooooooooo");
+
+
+
 
         //３つを結合
         for(StructSolDb line : listDupliResinSorted){
@@ -167,6 +212,9 @@ public class TableOfComponent{
         	}
         	if(line.prtr.equals("") || line.prtr.equals("null")) {
         		line.prtr = "-";
+        	}
+        	if(line.prtrNo5.equals("") || line.prtrNo5.equals("null")) {
+        		line.prtrNo5 = "-";
         	}
         	if(line.kasinhouNo.equals("")|| line.kasinhouNo.equals("null")) {
         		line.kasinhouNo = "あり";
@@ -194,7 +242,7 @@ public class TableOfComponent{
             tableRow.contentRate = marumeSds;
             tableRow.casNo = line.casNo;
             tableRow.aneihouNo = line.rouanTuuti;
-            tableRow.prtrNo = line.prtr;
+            tableRow.prtrNo = line.prtrNo5;
             tableRow.kasinhouNo = line.kasinhouNo;
             tableRow.zokuNo = line.zokuNo;
 

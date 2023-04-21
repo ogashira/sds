@@ -96,6 +96,7 @@ abstract class ABSAcuteToxicity {
 			ratio = Float.parseFloat(line[line.length -1]);
 			ateMix += (ratio/ate);
 		}
+		// TODO 後で消す
 		System.out.println("ateの合計 : " + ateMix);
 		System.out.println(1 - unknownRatio);
 
@@ -121,7 +122,11 @@ abstract class ABSAcuteToxicity {
 		 * 抜け、その時のrowCntの値が表の行数となる。
 		 * その行数を使ってMap(ateMix,kubun,pictogram,signalWord,hazardInfo)を作る。
 		 */
+
 		Map<String, String> mapToxicity = new HashMap<>();
+
+
+
 
 		int rowCnt = 1;
 
@@ -156,6 +161,19 @@ abstract class ABSAcuteToxicity {
 			mapToxicity.put("kubun", "分類できない");
 		}
 
+
+		//全ての成分にデータまたは情報が全くない、または評価するのに不十分な場合は
+		//「分類できない」として処理を行わない。
+		//「区分に該当しない(分類対象外)」以外であったら以下の処理をする
+		if(unknownRatio >= 1 && mapToxicity.get("ateMix").contains("分類対象外")) {
+			mapToxicity.put("ateMix", "-");
+			mapToxicity.put("kubun", "分類できない");
+			mapToxicity.put("pictogram", "-");
+			mapToxicity.put("signalWord", "-");
+			mapToxicity.put("hazardInfo", "-");
+
+			return mapToxicity;
+		}
 
 		return mapToxicity;
 

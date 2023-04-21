@@ -12,6 +12,61 @@ import structures.StructUnInfo;
 
 public class DataPrint {
 
+	public void printStructSol(StructSolDb sonota) {
+
+        System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+        System.out.println("resultDb");
+        System.out.println();
+		System.out.print(sonota.hinban + ", ");
+		System.out.print(sonota.ratio + ", ");
+		System.out.print(sonota.zokuNo + ", ");
+		System.out.print(sonota.hinmei + ", ");
+		System.out.print(sonota.sdsDisplayName + ", ");
+		System.out.print(sonota.casNo + ", ");
+		System.out.print(sonota.rouan + ", ");
+		System.out.print(sonota.rouanMin + ", ");
+		System.out.print(sonota.prtr + ", ");
+		System.out.print(sonota.prtrMin + ", ");
+		System.out.print(sonota.flashPoint + ", ");
+		System.out.print(sonota.ignitionPoint + ", ");
+		System.out.print(sonota.expLowerLimit + ", ");
+		System.out.print(sonota.expUpperLimit + ", ");
+		System.out.print(sonota.boilPoint + ", ");
+		System.out.print(sonota.vaporPressure + ", ");
+		System.out.print(sonota.steamSg + ", ");
+		System.out.print(sonota.evaporationRate + ", ");
+		System.out.print(sonota.oshaPel + ", ");
+		System.out.print(sonota.acgih + ", ");
+		System.out.print(sonota.niSsanEi + ", ");
+		System.out.print(sonota.ld50 + ", ");
+		System.out.print(sonota.counter + ", ");
+		System.out.print(sonota.nittokouName + ", ");
+		System.out.print(sonota.nittokouEng + ", ");
+		System.out.print(sonota.sdsNameEng + ", ");
+		System.out.print(sonota.rouanTuuti + ", ");
+		System.out.print(sonota.jap + ", ");
+		System.out.print(sonota.chn + ", ");
+		System.out.print(sonota.kasinhouNo + ", ");
+		System.out.print(sonota.kasinhouType + ", ");
+		System.out.print(sonota.prtrNo5 + ", ");
+		System.out.print(sonota.prtrBunrui4 + ", ");
+		System.out.print(sonota.prtrBunrui5 + ", ");
+		System.out.print(sonota.tokkasokuKubun + ", ");
+		System.out.print(sonota.tokkasokuNo + ", ");
+		System.out.print(sonota.tokkasokuTargetRange + ", ");
+		System.out.print(sonota.kanriNoudo + ", ");
+		System.out.print(sonota.displayMin + ", ");
+		System.out.print(sonota.yuukisokuKubun + ", ");
+		System.out.print(sonota.yuukisokuNo + ", ");
+		System.out.print(sonota.dokugekiBunrui + ", ");
+		System.out.print(sonota.dokugekiNo + ", ");
+		System.out.print(sonota.unNo + ", ");
+		System.out.print(sonota.unClass + ", ");
+		System.out.print(sonota.unName + ", ");
+		System.out.print(sonota.hsCode + ", ");
+		System.out.print(sonota.update + ", ");
+	}
+
 	public void printResultDb(List<StructSolDb> resultDb) {
 
         System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");

@@ -1,7 +1,9 @@
 package tools;
 
-import java.util.*;
-import structures.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import structures.StructSolDb;
 
 
 public class CopyStruct{
@@ -51,8 +53,26 @@ public class CopyStruct{
             lineCopied.rouanTuuti = line.rouanTuuti;
             lineCopied.jap = line.jap;
             lineCopied.chn = line.chn;
-            lineCopied.displayMin = line.displayMin;
             lineCopied.kasinhouNo = line.kasinhouNo;
+			lineCopied.kasinhouType = line.kasinhouType;
+			lineCopied.prtrNo5 = line.prtrNo5;
+			lineCopied.prtrBunrui4 = line.prtrBunrui4;
+			lineCopied.prtrBunrui5 = line.prtrBunrui5;
+			lineCopied.tokkasokuKubun = line.tokkasokuKubun;
+			lineCopied.tokkasokuNo = line.tokkasokuNo;
+			lineCopied.tokkasokuTargetRange = line.tokkasokuTargetRange;
+			lineCopied.kanriNoudo = line.kanriNoudo;
+			lineCopied.displayMin = line.displayMin;
+			lineCopied.yuukisokuKubun = line.yuukisokuKubun;
+			lineCopied.yuukisokuNo = line.yuukisokuNo;
+			lineCopied.dokugekiBunrui = line.dokugekiBunrui;
+			lineCopied.dokugekiNo = line.dokugekiNo;
+			lineCopied.unNo = line.unNo;
+			lineCopied.unClass = line.unClass;
+			lineCopied.unName = line.unName;
+			lineCopied.hsCode = line.hsCode;
+			lineCopied.update = line.update;
+
 
             copiedStructList.add(lineCopied);
         }
@@ -93,8 +113,25 @@ public class CopyStruct{
         copiedStruct.rouanTuuti = struct.rouanTuuti;
         copiedStruct.jap = struct.jap;
         copiedStruct.chn = struct.chn;
-        copiedStruct.displayMin = struct.displayMin;
         copiedStruct.kasinhouNo = struct.kasinhouNo;
+		copiedStruct.kasinhouType = struct.kasinhouType;
+		copiedStruct.prtrNo5 = struct.prtrNo5;
+		copiedStruct.prtrBunrui4 = struct.prtrBunrui4;
+		copiedStruct.prtrBunrui5 = struct.prtrBunrui5;
+		copiedStruct.tokkasokuKubun = struct.tokkasokuKubun;
+		copiedStruct.tokkasokuNo = struct.tokkasokuNo;
+		copiedStruct.tokkasokuTargetRange = struct.tokkasokuTargetRange;
+		copiedStruct.kanriNoudo = struct.kanriNoudo;
+		copiedStruct.displayMin = struct.displayMin;
+		copiedStruct.yuukisokuKubun = struct.yuukisokuKubun;
+		copiedStruct.yuukisokuNo = struct.yuukisokuNo;
+		copiedStruct.dokugekiBunrui = struct.dokugekiBunrui;
+		copiedStruct.dokugekiNo = struct.dokugekiNo;
+		copiedStruct.unNo = struct.unNo;
+		copiedStruct.unClass = struct.unClass;
+		copiedStruct.unName = struct.unName;
+		copiedStruct.hsCode = struct.hsCode;
+		copiedStruct.update = struct.update;
 
         return copiedStruct;
 

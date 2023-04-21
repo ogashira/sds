@@ -87,6 +87,7 @@ public class InsertExcel {
         //excelファイルに出力する。
         excelWorkComponent.outputExcel();
 
+        excelWorkComponent.printTableForNotice();
 
 	}
 

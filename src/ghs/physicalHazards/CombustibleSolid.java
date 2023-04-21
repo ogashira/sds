@@ -29,7 +29,6 @@ class CombustibleSolid extends ABSPhysicalHazards{
         index = this.getIndex(combustibleSolid, this.resultDb);
 
 
-        //System.out.println(combustibleSolid.get(1)[5]);
 	}
 
 

@@ -104,13 +104,6 @@ abstract class ABSJapFormat implements IFSdsFormat {
 
 	protected InsertJapFormat insertJapFormat;
 
-    /*
-	public ABSJapFormat(){
-		insertJapFormat = new InsertJapFormat();
-        System.out.println("super construter");
-
-	}
-    */
 
 
 	@Override

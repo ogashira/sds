@@ -31,10 +31,16 @@ public class HandOverGhs {
 	//HandOverPhysicalでは可燃性固体がインスタンス化される
 	//handOverHealthがインスタンス化される時はlistStructSolが渡ってくる。
 	//同じ型なのでそのまま使う。
-	public HandOverGhs(List<StructSolDb> resultDb) {
+	public HandOverGhs(List<StructSolDb> resultDb, String ghsItem) {
+		//ghsItem(physical,health,env)によって、インスタンスを変える。
 
-		handOverPhysical = new HandOverPhysical(resultDb); //resultDb
-		handOverHealth = new HandOverHealth(resultDb); //listStructSol
+		if(ghsItem.equals("physical")) {
+			handOverPhysical = new HandOverPhysical(resultDb); //resultDb
+		}
+
+		if(ghsItem.equals("health")) {
+			handOverHealth = new HandOverHealth(resultDb); //listStructSol
+		}
 	}
 
 
@@ -43,6 +49,7 @@ public class HandOverGhs {
 
 
 	//physixalHazards
+	//key: 爆発物、可燃性ガス、エアゾール、酸化性ガス、.....など
 	public Map<String, String> getPhysicalHazardsMap() {
 		physicalHazardsMap = handOverPhysical.getPhysicalHazardsMap();
 		return physicalHazardsMap;
@@ -54,6 +61,7 @@ public class HandOverGhs {
 	}
 
 
+	//key: ateMix, kubun, pictogram, signalWord, hazardInfo
 	public Map<String, String> getMapPhysical(){
 		mapPhysical = handOverPhysical.getMapPhysical();
 		return mapPhysical;
@@ -81,6 +89,13 @@ public class HandOverGhs {
 		return handOverHealth.getMapInhalationDust();
 	}
 
+	public Map<String, Float> getMapSkinIrritationRatio() {
+		return handOverHealth.getMapSkinIrritationRatio();
+	}
+
+	public Map<String, List<String>> getMapSkinIrritationCas() {
+		return handOverHealth.getMapSkinIrritationCas();
+	}
 }
 
 

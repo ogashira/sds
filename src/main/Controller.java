@@ -44,6 +44,7 @@ public class Controller{
     	insertExcel.printTableForNotice();
         */
 
+    	// TODO 後で消す
     	float flashPoint = 60;
     	float boilingPoint = 35;
     	float ignitionPoint = 10;

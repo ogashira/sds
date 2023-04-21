@@ -9,20 +9,19 @@ import structures.StructSolDb;
 
 public class HandOverHealth {
 
-	List<String[]> listFilterdGmiccs;
-	List<StructSolDb> listStructSol;
-	float nonListRatio;
-	HandOverToxicity handOverToxicity;
-	HandOverSkin handOverSkin;
+	private List<String[]> listFilterdGmiccs;
+	private float nonListRatio;
+	private HandOverToxicity handOverToxicity;
+	private HandOverSkin handOverSkin;
 
 
 
 	public HandOverHealth(List<StructSolDb> listStructSol) {
 
-		this.listStructSol = listStructSol;
 		GmiccsRegistered gmiccsRegistered = new GmiccsRegistered();
 		listFilterdGmiccs = gmiccsRegistered. getFilterdGmiccs(
 				                                                 listStructSol);
+		//gmiccsRegisteredに載っていない原料のratio(float)
 		nonListRatio = gmiccsRegistered.getNonListRatio();
 
 		handOverToxicity = new HandOverToxicity(
@@ -62,5 +61,13 @@ public class HandOverHealth {
 
 	public Map<String, String> getMapInhalationDust() {
 		return handOverToxicity.getMapInhalationDust();
+	}
+
+	public Map<String, Float> getMapSkinIrritationRatio(){
+		return handOverSkin.getMapSkinIrritationRatio();
+	}
+
+	public Map<String, List<String>> getMapSkinIrritationCas(){
+		return handOverSkin.getMapSkinIrritationCas();
 	}
 }
