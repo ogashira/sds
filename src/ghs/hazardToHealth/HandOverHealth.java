@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import ghs.hazardToHealth.acuteToxicity.HandOverToxicity;
-import ghs.hazardToHealth.skinIrritation.HandOverSkin;
+import ghs.hazardToHealth.skinEyeIrritation.HandOverSkinEye;
 import structures.StructSolDb;
 
 public class HandOverHealth {
@@ -12,7 +12,7 @@ public class HandOverHealth {
 	private List<String[]> listFilterdGmiccs;
 	private float nonListRatio;
 	private HandOverToxicity handOverToxicity;
-	private HandOverSkin handOverSkin;
+	private HandOverSkinEye handOverSkinEye;
 
 
 
@@ -26,7 +26,7 @@ public class HandOverHealth {
 
 		handOverToxicity = new HandOverToxicity(
 				                              listFilterdGmiccs, nonListRatio);
-		handOverSkin = new HandOverSkin(listFilterdGmiccs, nonListRatio);
+		handOverSkinEye = new HandOverSkinEye(listFilterdGmiccs, nonListRatio);
 	}
 
 
@@ -63,11 +63,19 @@ public class HandOverHealth {
 		return handOverToxicity.getMapInhalationDust();
 	}
 
-	public Map<String, Float> getMapSkinIrritationRatio(){
-		return handOverSkin.getMapSkinIrritationRatio();
+	public Map<String, String> getMapSkinIrritation() {
+ 		return handOverSkinEye.getMapSkinIrritation();
 	}
 
-	public Map<String, List<String>> getMapSkinIrritationCas(){
-		return handOverSkin.getMapSkinIrritationCas();
+	public List<String> getSkinCas() {
+ 		return handOverSkinEye.getSkinCas();
+	}
+
+	public Map<String, String> getMapEyeIrritation() {
+ 		return handOverSkinEye.getMapEyeIrritation();
+	}
+
+	public List<String> getEyeCas() {
+ 		return handOverSkinEye.getEyeCas();
 	}
 }

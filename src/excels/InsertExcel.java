@@ -87,7 +87,8 @@ public class InsertExcel {
         //excelファイルに出力する。
         excelWorkComponent.outputExcel();
 
-        excelWorkComponent.printTableForNotice();
+        // TODO　後で消す
+        excelWorkComponent.printListStructSol();
 
 	}
 

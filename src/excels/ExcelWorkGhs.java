@@ -64,6 +64,7 @@ class ExcelWorkGhs {
 		}
 
 
+		handOverGhsHealth = new HandOverGhs(listStructSol, "health");
 
 	}
 
@@ -75,6 +76,8 @@ class ExcelWorkGhs {
         this.insertAcuteToxicity();
 
         this.insertSkinIrritation();
+
+        this.insertEyeIrritation();
 
         //sec3地域情報、sec15消防法を挿入する
         this.insertSyoubouhou();
@@ -95,7 +98,6 @@ class ExcelWorkGhs {
 	private void insertAcuteToxicity() {
 
 		//Section2
-		handOverGhsHealth = new HandOverGhs(listStructSol, "health");
 
 		Map<String,String> mapOral = handOverGhsHealth.getMapOral();
 		Map<String,String> mapTransdermal = handOverGhsHealth.getMapTransdermal();
@@ -178,26 +180,82 @@ class ExcelWorkGhs {
 			return intKubun;
 		}
 
+
 	private void insertSkinIrritation() {
-		Map<String,Float> mapSkinIrritationRatio = handOverGhsHealth.
-				                                     getMapSkinIrritationRatio();
 
-		System.out.println("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
-    	for(Map.Entry<String, Float> entry : mapSkinIrritationRatio.entrySet()) {
-    		System.out.println(entry.getKey() + ":" + entry.getValue() );
-    	}
-		System.out.println("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
+		// section2
+		Map<String,String> mapSkinIrritation = handOverGhsHealth.getMapSkinIrritation();
+		sdsFormat.insertSection2(mapSkinIrritation.get("kubun"), "皮膚刺激");
 
-		Map<String, List<String>> mapSkinIrritationCas = handOverGhsHealth.
-														getMapSkinIrritationCas();
-		System.out.println("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
-    	for(Map.Entry<String, List<String>> entry : mapSkinIrritationCas.entrySet()) {
-    		System.out.println(entry.getKey() + ":" + entry.getValue() );
-    	}
-		System.out.println("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
+		// section11
 
+		//物質名を、で繋げて一つの文字にする。
+		List<String> skinCas = handOverGhsHealth.getSkinCas();
+		String hinmeis = null;
+		String hinmei = null;
+		for(String cas : skinCas) {
+			hinmei = this.casToHinmei(cas);
+			if (hinmeis == null) {
+				hinmeis = " (" + hinmei;
+			}else {
+				hinmeis = hinmeis + "、" + hinmei;
+			}
+		}
+		hinmeis = hinmeis + ")";
 
+		//区分が１以上だったら、区分の後に品名を付ける。
+		String strSkinIrritation = mapSkinIrritation.get("kubun");
+		if(kubunToInt(strSkinIrritation) > 0) {
+			strSkinIrritation = strSkinIrritation + hinmeis;
+		}
+
+		sdsFormat.insertSection11(strSkinIrritation, "s11皮膚刺激");
 	}
+
+
+	private void insertEyeIrritation() {
+
+		// section2
+		Map<String,String> mapEyeIrritation = handOverGhsHealth.getMapEyeIrritation();
+		sdsFormat.insertSection2(mapEyeIrritation.get("kubun"), "眼刺激性");
+
+		// section11
+
+		//物質名を、で繋げて一つの文字にする。
+		List<String> eyeCas = handOverGhsHealth.getEyeCas();
+		String hinmeis = null;
+		String hinmei = null;
+		for(String cas : eyeCas) {
+			hinmei = this.casToHinmei(cas);
+			if (hinmeis == null) {
+				hinmeis = " (" + hinmei;
+			}else {
+				hinmeis = hinmeis + "、" + hinmei;
+			}
+		}
+		hinmeis = hinmeis + ")";
+
+		//区分が１以上だったら、区分の後に品名を付ける。
+		String strEyeIrritation = mapEyeIrritation.get("kubun");
+		if(kubunToInt(strEyeIrritation) > 0) {
+			strEyeIrritation = strEyeIrritation + hinmeis;
+		}
+
+		sdsFormat.insertSection11(strEyeIrritation, "s11眼刺激性");
+	}
+
+	private String casToHinmei(String strCas) {
+
+		String hinmei = null;
+		for(StructSolDb line : listStructSol) {
+			if(line.casNo.equals(strCas)) {
+				return line.hinmei;
+			}
+		}
+		return hinmei;
+	}
+
+
 
 	private void insertSyoubouhou() {
 		String syoubouhou = handOverGhsPhysical.getSyoubouhou();
@@ -205,7 +263,6 @@ class ExcelWorkGhs {
 
 		sdsFormat.insertSection15(syoubouhou, "syoubouhou");
 		sdsFormat.insertSection3(tiiki, "tiikiInfo");
-
 
 	}
 }

@@ -96,9 +96,6 @@ abstract class ABSAcuteToxicity {
 			ratio = Float.parseFloat(line[line.length -1]);
 			ateMix += (ratio/ate);
 		}
-		// TODO 後で消す
-		System.out.println("ateの合計 : " + ateMix);
-		System.out.println(1 - unknownRatio);
 
 		if(ateMix == 0) {
 			return 0;

@@ -1,6 +1,7 @@
 package print;
 
 import java.util.List;
+import java.util.Map;
 
 import structures.StructInputForm;
 import structures.StructNite;
@@ -315,5 +316,26 @@ public class DataPrint {
 				System.out.println();
 			}
         }
+	}
+
+	public void printMapAllCasesRatio(Map<String,float[]> mapAllCasesRatio) {
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("mapAllCasesRatio");
+		System.out.println();
+    	for(Map.Entry<String, float[]> entry : mapAllCasesRatio.entrySet()) {
+    		for(float ratio : entry.getValue()) {
+				System.out.println(entry.getKey() + ":" + ratio );
+    		}
+    	}
+	}
+
+
+	public void printCase(String[] hogecase) {
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("hogeCase");
+		System.out.println();
+		for(String hoge : hogecase) {
+			System.out.println(hoge);
+		}
 	}
 }

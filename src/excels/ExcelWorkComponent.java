@@ -494,9 +494,9 @@ class ExcelWorkComponent {
 		for(StructSolDb line : resultDb) {
 			if((line.ratio * 100) >= line.rouanMin) {
 				if (sdsNotification.equals("該当なし")) {
-					sdsNotification = line.sdsDisplayName;
+					sdsNotification = line.hinmei;
 				} else {
-					sdsNotification = sdsNotification + ", " + line.sdsDisplayName;
+					sdsNotification = sdsNotification + ", " + line.hinmei;
 				}
 			}
 		}

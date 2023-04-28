@@ -89,12 +89,20 @@ public class HandOverGhs {
 		return handOverHealth.getMapInhalationDust();
 	}
 
-	public Map<String, Float> getMapSkinIrritationRatio() {
-		return handOverHealth.getMapSkinIrritationRatio();
+	public Map<String, String> getMapSkinIrritation() {
+ 		return handOverHealth.getMapSkinIrritation();
 	}
 
-	public Map<String, List<String>> getMapSkinIrritationCas() {
-		return handOverHealth.getMapSkinIrritationCas();
+	public List<String> getSkinCas() {
+ 		return handOverHealth.getSkinCas();
+	}
+
+	public Map<String, String> getMapEyeIrritation() {
+ 		return handOverHealth.getMapEyeIrritation();
+	}
+
+	public List<String> getEyeCas() {
+ 		return handOverHealth.getEyeCas();
 	}
 }
 

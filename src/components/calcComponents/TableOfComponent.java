@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import print.DataPrint;
 import structures.StructSolDb;
 import structures.StructTableForLabel;
 import structures.StructTableForNotice;
@@ -17,7 +16,6 @@ import tools.CopyStruct;
 public class TableOfComponent{
 
     public List<StructSolDb> summaryComponentForNotice(List<StructSolDb> resultDb){
-        DataPrint print = new DataPrint();
 
         /**
          * 渡ってくるのはcopiedResultDb
@@ -183,13 +181,6 @@ public class TableOfComponent{
                 }
             }
         }
-
-
-        System.out.println("ooooooooooooooooooooooooooooooooooooooooooooooo");
-        print.printResultDb(listTuuti);
-        System.out.println("ooooooooooooooooooooooooooooooooooooooooooooooo");
-        print.printResultDb(listTuutiSorted);
-        System.out.println("ooooooooooooooooooooooooooooooooooooooooooooooo");
 
 
 
