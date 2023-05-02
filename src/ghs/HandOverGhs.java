@@ -104,6 +104,10 @@ public class HandOverGhs {
 	public List<String> getEyeCas() {
  		return handOverHealth.getEyeCas();
 	}
+
+	public Map<String, List<String>> getMapSkinSensitizationCas() {
+ 		return handOverHealth.getMapSkinSensitizationCas();
+	}
 }
 
 

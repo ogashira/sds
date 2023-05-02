@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import ghs.hazardToHealth.acuteToxicity.HandOverToxicity;
+import ghs.hazardToHealth.sensitization.HandOverSensitization;
 import ghs.hazardToHealth.skinEyeIrritation.HandOverSkinEye;
 import structures.StructSolDb;
 
@@ -13,6 +14,7 @@ public class HandOverHealth {
 	private float nonListRatio;
 	private HandOverToxicity handOverToxicity;
 	private HandOverSkinEye handOverSkinEye;
+	private HandOverSensitization handOverSensitization;
 
 
 
@@ -27,6 +29,10 @@ public class HandOverHealth {
 		handOverToxicity = new HandOverToxicity(
 				                              listFilterdGmiccs, nonListRatio);
 		handOverSkinEye = new HandOverSkinEye(listFilterdGmiccs, nonListRatio);
+		handOverSensitization = new HandOverSensitization(
+				                              listFilterdGmiccs, nonListRatio);
+
+
 	}
 
 
@@ -78,4 +84,9 @@ public class HandOverHealth {
 	public List<String> getEyeCas() {
  		return handOverSkinEye.getEyeCas();
 	}
+
+	public Map<String, List<String>> getMapSkinSensitizationCas() {
+ 		return handOverSensitization.getMapSkinSensitizationCas();
+	}
+
 }

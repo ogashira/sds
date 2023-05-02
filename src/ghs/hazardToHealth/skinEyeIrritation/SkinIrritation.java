@@ -160,6 +160,7 @@ class SkinIrritation {
 		for(String[] line: listFilterdGmiccs) {
 			//文字に含まれる数字を半角にする。
 			//区分１-> 区分1 にする。
+			//区分1A,1B,1C -> 区分1にする
 			String kubun = Normalizer.normalize(line[kubunCol], Normalizer.Form.NFKC);
 			if(kubun.contains("区分1")) {
 				kubun = "区分1";
@@ -321,13 +322,13 @@ class SkinIrritation {
 
 			String operator = skinIrritationLine[i];
 			//表は%表示なので、100で割って、ratioに合わせる
-			float skinRatio = (Float.parseFloat(skinIrritationLine[i+1]))/100;
+			float limitRatio = (Float.parseFloat(skinIrritationLine[i+1]))/100;
 			//casesの要素数0~4をiで表現するには(i-4)/2となる
 			float caseRatio = mapAllCasesRatio.get(cases[(i-4)/2]);
 
 			//operator:表の不等号、 skinRatio:表の閾値、
 			//caseRatio:case1,2,3,12,123の計算値
-			boolCol = this.boolJudge(operator, skinRatio, caseRatio);
+			boolCol = this.boolJudge(operator, limitRatio, caseRatio);
 
 			if(boolCol) {
 				skinCase = cases[(i-4)/2];
@@ -339,32 +340,32 @@ class SkinIrritation {
 	}
 
 
-	private boolean boolJudge(String comparisonOperator, float skinRatio,
+	private boolean boolJudge(String comparisonOperator, float limitRatio,
 			                                               float caseRatio) {
 		/*
-		 * 表の比較演算子、表のATE（文字列）、ATEMixを受け取って、
-		 * 判定する。比較演算子が"-"の時はtrue
+		 * 表の比較演算子、表の閾値（文字列）、原料のratioを受け取って、
+		 * 判定する。limitRatio:表の閾値. caseRatio:case1,2,12,123の計算値
 		 */
 		if(comparisonOperator.equals("<=")) {
-			if(caseRatio <= skinRatio) {
+			if(caseRatio <= limitRatio) {
 				return true;
 			}
 			return false;
 		}
 		if(comparisonOperator.equals("<")) {
-			if(caseRatio < skinRatio) {
+			if(caseRatio < limitRatio) {
 				return true;
 			}
 			return false;
 		}
 		if(comparisonOperator.equals(">=")) {
-			if(caseRatio >= skinRatio) {
+			if(caseRatio >= limitRatio) {
 				return true;
 			}
 			return false;
 		}
 		if(comparisonOperator.equals(">")) {
-			if(caseRatio > skinRatio) {
+			if(caseRatio > limitRatio) {
 				return true;
 			}
 			return false;

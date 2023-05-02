@@ -6,6 +6,7 @@ import java.util.Map;
 
 import excels.formats.IFSdsFormat;
 import ghs.HandOverGhs;
+import print.DataPrint;
 import structures.StructInputForm;
 import structures.StructPhysicalData;
 import structures.StructSolDb;
@@ -78,6 +79,8 @@ class ExcelWorkGhs {
         this.insertSkinIrritation();
 
         this.insertEyeIrritation();
+
+        this.insertSkinSensitization();
 
         //sec3地域情報、sec15消防法を挿入する
         this.insertSyoubouhou();
@@ -243,6 +246,16 @@ class ExcelWorkGhs {
 
 		sdsFormat.insertSection11(strEyeIrritation, "s11眼刺激性");
 	}
+
+
+	private void insertSkinSensitization() {
+
+		// section2
+		Map<String,List<String>> mapSkinSensitization = handOverGhsHealth.getMapSkinSensitizationCas();
+		DataPrint dataPrint = new DataPrint();
+		dataPrint.printeMapStringList(mapSkinSensitization);
+	}
+
 
 	private String casToHinmei(String strCas) {
 

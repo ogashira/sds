@@ -338,4 +338,18 @@ public class DataPrint {
 			System.out.println(hoge);
 		}
 	}
+
+
+	public void printeMapStringList(Map<String, List<String>> mapStringList) {
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("mapStringList");
+		System.out.println();
+    	for(Map.Entry<String, List<String>> entry : mapStringList.entrySet()) {
+    		String K = entry.getKey();
+    		List<String> V = entry.getValue();
+    		for(String line : V) {
+				System.out.println(K + ":" + line );
+    		}
+    	}
+	}
 }
