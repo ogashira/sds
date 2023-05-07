@@ -13,8 +13,7 @@ class Oral extends ABSAcuteToxicity {
 	float ateMix;
 	Map<String, String> mapOral;
 
-
-	Oral(List<String[]> listFilterdGmiccs, float nonListRatio){
+	Oral(List<String[]> listFilterdGmiccs, float nonListRatio) {
 		//nonListRatio: gmiccsに載っていない原料の合計(float)
 		super(listFilterdGmiccs, nonListRatio);
 
@@ -28,32 +27,20 @@ class Oral extends ABSAcuteToxicity {
 
 	}
 
-
-
-
 	@Override
 	float getUnknownRatio() {
 		return unknownRatio;
 	}
-
 
 	@Override
 	float getAteMix() {
 		return ateMix;
 	}
 
-
-
 	@Override
 	Map<String, String> getMapToxicity() {
 		mapOral = super.getMapToxicity(listOral, ateMix, unknownRatio);
 		return mapOral;
 	}
-
-
-
-
-
-
 
 }

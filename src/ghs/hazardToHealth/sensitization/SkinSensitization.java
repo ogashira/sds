@@ -12,8 +12,7 @@ class SkinSensitization {
 	float nonListRatio;
 	List<String[]> listSkinSensitization;
 
-
-	SkinSensitization(List<String[]> listFilterdGmiccs, float nonListRatio){
+	SkinSensitization(List<String[]> listFilterdGmiccs, float nonListRatio) {
 
 		String filePath = GetPath.getPath("skinSensitization");
 		DownLoadCsv dl = new DownLoadCsv(filePath, "shift-jis");
@@ -23,11 +22,10 @@ class SkinSensitization {
 		this.nonListRatio = nonListRatio;
 	}
 
-
-	Map<String, List<String>> getMapSkinSensitizationCas(){
+	Map<String, List<String>> getMapSkinSensitizationCas() {
 
 		CalcSensitization calcSensitization = new CalcSensitization(
-				                          listFilterdGmiccs, listSkinSensitization);
+				listFilterdGmiccs, listSkinSensitization);
 
 		return calcSensitization.getMapSensitizationCas();
 	}

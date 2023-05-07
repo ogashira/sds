@@ -16,38 +16,30 @@ public class HandOverHealth {
 	private HandOverSkinEye handOverSkinEye;
 	private HandOverSensitization handOverSensitization;
 
-
-
 	public HandOverHealth(List<StructSolDb> listStructSol) {
 
 		GmiccsRegistered gmiccsRegistered = new GmiccsRegistered();
-		listFilterdGmiccs = gmiccsRegistered. getFilterdGmiccs(
-				                                                 listStructSol);
+		listFilterdGmiccs = gmiccsRegistered.getFilterdGmiccs(
+				listStructSol);
 		//gmiccsRegisteredに載っていない原料のratio(float)
 		nonListRatio = gmiccsRegistered.getNonListRatio();
 
 		handOverToxicity = new HandOverToxicity(
-				                              listFilterdGmiccs, nonListRatio);
+				listFilterdGmiccs, nonListRatio);
 		handOverSkinEye = new HandOverSkinEye(listFilterdGmiccs, nonListRatio);
 		handOverSensitization = new HandOverSensitization(
-				                              listFilterdGmiccs, nonListRatio);
-
+				listFilterdGmiccs, nonListRatio);
 
 	}
-
-
 
 	public List<String[]> getListFilterdGmiccs() {
 
-		return  listFilterdGmiccs;
+		return listFilterdGmiccs;
 	}
-
 
 	public float getNonListRatio() {
 		return nonListRatio;
 	}
-
-
 
 	public Map<String, String> getMapOral() {
 		return handOverToxicity.getMapOral();
@@ -70,23 +62,23 @@ public class HandOverHealth {
 	}
 
 	public Map<String, String> getMapSkinIrritation() {
- 		return handOverSkinEye.getMapSkinIrritation();
+		return handOverSkinEye.getMapSkinIrritation();
 	}
 
 	public List<String> getSkinCas() {
- 		return handOverSkinEye.getSkinCas();
+		return handOverSkinEye.getSkinCas();
 	}
 
 	public Map<String, String> getMapEyeIrritation() {
- 		return handOverSkinEye.getMapEyeIrritation();
+		return handOverSkinEye.getMapEyeIrritation();
 	}
 
 	public List<String> getEyeCas() {
- 		return handOverSkinEye.getEyeCas();
+		return handOverSkinEye.getEyeCas();
 	}
 
 	public Map<String, List<String>> getMapSkinSensitizationCas() {
- 		return handOverSensitization.getMapSkinSensitizationCas();
+		return handOverSensitization.getMapSkinSensitizationCas();
 	}
 
 }

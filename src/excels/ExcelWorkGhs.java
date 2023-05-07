@@ -21,14 +21,11 @@ class ExcelWorkGhs {
 	private List<StructSolDb> listStructSol;
 	private List<StructPhysicalData> listPhysicalData;
 
-
-
-
 	ExcelWorkGhs(StructInputForm inputForm,
-			       List<StructSolDb> listStructSol,
-                   List<StructSolDb> resultDb,
-                   List<StructPhysicalData> listPhysicalData,
-                   IFSdsFormat sdsFormat                        ){
+			List<StructSolDb> listStructSol,
+			List<StructSolDb> resultDb,
+			List<StructPhysicalData> listPhysicalData,
+			IFSdsFormat sdsFormat) {
 
 		this.inputForm = inputForm;
 		this.listStructSol = listStructSol;
@@ -40,7 +37,7 @@ class ExcelWorkGhs {
 		float boilingPoint = 9999;
 		float ignitionPoint = 9999;
 
-		for(StructPhysicalData line : this.listPhysicalData) {
+		for (StructPhysicalData line : this.listPhysicalData) {
 			if (line.item.equals("引火点")) {
 				flashPoint = line.value;
 			}
@@ -57,13 +54,12 @@ class ExcelWorkGhs {
 		 * そうでなければ、flashPoint, boilingPoint を与えて液体を
 		 * インスタンス化する。
 		 */
-		if(this.inputForm.singleMixture.equals("Single") &&
-				                            inputForm.hinban.contains("-MT-")) {
+		if (this.inputForm.singleMixture.equals("Single") &&
+				inputForm.hinban.contains("-MT-")) {
 			handOverGhsPhysical = new HandOverGhs(this.resultDb, "physical");
-		}else {
+		} else {
 			handOverGhsPhysical = new HandOverGhs(flashPoint, boilingPoint, ignitionPoint);
 		}
-
 
 		handOverGhsHealth = new HandOverGhs(listStructSol, "health");
 
@@ -73,121 +69,117 @@ class ExcelWorkGhs {
 		//物理化学的危険性を挿入する
 		this.insertPhysicalHazards();
 
-        //急性毒性を挿入する
-        this.insertAcuteToxicity();
+		//急性毒性を挿入する
+		this.insertAcuteToxicity();
 
-        this.insertSkinIrritation();
+		this.insertSkinIrritation();
 
-        this.insertEyeIrritation();
+		this.insertEyeIrritation();
 
-        this.insertSkinSensitization();
+		this.insertSkinSensitization();
 
-        //sec3地域情報、sec15消防法を挿入する
-        this.insertSyoubouhou();
+		//sec3地域情報、sec15消防法を挿入する
+		this.insertSyoubouhou();
 	}
-
 
 	private void insertPhysicalHazards() {
 
 		Map<String, String> physicalHazardsMap;
 		physicalHazardsMap = handOverGhsPhysical.getPhysicalHazardsMap();
 
-		for(Map.Entry<String, String> entry : physicalHazardsMap.entrySet()) {
+		for (Map.Entry<String, String> entry : physicalHazardsMap.entrySet()) {
 			sdsFormat.insertSection2(entry.getValue(), entry.getKey());
 		}
 	}
-
 
 	private void insertAcuteToxicity() {
 
 		//Section2
 
-		Map<String,String> mapOral = handOverGhsHealth.getMapOral();
-		Map<String,String> mapTransdermal = handOverGhsHealth.getMapTransdermal();
-		Map<String,String> mapInhalationGas = handOverGhsHealth.getMapInhalationGas();
-		Map<String,String> mapInhalationSteam = handOverGhsHealth.getMapInhalationSteam();
-		Map<String,String> mapInhalationDust = handOverGhsHealth.getMapInhalationDust();
+		Map<String, String> mapOral = handOverGhsHealth.getMapOral();
+		Map<String, String> mapTransdermal = handOverGhsHealth.getMapTransdermal();
+		Map<String, String> mapInhalationGas = handOverGhsHealth.getMapInhalationGas();
+		Map<String, String> mapInhalationSteam = handOverGhsHealth.getMapInhalationSteam();
+		Map<String, String> mapInhalationDust = handOverGhsHealth.getMapInhalationDust();
 
-		sdsFormat.insertSection2(mapOral.get("kubun"),             "急毒経口");
-		sdsFormat.insertSection2(mapTransdermal.get("kubun"),      "急毒経皮");
-		sdsFormat.insertSection2(mapInhalationGas.get("kubun"),    "急毒気体");
-		sdsFormat.insertSection2(mapInhalationSteam.get("kubun"),  "急毒蒸気");
-		sdsFormat.insertSection2(mapInhalationDust.get("kubun"),   "急毒粉塵");
+		sdsFormat.insertSection2(mapOral.get("kubun"), "急毒経口");
+		sdsFormat.insertSection2(mapTransdermal.get("kubun"), "急毒経皮");
+		sdsFormat.insertSection2(mapInhalationGas.get("kubun"), "急毒気体");
+		sdsFormat.insertSection2(mapInhalationSteam.get("kubun"), "急毒蒸気");
+		sdsFormat.insertSection2(mapInhalationDust.get("kubun"), "急毒粉塵");
 
 		//Section11
 		//関数kubunToIntの戻り値が0の場合は区分1～5以外なのでstrOralをそのまま使う。
 		//1~5の場合は、ATEmixの値を追加する。
 		String strOral = mapOral.get("kubun");
-		if(kubunToInt(strOral) > 0) {
-			strOral =                       strOral +
-					                       " LD50 " +
-					          mapOral.get("ateMix") +
-					           "mg/kg(ATEmix, 経口)";
+		if (kubunToInt(strOral) > 0) {
+			strOral = strOral +
+					" LD50 " +
+					mapOral.get("ateMix") +
+					"mg/kg(ATEmix, 経口)";
 		}
 
 		String strTransdermal = mapTransdermal.get("kubun");
-		if(kubunToInt(strTransdermal) > 0) {
-			strTransdermal =         strTransdermal +
-					                       " LD50 " +
-					   mapTransdermal.get("ateMix") +
-					           "mg/kg(ATEmix, 経皮)";
+		if (kubunToInt(strTransdermal) > 0) {
+			strTransdermal = strTransdermal +
+					" LD50 " +
+					mapTransdermal.get("ateMix") +
+					"mg/kg(ATEmix, 経皮)";
 		}
 
 		String strInhalationGas = mapInhalationGas.get("kubun");
-		if(kubunToInt(strInhalationGas) > 0) {
-			strInhalationGas =     strInhalationGas +
-					                       " LD50 " +
-				     mapInhalationGas.get("ateMix") +
-					      "mg/kg(ATEmix, 吸入:気体)";
+		if (kubunToInt(strInhalationGas) > 0) {
+			strInhalationGas = strInhalationGas +
+					" LD50 " +
+					mapInhalationGas.get("ateMix") +
+					"mg/kg(ATEmix, 吸入:気体)";
 		}
 
 		String strInhalationSteam = mapInhalationSteam.get("kubun");
-		if(kubunToInt(strInhalationSteam) > 0) {
+		if (kubunToInt(strInhalationSteam) > 0) {
 			strInhalationSteam = strInhalationSteam +
-					                       " LD50 " +
-		           mapInhalationSteam.get("ateMix") +
-		                  "mg/L(ATEmix, 吸入:蒸気)";
+					" LD50 " +
+					mapInhalationSteam.get("ateMix") +
+					"mg/L(ATEmix, 吸入:蒸気)";
 		}
 
 		String strInhalationDust = mapInhalationDust.get("kubun");
-		if(kubunToInt(strInhalationDust) > 0) {
-			strInhalationDust =   strInhalationDust +
-					                       " LD50 " +
-	   	            mapInhalationDust.get("ateMix") +
-				   "mg/kg(ATEmix, 吸入:粉塵,ミスト)";
+		if (kubunToInt(strInhalationDust) > 0) {
+			strInhalationDust = strInhalationDust +
+					" LD50 " +
+					mapInhalationDust.get("ateMix") +
+					"mg/kg(ATEmix, 吸入:粉塵,ミスト)";
 		}
 
-		sdsFormat.insertSection11(strOral,             "s11急毒経口");
-		sdsFormat.insertSection11(strTransdermal,      "s11急毒経皮");
-		sdsFormat.insertSection11(strInhalationGas,    "s11急毒気体");
-		sdsFormat.insertSection11(strInhalationSteam,  "s11急毒蒸気");
-		sdsFormat.insertSection11(strInhalationDust,   "s11急毒粉塵");
-
+		sdsFormat.insertSection11(strOral, "s11急毒経口");
+		sdsFormat.insertSection11(strTransdermal, "s11急毒経皮");
+		sdsFormat.insertSection11(strInhalationGas, "s11急毒気体");
+		sdsFormat.insertSection11(strInhalationSteam, "s11急毒蒸気");
+		sdsFormat.insertSection11(strInhalationDust, "s11急毒粉塵");
 
 	}
+
 	private int kubunToInt(String str) {
-			int intKubun = 0;
-			//文字に含まれる数字を半角にする。
-			String smallStr = Normalizer.normalize(str, Normalizer.Form.NFKC);
-			//数字以外の文字を空文字にする
-			smallStr = smallStr.replaceAll("[^0-9]", "");
+		int intKubun = 0;
+		//文字に含まれる数字を半角にする。
+		String smallStr = Normalizer.normalize(str, Normalizer.Form.NFKC);
+		//数字以外の文字を空文字にする
+		smallStr = smallStr.replaceAll("[^0-9]", "");
 
-			//空文字しかなかったら即リターン
-			if(smallStr.equals("")) {
-				return intKubun;
-			}
-
-			intKubun = Integer.parseInt(smallStr);
-
-
+		//空文字しかなかったら即リターン
+		if (smallStr.equals("")) {
 			return intKubun;
 		}
 
+		intKubun = Integer.parseInt(smallStr);
+
+		return intKubun;
+	}
 
 	private void insertSkinIrritation() {
 
 		// section2
-		Map<String,String> mapSkinIrritation = handOverGhsHealth.getMapSkinIrritation();
+		Map<String, String> mapSkinIrritation = handOverGhsHealth.getMapSkinIrritation();
 		sdsFormat.insertSection2(mapSkinIrritation.get("kubun"), "皮膚刺激");
 
 		// section11
@@ -196,11 +188,11 @@ class ExcelWorkGhs {
 		List<String> skinCas = handOverGhsHealth.getSkinCas();
 		String hinmeis = null;
 		String hinmei = null;
-		for(String cas : skinCas) {
+		for (String cas : skinCas) {
 			hinmei = this.casToHinmei(cas);
 			if (hinmeis == null) {
 				hinmeis = " (" + hinmei;
-			}else {
+			} else {
 				hinmeis = hinmeis + "、" + hinmei;
 			}
 		}
@@ -208,18 +200,17 @@ class ExcelWorkGhs {
 
 		//区分が１以上だったら、区分の後に品名を付ける。
 		String strSkinIrritation = mapSkinIrritation.get("kubun");
-		if(kubunToInt(strSkinIrritation) > 0) {
+		if (kubunToInt(strSkinIrritation) > 0) {
 			strSkinIrritation = strSkinIrritation + hinmeis;
 		}
 
 		sdsFormat.insertSection11(strSkinIrritation, "s11皮膚刺激");
 	}
 
-
 	private void insertEyeIrritation() {
 
 		// section2
-		Map<String,String> mapEyeIrritation = handOverGhsHealth.getMapEyeIrritation();
+		Map<String, String> mapEyeIrritation = handOverGhsHealth.getMapEyeIrritation();
 		sdsFormat.insertSection2(mapEyeIrritation.get("kubun"), "眼刺激性");
 
 		// section11
@@ -228,11 +219,11 @@ class ExcelWorkGhs {
 		List<String> eyeCas = handOverGhsHealth.getEyeCas();
 		String hinmeis = null;
 		String hinmei = null;
-		for(String cas : eyeCas) {
+		for (String cas : eyeCas) {
 			hinmei = this.casToHinmei(cas);
 			if (hinmeis == null) {
 				hinmeis = " (" + hinmei;
-			}else {
+			} else {
 				hinmeis = hinmeis + "、" + hinmei;
 			}
 		}
@@ -240,35 +231,34 @@ class ExcelWorkGhs {
 
 		//区分が１以上だったら、区分の後に品名を付ける。
 		String strEyeIrritation = mapEyeIrritation.get("kubun");
-		if(kubunToInt(strEyeIrritation) > 0) {
+		if (kubunToInt(strEyeIrritation) > 0) {
 			strEyeIrritation = strEyeIrritation + hinmeis;
 		}
 
 		sdsFormat.insertSection11(strEyeIrritation, "s11眼刺激性");
 	}
 
-
 	private void insertSkinSensitization() {
 
 		// section2
-		Map<String,List<String>> mapSkinSensitization = handOverGhsHealth.getMapSkinSensitizationCas();
+		Map<String, List<String>> mapSkinSensitization =
+				                 handOverGhsHealth.getMapSkinSensitizationCas();
 		DataPrint dataPrint = new DataPrint();
-		dataPrint.printeMapStringList(mapSkinSensitization);
+		//>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+		System.out.println(mapSkinSensitization == null);
+		dataPrint.printMapStringList(mapSkinSensitization);
 	}
-
 
 	private String casToHinmei(String strCas) {
 
 		String hinmei = null;
-		for(StructSolDb line : listStructSol) {
-			if(line.casNo.equals(strCas)) {
+		for (StructSolDb line : listStructSol) {
+			if (line.casNo.equals(strCas)) {
 				return line.hinmei;
 			}
 		}
 		return hinmei;
 	}
-
-
 
 	private void insertSyoubouhou() {
 		String syoubouhou = handOverGhsPhysical.getSyoubouhou();

@@ -6,16 +6,14 @@ import java.util.Map;
 import csves.DownLoadCsv;
 import csves.GetPath;
 
-class InhalationGas extends ABSAcuteToxicity{
+class InhalationGas extends ABSAcuteToxicity {
 
 	float unknownRatio;
 	List<String[]> listGas;
 	float ateMix;
 	Map<String, String> mapInhalationGas;
 
-
-
-	InhalationGas(List<String[]> listFilterdGmiccs, float nonListRatio){
+	InhalationGas(List<String[]> listFilterdGmiccs, float nonListRatio) {
 		super(listFilterdGmiccs, nonListRatio);
 
 		String filePath = GetPath.getPath("inhalationGas");
@@ -27,7 +25,6 @@ class InhalationGas extends ABSAcuteToxicity{
 
 	}
 
-
 	@Override
 	float getUnknownRatio() {
 		return unknownRatio;
@@ -37,7 +34,6 @@ class InhalationGas extends ABSAcuteToxicity{
 	float getAteMix() {
 		return ateMix;
 	}
-
 
 	@Override
 	Map<String, String> getMapToxicity() {

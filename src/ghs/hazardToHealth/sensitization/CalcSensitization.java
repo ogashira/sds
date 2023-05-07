@@ -12,108 +12,105 @@ class CalcSensitization {
 	List<String[]> listFilterdGmiccs;
 	String[] sensitizationRowCol;
 
-
 	CalcSensitization(List<String[]> listFilterdGmiccs,
-			                          List<String[]> listSensitization){
+			List<String[]> listSensitization) {
 		this.listFilterdGmiccs = listFilterdGmiccs;
 		//Sensitization.csvの表
 		this.listSensitization = listSensitization;
 
 		sensitizationRowCol = this.getSensitizationRowCol();
 
-
 	}
 
-
-
-	Map<String, Float> getMapSensitizationCount(){
+	Map<String, Float> getMapSensitizationCount() {
 
 		Map<String, Float> mapSensitizationRatio = new HashMap<>();
 		//gmiccsの該当する列(listSensitizationの最終列)
 
 		//listSensitizationの最終列 - 1
-		int lastCol = listSensitization.get(1).length -1;
-		int kubunCol = Integer.parseInt(listSensitization.get(1)[lastCol]) -1;
+		int lastCol = listSensitization.get(1).length - 1;
+		int kubunCol = Integer.parseInt(listSensitization.get(1)[lastCol]) - 1;
 		//HashMapのキーがnullだったら、valueにratioを入力
 		//キーが既に存在していたら、valueのratioに加算する。
 		float ratio = 0;
-		for(String[] line: listFilterdGmiccs) {
+		for (String[] line : listFilterdGmiccs) {
 			//文字に含まれる数字を半角にする。
 			//区分１-> 区分1 にする。
 			String kubun = Normalizer.normalize(line[kubunCol], Normalizer.Form.NFKC);
 
-			if(kubun.equals("") || kubun == null) {
+			if (kubun.equals("") || kubun == null) {
 				kubun = "分類できない";
 			}
-			if(mapSensitizationRatio.get(line[kubunCol])==null) {
+			if (mapSensitizationRatio.get(line[kubunCol]) == null) {
 				mapSensitizationRatio.put(kubun, Float.parseFloat(
-						                            line[line.length -1]));
+						line[line.length - 1]));
 				//lineの最終列がratioだから
 			} else {
 				ratio = mapSensitizationRatio.get(line[kubunCol]);
-				mapSensitizationRatio.put(kubun, ratio +=
-						          Float.parseFloat(line[line.length -1]));
+				mapSensitizationRatio.put(kubun, ratio += Float.parseFloat(line[line.length - 1]));
 			}
 		}
 
 		//mapSkinIrritationRatioの区分1,2,3がnullだったら0.0にしておく
-		if(mapSensitizationRatio.get("区分1")==null) {
+		if (mapSensitizationRatio.get("区分1") == null) {
 			mapSensitizationRatio.put("区分1", 0f);
 		}
-		if(mapSensitizationRatio.get("区分1A")==null) {
+		if (mapSensitizationRatio.get("区分1A") == null) {
 			mapSensitizationRatio.put("区分1A", 0f);
 		}
-		if(mapSensitizationRatio.get("区分1B")==null) {
+		if (mapSensitizationRatio.get("区分1B") == null) {
 			mapSensitizationRatio.put("区分1B", 0f);
 		}
 		return mapSensitizationRatio;
 	}
 
-	Map<String, List<String>> getMapSensitizationCas(){
+	Map<String, List<String>> getMapSensitizationCas() {
 		/*
 		 * Map<String, List<String>>
 		 * mapSkinIrritationCas = {"区分1":[108-88-3, 1330-20-4,......], "区分2":[....]...}
+		 * 初期期 = {"-" : ["-"]}
 		 */
 
-		Map<String, List<String>> mapSensitizationCas= new HashMap<>();
+
+		Map<String, List<String>> mapSensitizationCas = new HashMap<>();
+		List<String> casNos = new ArrayList<>();
 
 		int myRow = Integer.parseInt(sensitizationRowCol[0]);
-		String  myKubun = sensitizationRowCol[1]; //区分1Aなど
+		String myKubun = sensitizationRowCol[1]; //区分1Aなど
 
-		if(myKubun.equals("-")) {
-			return mapSensitizationCas; //nullが返る
+		if (myKubun.equals("-")) {
+			casNos.add("-");
+			mapSensitizationCas.put("-", casNos);
+
+			//nullが返るは間違い 何も入ってない HashMapが返る
+			return mapSensitizationCas; //データが入っていないHashMapが返る
 		}
 
 		Float limitRatio = 0f;
-		for(int i=0; i< listSensitization.get(0).length; i++) {
-			if(myKubun.equals(listSensitization.get(0)[i])) {
-				System.out.println(listSensitization.get(0)[i]);
-				limitRatio = Float.parseFloat(listSensitization.get(myRow)[i]);
+		for (int i = 0; i < listSensitization.get(0).length; i++) {
+			if (myKubun.equals(listSensitization.get(0)[i])) {
+				limitRatio = Float.parseFloat(listSensitization.get(myRow)[i])/100;
 			}
 		}
 
-		List<String> casNos = new ArrayList<>();
 		//listSensitizationの最終列 - 1
-		int lastCol = listSensitization.get(1).length -1;
+		int lastCol = listSensitization.get(1).length - 1;
 		//gmiccsの皮膚刺激性の列
-		int kubunCol = Integer.parseInt(listSensitization.get(1)[lastCol])-1;
-		//HashMapのキーがnullだったら、valueにcasNoのListを入力
-		//キーが既に存在していたら、valueのListにcasNoをaddする。
-		for(String[] line: listFilterdGmiccs) {
+		int kubunCol = Integer.parseInt(listSensitization.get(1)[lastCol]) - 1;
+
+		for (String[] line : listFilterdGmiccs) {
 			//区分１の数値を小文字にしておく
 			String kubun = Normalizer.normalize(line[kubunCol], Normalizer.Form.NFKC);
-			float ratio = Float.parseFloat(line[line.length -1]);
-			if(kubun.equals(myKubun) && ratio >= limitRatio){
+			float ratio = Float.parseFloat(line[line.length - 1]);
+			if (kubun.equals(myKubun) && ratio >= limitRatio) {
 				casNos.add(line[2]);
 			}
 		}
 
 		mapSensitizationCas.put(myKubun, casNos);
 
-
 		return mapSensitizationCas;
 	}
-
 
 	private String[] getSensitizationRowCol() {
 		/*
@@ -121,21 +118,20 @@ class CalcSensitization {
 		 * (行)が決まる。null以外(skinCase)が返ってこなかったら、最後の行が
 		 * sensitizationRowCol[0]となる
 		 */
-		int lastRow = (listSensitization.size() -1);
-		String[] sensitizationRowCol = {String.valueOf(lastRow), "-"};
+		int lastRow = (listSensitization.size() - 1);
+		String[] sensitizationRowCol = { String.valueOf(lastRow), "-" };
 		String sensitizationCol = null;
-		for(int i=1; i< listSensitization.size(); i++) {
+		for (int i = 1; i < listSensitization.size(); i++) {
 			sensitizationCol = this.getSensitizationCol(listSensitization.get(i));
-			if(sensitizationCol != null) {
+			if (sensitizationCol != null) {
 				sensitizationRowCol[0] = String.valueOf(i);
 				sensitizationRowCol[1] = sensitizationCol;
-
+				return sensitizationRowCol;
 			}
 		}
 		return sensitizationRowCol; //初期値のままreturn
 
 	}
-
 
 	private String getSensitizationCol(String[] sensitizationLine) {
 
@@ -145,38 +141,38 @@ class CalcSensitization {
 		 * を返す
 		 * |----------------|-----------|----|------|--|------|--|-----|--|------|----|
 		 * |区分            |ピクトグラ |注意|危報  |op|区分1A|op|区分1|op|区分1B|列番|
-           |----------------|-----------|----|------|--|------|--|-----|--|------|----|
-           |区分１          |health     |危険|吸入る|>=|0.1   |>=|1.0  |>=|1.0   |41  |
-           |区分に該当しない|-          |-   |-     |>=|9999  |>=|9999 |>=|9999  |41  |
-           |----------------|-----------|----|------|--|------|--|-----|--|------|----|
+		   |----------------|-----------|----|------|--|------|--|-----|--|------|----|
+		   |区分１          |health     |危険|吸入る|>=|0.1   |>=|1.0  |>=|1.0   |41  |
+		   |区分に該当しない|-          |-   |-     |>=|9999  |>=|9999 |>=|9999  |41  |
+		   |----------------|-----------|----|------|--|------|--|-----|--|------|----|
 		 */
 
-
 		String sensitizationCol = null;
-		for(int i = 4; i<(sensitizationLine.length -2); i+=2) {
-
+		for (int i = 4; i < (sensitizationLine.length - 2); i += 2) {
 
 			String operator = sensitizationLine[i];
 			//表は%表示なので、100で割って、ratioに合わせる
-			float limitRatio = (Float.parseFloat(sensitizationLine[i+1]))/100;
+			float limitRatio = (Float.parseFloat(sensitizationLine[i + 1])) / 100;
 			//表の見出し(区分1、区分1A、区分1B)を取得する。
-			sensitizationCol = listSensitization.get(0)[i+1];
-
+			sensitizationCol = listSensitization.get(0)[i + 1];
 
 			//gmiccsの皮膚感作性の列 (listSensitizationの最終列に書いてある列番号-1)
+			// ここで、sensitizationColは初期化されてしまう。
 			int kubunCol = Integer.parseInt(
-					        sensitizationLine[sensitizationLine.length - 1]) -1;
+					sensitizationLine[sensitizationLine.length - 1]) - 1;
 
 			Float ratio = 0f;
-			for(String[] line: listFilterdGmiccs) {
+			for (String[] line : listFilterdGmiccs) {
 				String kubun = Normalizer.normalize(line[kubunCol],
-						                                  Normalizer.Form.NFKC);
+						Normalizer.Form.NFKC);
 				boolean boolCol = false;
 				if (kubun.equals(sensitizationCol)) {
-					ratio = Float.parseFloat(line[line.length -1 ]);
+					ratio = Float.parseFloat(line[line.length - 1]);
 
 					boolCol = this.boolJudge(operator, limitRatio, ratio);
-					if(boolCol) {
+
+
+					if (boolCol) {
 						return sensitizationCol; //区分1Aなど
 					}
 				}
@@ -184,40 +180,43 @@ class CalcSensitization {
 		}
 
 
+		// sensitizationCol は for文の中で引っかからなくても、  書き換えられてしまうので、
+		//ここで nullに戻しておく。
+		sensitizationCol = null;
+
 		return sensitizationCol; //nullが返る
 	}
 
 	private boolean boolJudge(String comparisonOperator, float limitRatio,
-			                                               float caseRatio) {
+			float caseRatio) {
 		/*
 		 * 表の比較演算子、表のATE（文字列）、ATEMixを受け取って、
 		 * 判定する。比較演算子が"-"の時はtrue
 		 */
-		if(comparisonOperator.equals("<=")) {
-			if(caseRatio <= limitRatio) {
+		if (comparisonOperator.equals("<=")) {
+			if (caseRatio <= limitRatio) {
 				return true;
 			}
 			return false;
 		}
-		if(comparisonOperator.equals("<")) {
-			if(caseRatio < limitRatio) {
+		if (comparisonOperator.equals("<")) {
+			if (caseRatio < limitRatio) {
 				return true;
 			}
 			return false;
 		}
-		if(comparisonOperator.equals(">=")) {
-			if(caseRatio >= limitRatio) {
+		if (comparisonOperator.equals(">=")) {
+			if (caseRatio >= limitRatio) {
 				return true;
 			}
 			return false;
 		}
-		if(comparisonOperator.equals(">")) {
-			if(caseRatio > limitRatio) {
+		if (comparisonOperator.equals(">")) {
+			if (caseRatio > limitRatio) {
 				return true;
 			}
 			return false;
 		}
-
 
 		return false;
 

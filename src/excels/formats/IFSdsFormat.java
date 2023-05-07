@@ -6,17 +6,15 @@ import structures.StructTableForNotice;
 
 public interface IFSdsFormat {
 
+	void insertHeader();
 
+	void insertSection1(String str, String item);
 
+	void insertSection2(String str, String item);
 
-    void insertHeader();
+	void insertPictogram();
 
-    void insertSection1(String str, String item);
-    void insertSection2(String str, String item);
-    void insertPictogram();
-    void insertHazardsInfo();
-
-
+	void insertHazardsInfo();
 
 	void insertSection3(String str, String item);
 
@@ -29,7 +27,6 @@ public interface IFSdsFormat {
 	void insertSection11(String str, String item);
 
 	void insertSection12(String str, String item);
-
 
 	void insertSection14(String str, String item);
 

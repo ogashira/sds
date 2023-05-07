@@ -13,8 +13,7 @@ class InhalationDust extends ABSAcuteToxicity {
 	float ateMix;
 	Map<String, String> mapInhalationDust;
 
-
-	InhalationDust(List<String[]> listFilterdGmiccs, float nonListRatio){
+	InhalationDust(List<String[]> listFilterdGmiccs, float nonListRatio) {
 		super(listFilterdGmiccs, nonListRatio);
 
 		String filePath = GetPath.getPath("inhalationDust");
@@ -24,8 +23,6 @@ class InhalationDust extends ABSAcuteToxicity {
 		unknownRatio = nonListRatio + nonAteRatio;
 		ateMix = super.getAteMix(listDust, unknownRatio);
 	}
-
-
 
 	@Override
 	float getUnknownRatio() {
@@ -37,11 +34,10 @@ class InhalationDust extends ABSAcuteToxicity {
 		return ateMix;
 	}
 
-
 	@Override
 	Map<String, String> getMapToxicity() {
 		mapInhalationDust = super.getMapToxicity(listDust, ateMix,
-				                                            unknownRatio);
+				unknownRatio);
 		return mapInhalationDust;
 	}
 }

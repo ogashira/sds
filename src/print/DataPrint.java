@@ -15,9 +15,9 @@ public class DataPrint {
 
 	public void printStructSol(StructSolDb sonota) {
 
-        System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-        System.out.println("resultDb");
-        System.out.println();
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("resultDb");
+		System.out.println();
 		System.out.print(sonota.hinban + ", ");
 		System.out.print(sonota.ratio + ", ");
 		System.out.print(sonota.zokuNo + ", ");
@@ -70,12 +70,11 @@ public class DataPrint {
 
 	public void printResultDb(List<StructSolDb> resultDb) {
 
-        System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-        System.out.println("resultDb");
-        System.out.println();
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("resultDb");
+		System.out.println();
 
-
-        for(StructSolDb line : resultDb){
+		for (StructSolDb line : resultDb) {
 			System.out.print(line.hinban + ", ");
 			System.out.print(line.ratio + ", ");
 			System.out.print(line.zokuNo + ", ");
@@ -126,7 +125,7 @@ public class DataPrint {
 			System.out.print(line.update + ", ");
 
 			System.out.println();
-        }
+		}
 	}
 
 	public void printInputForm(StructInputForm inputForm) {
@@ -152,12 +151,11 @@ public class DataPrint {
 
 	public void printListStructSol(List<StructSolDb> listStructSol) {
 
-        System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-        System.out.println("listStructSol");
-        System.out.println();
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("listStructSol");
+		System.out.println();
 
-
-        for(StructSolDb line : listStructSol){
+		for (StructSolDb line : listStructSol) {
 			System.out.print(line.hinban + ", ");
 			System.out.print(line.ratio + ", ");
 			System.out.print(line.zokuNo + ", ");
@@ -208,15 +206,15 @@ public class DataPrint {
 			System.out.print(line.update + ", ");
 
 			System.out.println();
-        }
+		}
 	}
 
 	public void printTableForLabel(List<StructTableForLabel> tableForLabel) {
 
-        System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-        System.out.println("tableForLabel");
-        System.out.println();
-        for(StructTableForLabel line : tableForLabel){
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("tableForLabel");
+		System.out.println();
+		for (StructTableForLabel line : tableForLabel) {
 			System.out.print(line.hinban + ", ");
 			System.out.print(line.casNo + ", ");
 			System.out.print(line.component + ", ");
@@ -226,16 +224,15 @@ public class DataPrint {
 			System.out.print(line.chn + ", ");
 			System.out.print(line.vet + ", ");
 			System.out.println();
-        }
+		}
 	}
-
 
 	public void printTableForNotice(List<StructTableForNotice> tableForNotice) {
 
-        System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-        System.out.println("tableForNotice");
-        System.out.println();
-        for(StructTableForNotice line : tableForNotice){
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("tableForNotice");
+		System.out.println();
+		for (StructTableForNotice line : tableForNotice) {
 			System.out.print(line.component + ", ");
 			System.out.print(line.contentRate + ", ");
 			System.out.print(line.casNo + ", ");
@@ -244,46 +241,42 @@ public class DataPrint {
 			System.out.print(line.kasinhouNo + ", ");
 			System.out.print(line.zokuNo + ", ");
 			System.out.println();
-        }
+		}
 	}
-
 
 	public void printListPhysicalData(List<StructPhysicalData> listPhysicalData) {
-        System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-        System.out.println("物理化学情報");
-        System.out.println();
-        for(StructPhysicalData physicalData: listPhysicalData){
-            System.out.print(physicalData.item + ",");
-            System.out.print(physicalData.value + ",");
-            System.out.print(physicalData.applicableSolvent + ",");
-            System.out.println();
-        }
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("物理化学情報");
+		System.out.println();
+		for (StructPhysicalData physicalData : listPhysicalData) {
+			System.out.print(physicalData.item + ",");
+			System.out.print(physicalData.value + ",");
+			System.out.print(physicalData.applicableSolvent + ",");
+			System.out.println();
+		}
 
 	}
 
-
-
 	public void printUnInfo(StructUnInfo unInfo) {
-        System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-        System.out.println("unInfo");
-        System.out.println();
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("unInfo");
+		System.out.println();
 		System.out.println(unInfo.unNo);
 		System.out.println(unInfo.unName);
 		System.out.println(unInfo.unClass);
 		System.out.println(unInfo.unYouki);
 	}
 
-
 	public void printMultiStructNite(List<StructNite> multiStructNite) {
 
-        System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-        System.out.println("multiStructNite");
-        System.out.println();
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("multiStructNite");
+		System.out.println();
 
-        if(multiStructNite == null) {
-        	System.out.println("multiStructNite is null");
-        }else {
-			for(StructNite line: multiStructNite){
+		if (multiStructNite == null) {
+			System.out.println("multiStructNite is null");
+		} else {
+			for (StructNite line : multiStructNite) {
 				System.out.print(line.casNo + ", ");
 				System.out.print(line.kasinhouNo + ", ");
 				System.out.print(line.kasinhouType + ", ");
@@ -315,41 +308,39 @@ public class DataPrint {
 
 				System.out.println();
 			}
-        }
+		}
 	}
 
-	public void printMapAllCasesRatio(Map<String,float[]> mapAllCasesRatio) {
+	public void printMapAllCasesRatio(Map<String, float[]> mapAllCasesRatio) {
 		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
 		System.out.println("mapAllCasesRatio");
 		System.out.println();
-    	for(Map.Entry<String, float[]> entry : mapAllCasesRatio.entrySet()) {
-    		for(float ratio : entry.getValue()) {
-				System.out.println(entry.getKey() + ":" + ratio );
-    		}
-    	}
+		for (Map.Entry<String, float[]> entry : mapAllCasesRatio.entrySet()) {
+			for (float ratio : entry.getValue()) {
+				System.out.println(entry.getKey() + ":" + ratio);
+			}
+		}
 	}
-
 
 	public void printCase(String[] hogecase) {
 		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
 		System.out.println("hogeCase");
 		System.out.println();
-		for(String hoge : hogecase) {
+		for (String hoge : hogecase) {
 			System.out.println(hoge);
 		}
 	}
 
-
-	public void printeMapStringList(Map<String, List<String>> mapStringList) {
+	public void printMapStringList(Map<String, List<String>> mapStringList) {
 		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
 		System.out.println("mapStringList");
 		System.out.println();
-    	for(Map.Entry<String, List<String>> entry : mapStringList.entrySet()) {
-    		String K = entry.getKey();
-    		List<String> V = entry.getValue();
-    		for(String line : V) {
-				System.out.println(K + ":" + line );
-    		}
-    	}
+		for (Map.Entry<String, List<String>> entry : mapStringList.entrySet()) {
+			String K = entry.getKey();
+			List<String> V = entry.getValue();
+			for (String line : V) {
+				System.out.println(K + ":" + line);
+			}
+		}
 	}
 }

@@ -6,14 +6,14 @@ import java.util.Map;
 import csves.DownLoadCsv;
 import csves.GetPath;
 
-class Transdermal extends ABSAcuteToxicity{
+class Transdermal extends ABSAcuteToxicity {
 
 	float unknownRatio;
 	List<String[]> listTransdermal;
 	float ateMix;
 	Map<String, String> mapTransdermal;
 
-	Transdermal(List<String[]> listFilterdGmiccs, float nonListRatio){
+	Transdermal(List<String[]> listFilterdGmiccs, float nonListRatio) {
 		super(listFilterdGmiccs, nonListRatio);
 		String filePath = GetPath.getPath("transdermal");
 		DownLoadCsv dl = new DownLoadCsv(filePath, "shift-jis");
@@ -22,9 +22,6 @@ class Transdermal extends ABSAcuteToxicity{
 		unknownRatio = nonListRatio + nonAteRatio;
 		ateMix = super.getAteMix(listTransdermal, unknownRatio);
 	}
-
-
-
 
 	@Override
 	float getUnknownRatio() {
@@ -36,11 +33,10 @@ class Transdermal extends ABSAcuteToxicity{
 		return ateMix;
 	}
 
-
 	@Override
 	Map<String, String> getMapToxicity() {
 		mapTransdermal = super.getMapToxicity(listTransdermal, ateMix,
-				                                          unknownRatio);
+				unknownRatio);
 		return mapTransdermal;
 	}
 

@@ -20,26 +20,23 @@ import structures.StructUnInfo;
 
 class ExcelWorkComponent {
 
-
 	private DataPrint dataPrint;
 	private StructInputForm inputForm;
 	private IFSdsFormat sdsFormat;
 	private List<StructSolDb> resultDb;
-    private List<StructSolDb> listStructSol;
-    private List<StructTableForLabel> tableForLabel;
-    private List<StructTableForNotice> tableForNotice;
+	private List<StructSolDb> listStructSol;
+	private List<StructTableForLabel> tableForLabel;
+	private List<StructTableForNotice> tableForNotice;
 	private List<StructPhysicalData> listPhysicalData;
 	private StructUnInfo unInfo;
 	private List<StructNite> multiStructNite;
 	private CreateComponent createComponent;
 
-
-
 	ExcelWorkComponent(StructInputForm inputForm) {
 
 		// ↓ これの順番を変えるな！
 		this.inputForm = inputForm;
-    	createComponent = new CreateComponent(inputForm);
+		createComponent = new CreateComponent(inputForm);
 		listStructSol = this.getListStructSol();
 		resultDb = this.getResultDb();
 		listPhysicalData = this.getListPhysicalData();
@@ -51,40 +48,36 @@ class ExcelWorkComponent {
 
 		sdsFormat = FormatObjFactory.create(inputForm);
 
-
 	}
 
-
-	private List<StructSolDb> getResultDb(){
+	private List<StructSolDb> getResultDb() {
 		return createComponent.createResultDb();
 	}
 
-	private List<StructSolDb> getListStructSol(){
+	private List<StructSolDb> getListStructSol() {
 		return createComponent.createListStructSol();
 	}
 
-	private List<StructPhysicalData> getListPhysicalData(){
+	private List<StructPhysicalData> getListPhysicalData() {
 		return createComponent.createListPhysicalData();
 	}
 
-	private List<StructTableForNotice> getTableForNotice(){
+	private List<StructTableForNotice> getTableForNotice() {
 		return createComponent.createTableForNotice();
 	}
 
-	private List<StructTableForLabel> getTableForLabel(){
+	private List<StructTableForLabel> getTableForLabel() {
 		return createComponent.createTableForLabel();
 	}
 
-	private List<StructNite> getMultiStructNite(){
+	private List<StructNite> getMultiStructNite() {
 		return createComponent.createMultiStructNite();
 	}
 
-
 	void updateSolbentDb() {
-    	//溶剤dbを更新する
-    	createComponent.updateSolbentDb();
+		//溶剤dbを更新する
+		createComponent.updateSolbentDb();
 	}
-
 
 	void insertHeader() {
 		sdsFormat.insertHeader();
@@ -111,9 +104,9 @@ class ExcelWorkComponent {
 
 	void insertIsSingle() {
 		String isSingle = "";
-		if(inputForm.singleMixture.equals("Single")) {
+		if (inputForm.singleMixture.equals("Single")) {
 			isSingle = "化学物質";
-		}else {
+		} else {
 			isSingle = "混合物";
 		}
 		sdsFormat.insertSection3(isSingle, "isSingle");
@@ -126,13 +119,13 @@ class ExcelWorkComponent {
 	void insertKanriNoudo() {
 		String kanriNoudo = "";
 		float smaller = 9999;
-		for(StructSolDb line : resultDb) {
+		for (StructSolDb line : resultDb) {
 			smaller = Math.min(smaller, line.acgih);
 			smaller = Math.min(smaller, line.niSsanEi);
 		}
-		if(smaller==9999) {
+		if (smaller == 9999) {
 			kanriNoudo = "ﾃﾞｰﾀなし";
-		}else {
+		} else {
 			kanriNoudo = smaller + "ppm";
 		}
 		sdsFormat.insertSection8(kanriNoudo, "kanriNoudo");
@@ -143,25 +136,25 @@ class ExcelWorkComponent {
 		String acgihYouso = "";
 		float smaller = 9999;
 		//最小値を求める
-		for(StructSolDb line : resultDb) {
+		for (StructSolDb line : resultDb) {
 			smaller = Math.min(smaller, line.acgih);
 		}
 		//最小値の成分名を求める
-		for(StructSolDb line : resultDb) {
-			if(smaller == line.acgih) {
-				if(acgihYouso.equals("")) {
+		for (StructSolDb line : resultDb) {
+			if (smaller == line.acgih) {
+				if (acgihYouso.equals("")) {
 					acgihYouso = line.sdsDisplayName;
-				}else {
+				} else {
 					acgihYouso = acgihYouso + ", " + line.sdsDisplayName;
 				}
 			}
 
 		}
 
-		if(smaller==9999) {
+		if (smaller == 9999) {
 			acgih = "ﾃﾞｰﾀなし";
 			acgihYouso = "";
-		}else {
+		} else {
 			acgih = smaller + "ppm";
 			acgihYouso = "(" + acgihYouso + "により類推)";
 		}
@@ -169,31 +162,30 @@ class ExcelWorkComponent {
 		sdsFormat.insertSection8(acgihYouso, "acgihYouso");
 	}
 
-
 	void insertNiSsanEi() {
 		String niSsanEi = "";
 		String niSsanEiYouso = "";
 		float smaller = 9999;
 		//最小値を求める
-		for(StructSolDb line : resultDb) {
+		for (StructSolDb line : resultDb) {
 			smaller = Math.min(smaller, line.niSsanEi);
 		}
 		//最小値の成分名を求める
-		for(StructSolDb line : resultDb) {
-			if(smaller == line.niSsanEi) {
-				if(niSsanEiYouso.equals("")) {
+		for (StructSolDb line : resultDb) {
+			if (smaller == line.niSsanEi) {
+				if (niSsanEiYouso.equals("")) {
 					niSsanEiYouso = line.sdsDisplayName;
-				}else {
+				} else {
 					niSsanEiYouso = niSsanEiYouso + ", " + line.sdsDisplayName;
 				}
 			}
 
 		}
 
-		if(smaller==9999) {
+		if (smaller == 9999) {
 			niSsanEi = "ﾃﾞｰﾀなし";
 			niSsanEiYouso = "";
-		}else {
+		} else {
 			niSsanEi = smaller + "ppm";
 			niSsanEiYouso = "(" + niSsanEiYouso + "により類推)";
 		}
@@ -213,10 +205,10 @@ class ExcelWorkComponent {
 		String condition = "";
 		String color = "";
 		String paintAppe = inputForm.paintAppe;
-		if(paintAppe.contains("液体")) {
+		if (paintAppe.contains("液体")) {
 			condition = "液体";
 			color = paintAppe.replace("液体", "");
-		}else if(inputForm.hinban.contains("-MT-")) {
+		} else if (inputForm.hinban.contains("-MT-")) {
 			condition = "固体(ﾍﾟｰｽﾄ状)";
 			color = "銀色";
 		}
@@ -224,9 +216,6 @@ class ExcelWorkComponent {
 		sdsFormat.insertSection9(condition, "condition");
 		sdsFormat.insertSection9(color, "color");
 	}
-
-
-
 
 	void insertPhysicalData() {
 		String boilPoint = "";
@@ -236,41 +225,41 @@ class ExcelWorkComponent {
 		String ignitionPoint = "";
 		String vaporPressure = "";
 
-		for(StructPhysicalData line : listPhysicalData) {
-			if(line.item.equals("沸点")) {
-				if(line.value == 9999) {
+		for (StructPhysicalData line : listPhysicalData) {
+			if (line.item.equals("沸点")) {
+				if (line.value == 9999) {
 					boilPoint = "ﾃﾞｰﾀなし";
-				}else {
+				} else {
 					boilPoint = line.value + "℃";
 				}
-			}else if(line.item.equals("爆発限界上限値")) {
-				if(line.value == -9999) {
+			} else if (line.item.equals("爆発限界上限値")) {
+				if (line.value == -9999) {
 					expUpperLimit = "ﾃﾞｰﾀなし";
-				}else {
+				} else {
 					expUpperLimit = line.value + "%";
 				}
-			}else if(line.item.equals("爆発限界下限値")) {
-				if(line.value == 9999) {
+			} else if (line.item.equals("爆発限界下限値")) {
+				if (line.value == 9999) {
 					expLowerLimit = "ﾃﾞｰﾀなし";
-				}else {
+				} else {
 					expLowerLimit = line.value + "%";
 				}
-			}else if(line.item.equals("引火点")) {
-				if(line.value == 9999) {
+			} else if (line.item.equals("引火点")) {
+				if (line.value == 9999) {
 					flashPoint = "ﾃﾞｰﾀなし";
-				}else {
+				} else {
 					flashPoint = line.value + "℃";
 				}
-			}else if(line.item.equals("発火点")) {
-				if(line.value == 9999) {
+			} else if (line.item.equals("発火点")) {
+				if (line.value == 9999) {
 					ignitionPoint = "ﾃﾞｰﾀなし";
-				}else {
+				} else {
 					ignitionPoint = line.value + "℃";
 				}
-			}else if(line.item.equals("蒸気圧")) {
-				if(line.value == 9999) {
+			} else if (line.item.equals("蒸気圧")) {
+				if (line.value == 9999) {
 					vaporPressure = "ﾃﾞｰﾀなし";
-				}else {
+				} else {
 					vaporPressure = line.value + "kPa(20℃)";
 				}
 			}
@@ -283,36 +272,33 @@ class ExcelWorkComponent {
 		sdsFormat.insertSection9(vaporPressure, "vaporPressure");
 	}
 
-
-
 	void insertSG() {
 		String SG = inputForm.SG;
 		sdsFormat.insertSection9(SG, "SG");
 	}
 
-
 	void insertUnInfo() {
 		float flashPoint = 9999;
-		if(inputForm.singleMixture == "Single") {
+		if (inputForm.singleMixture == "Single") {
 			unInfo.unNo = inputForm.ghsNo;
 			unInfo.unName = inputForm.ghsName;
 			unInfo.unClass = inputForm.ghsBunrui;
 			unInfo.unYouki = inputForm.ghsYouki;
-		}else {
+		} else {
 			unInfo.unNo = "1263";
 			unInfo.unName = "ﾍﾟｲﾝﾄ";
 			unInfo.unClass = "ｸﾗｽ3";
-			for(StructPhysicalData line : listPhysicalData) {
-				if(line.item == "引火点") {
+			for (StructPhysicalData line : listPhysicalData) {
+				if (line.item == "引火点") {
 					flashPoint = line.value;
 					break;
 				}
 			}
-			if(flashPoint < 23) {
+			if (flashPoint < 23) {
 				unInfo.unYouki = "2";
-			}else if (flashPoint >= 23 & flashPoint <= 60.5) {
+			} else if (flashPoint >= 23 & flashPoint <= 60.5) {
 				unInfo.unYouki = "3";
-			}else {
+			} else {
 				unInfo.unYouki = "非危険物";
 			}
 		}
@@ -335,31 +321,29 @@ class ExcelWorkComponent {
 		DownLoadCsv dlCsv = new DownLoadCsv(filePath, "SHIFT-JIS");
 		List<String[]> listGanGensei = dlCsv.getCsvData();
 
-
 		//TMBZとしての合計と、25551-13-7のrouanMinを求めておく
 		float sumTMBZ = 0;
 		float sumTMBZrouanMin = 0;
-		for(StructSolDb line : listStructSol) {
-			if(line.casNo == "526-73-8"   ||
-				line.casNo == "95-63-6"    ||
-				line.casNo == "108-67-8"   ||
-				line.casNo == "25551-13-7"    ) {
+		for (StructSolDb line : listStructSol) {
+			if (line.casNo == "526-73-8" ||
+					line.casNo == "95-63-6" ||
+					line.casNo == "108-67-8" ||
+					line.casNo == "25551-13-7") {
 				sumTMBZ += line.ratio;
-				if(line.casNo == "25551-13-7") {
+				if (line.casNo == "25551-13-7") {
 					sumTMBZrouanMin = line.rouanMin;
 				}
 			}
 		}
 
-
 		//listStructSolのcasが25551-13-7ではない場合は、そのcasNoががん原生に
 		//あるか調べて、含有量がrouanMin以上だったら、String ganGenseiに追記する。
 		String ganGensei = "該当なし";
-		for(StructSolDb line : listStructSol) {
-			if(!(line.casNo.equals("25551-13-7"))) {
-				for(String[] ganLine : listGanGensei) {
-					if(line.casNo.equals(ganLine[0]) && (line.ratio * 100) >= line.rouanMin) {
-						if(ganGensei.equals("該当なし")) {
+		for (StructSolDb line : listStructSol) {
+			if (!(line.casNo.equals("25551-13-7"))) {
+				for (String[] ganLine : listGanGensei) {
+					if (line.casNo.equals(ganLine[0]) && (line.ratio * 100) >= line.rouanMin) {
+						if (ganGensei.equals("該当なし")) {
 							ganGensei = line.sdsDisplayName;
 						} else {
 							ganGensei = ganGensei + ", " + line.sdsDisplayName;
@@ -370,11 +354,11 @@ class ExcelWorkComponent {
 		}
 		//sumTMBZがsumTMBZrouanMinよりも大きかったら25551-13-7ががん原生に
 		//あるか調べて、あったら、ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝを追記する。
-		if(sumTMBZ >= sumTMBZrouanMin) {
-			for(String[] ganLine : listGanGensei) {
+		if (sumTMBZ >= sumTMBZrouanMin) {
+			for (String[] ganLine : listGanGensei) {
 				if (ganLine[0].equals("25551-13-7")) {
-					if(ganGensei.equals("該当なし")) {
-						ganGensei = "ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝ" ;
+					if (ganGensei.equals("該当なし")) {
+						ganGensei = "ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝ";
 						break;
 					} else {
 						ganGensei = ganGensei + ", " + "ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝ";
@@ -388,8 +372,6 @@ class ExcelWorkComponent {
 		sdsFormat.insertSection15(ganGensei, "ganGensei");
 	}
 
-
-
 	void insertTokkasoku() {
 		//tableForNoticeから、特化則の第一類、第二類、第三類に挿入する文字を
 		//作って、excelFormatに渡す。
@@ -400,25 +382,25 @@ class ExcelWorkComponent {
 
 		for (StructSolDb line : resultDb) {
 
-			if(line.tokkasokuKubun.equals("第一類物質") &&
-					       (line.ratio * 100)  > line.tokkasokuTargetRange) {
-				if(tokkasoku1.equals("該当なし")) {
+			if (line.tokkasokuKubun.equals("第一類物質") &&
+					(line.ratio * 100) > line.tokkasokuTargetRange) {
+				if (tokkasoku1.equals("該当なし")) {
 					tokkasoku1 = line.sdsDisplayName;
-				}else {
+				} else {
 					tokkasoku1 = tokkasoku1 + ", " + line.sdsDisplayName;
 				}
-			}else if(line.tokkasokuKubun.equals("第二類物質") &&
-					       (line.ratio * 100)  > line.tokkasokuTargetRange) {
-				if(tokkasoku2.equals("該当なし")) {
+			} else if (line.tokkasokuKubun.equals("第二類物質") &&
+					(line.ratio * 100) > line.tokkasokuTargetRange) {
+				if (tokkasoku2.equals("該当なし")) {
 					tokkasoku2 = line.sdsDisplayName;
-				}else {
+				} else {
 					tokkasoku2 = tokkasoku2 + ", " + line.sdsDisplayName;
 				}
-			}else if(line.tokkasokuKubun.equals("第三類物質") &&
-					       (line.ratio * 100)  > line.tokkasokuTargetRange) {
-				if(tokkasoku3.equals("該当なし")) {
+			} else if (line.tokkasokuKubun.equals("第三類物質") &&
+					(line.ratio * 100) > line.tokkasokuTargetRange) {
+				if (tokkasoku3.equals("該当なし")) {
 					tokkasoku3 = line.sdsDisplayName;
-				}else {
+				} else {
 					tokkasoku3 = tokkasoku3 + ", " + line.sdsDisplayName;
 				}
 			}
@@ -430,12 +412,11 @@ class ExcelWorkComponent {
 		sdsFormat.insertSection15(tokkasoku3, "tokkasoku3");
 	}
 
-
 	void insertYuukisoku() {
 
-        //有機則第一種が５％以上含有している場合は第一種、第二種が５％以上
-        //含有している場合は第二種、第三種が５％以上含有している場合は
-        //第三種とする
+		//有機則第一種が５％以上含有している場合は第一種、第二種が５％以上
+		//含有している場合は第二種、第三種が５％以上含有している場合は
+		//第三種とする
 
 		float total1 = 0;
 		float total2 = 0;
@@ -443,40 +424,39 @@ class ExcelWorkComponent {
 
 		String yuukisokuKubun = "該当なし";
 
-		for(StructSolDb line : resultDb) {
-			if(line.yuukisokuKubun.equals("第一種有機溶剤等")) {
+		for (StructSolDb line : resultDb) {
+			if (line.yuukisokuKubun.equals("第一種有機溶剤等")) {
 				total1 += line.ratio;
-			}else if(line.yuukisokuKubun.equals("第二種有機溶剤等")) {
+			} else if (line.yuukisokuKubun.equals("第二種有機溶剤等")) {
 				total2 += line.ratio;
-			}else if(line.yuukisokuKubun.equals("第三種有機溶剤等")) {
+			} else if (line.yuukisokuKubun.equals("第三種有機溶剤等")) {
 				total3 += line.ratio;
 			}
 		}
 
-		if(total1 >= 0.05) {
+		if (total1 >= 0.05) {
 			yuukisokuKubun = "第一種有機溶剤等";
-		}else if(total2 >= 0.05) {
+		} else if (total2 >= 0.05) {
 			yuukisokuKubun = "第二種有機溶剤等";
-		}else if(total3 >= 0.05) {
+		} else if (total3 >= 0.05) {
 			yuukisokuKubun = "第三種有機溶剤等";
 		}
 
 		sdsFormat.insertSection15(yuukisokuKubun, "yuukisoku");
 	}
 
-
 	void insertLabelDisplay() {
 
-        //名称を表示する物質 tableForLabelのStructTableForLabel.isDisplay
-        //がtrueのものを挿入する。
+		//名称を表示する物質 tableForLabelのStructTableForLabel.isDisplay
+		//がtrueのものを挿入する。
 
 		String labelDisplay = "該当なし";
 
-		for(StructTableForLabel line : tableForLabel) {
-			if(line.isDisplay) {
-				if(labelDisplay.equals("該当なし")) {
+		for (StructTableForLabel line : tableForLabel) {
+			if (line.isDisplay) {
+				if (labelDisplay.equals("該当なし")) {
 					labelDisplay = line.component;
-				}else {
+				} else {
 					labelDisplay = labelDisplay + ", " + line.component;
 				}
 			}
@@ -484,15 +464,14 @@ class ExcelWorkComponent {
 		sdsFormat.insertSection15(labelDisplay, "labelDisplay");
 	}
 
-
 	void insertSdsNotification() {
 
 		//ratioが、StructSolDb rouanMin以上の物質を挿入する
 
 		String sdsNotification = "該当なし";
 
-		for(StructSolDb line : resultDb) {
-			if((line.ratio * 100) >= line.rouanMin) {
+		for (StructSolDb line : resultDb) {
+			if ((line.ratio * 100) >= line.rouanMin) {
 				if (sdsNotification.equals("該当なし")) {
 					sdsNotification = line.hinmei;
 				} else {
@@ -504,32 +483,31 @@ class ExcelWorkComponent {
 
 	}
 
-
 	void insertPrtr() {
 
 		String prtr1 = "該当なし";
 		String prtr2 = "該当なし";
 		String prtrToku1 = "該当なし";
-		for(StructSolDb line : resultDb) {
-			if(line.prtrBunrui4.equals("第一種") &&
-				                            (line.ratio * 100) > 1.0) {
-				if(prtr1.equals("該当なし")) {
+		for (StructSolDb line : resultDb) {
+			if (line.prtrBunrui4.equals("第一種") &&
+					(line.ratio * 100) > 1.0) {
+				if (prtr1.equals("該当なし")) {
 					prtr1 = line.sdsDisplayName;
-				}else {
+				} else {
 					prtr1 = prtr1 + ", " + line.sdsDisplayName;
 				}
-			}else if(line.prtrBunrui4.equals("第二種") &&
-				                            (line.ratio * 100) > 1.0) {
-				if(prtr2.equals("該当なし")) {
+			} else if (line.prtrBunrui4.equals("第二種") &&
+					(line.ratio * 100) > 1.0) {
+				if (prtr2.equals("該当なし")) {
 					prtr2 = line.sdsDisplayName;
-				}else {
+				} else {
 					prtr2 = prtr2 + ", " + line.sdsDisplayName;
 				}
-			}else if(line.prtrBunrui4.equals("特定第一種") &&
-				                             (line.ratio * 100) > 1.0) {
-				if(prtrToku1.equals("該当なし")) {
+			} else if (line.prtrBunrui4.equals("特定第一種") &&
+					(line.ratio * 100) > 1.0) {
+				if (prtrToku1.equals("該当なし")) {
 					prtrToku1 = line.sdsDisplayName;
-				}else {
+				} else {
 					prtrToku1 = prtrToku1 + ", " + line.sdsDisplayName;
 				}
 			}
@@ -539,15 +517,14 @@ class ExcelWorkComponent {
 		sdsFormat.insertSection15(prtrToku1, "prtrToku1");
 	}
 
-
 	void insertKasinhouYuusen() {
 
 		String kasinhouYuusen = "該当なし";
-		for(StructSolDb line : resultDb) {
-			if(line.kasinhouType.equals("優先評価化学物質")) {
-				if(kasinhouYuusen.equals("該当なし")) {
+		for (StructSolDb line : resultDb) {
+			if (line.kasinhouType.equals("優先評価化学物質")) {
+				if (kasinhouYuusen.equals("該当なし")) {
 					kasinhouYuusen = line.sdsDisplayName;
-				}else {
+				} else {
 					kasinhouYuusen = kasinhouYuusen + ", " + line.sdsDisplayName;
 				}
 			}
@@ -557,24 +534,24 @@ class ExcelWorkComponent {
 
 	void insertGhs() {
 		ExcelWorkGhs excelWorkGhs = new ExcelWorkGhs(inputForm, listStructSol,
-                                         resultDb, listPhysicalData, sdsFormat);
+				resultDb, listPhysicalData, sdsFormat);
 		excelWorkGhs.insertGhs();
 	}
 
 	/*
 	void insertPhysicalHazards() {
-
+	
 		Map<String, String> physicalHazardsMap;
 			physicalHazardsMap = handOverGhs.getPhysicalHazardsMap();
-
+	
 		for(Map.Entry<String, String> entry : physicalHazardsMap.entrySet()) {
 			sdsFormat.insertSection2(entry.getValue(), entry.getKey());
 		}
 	}
-
-
+	
+	
 	void insertAcuteToxicity() {
-
+	
 		//Section2
 		Map<String,String> mapOral =            new HandOverHealth(
 				                                   listStructSol).getMapOral();
@@ -586,13 +563,13 @@ class ExcelWorkComponent {
 				                        listStructSol).getMapInhalationSteam();
 		Map<String,String> mapInhalationDust =  new HandOverHealth(
 				                         listStructSol).getMapInhalationDust();
-
+	
 		sdsFormat.insertSection2(mapOral.get("kubun"),             "急毒経口");
 		sdsFormat.insertSection2(mapTransdermal.get("kubun"),      "急毒経皮");
 		sdsFormat.insertSection2(mapInhalationGas.get("kubun"),    "急毒気体");
 		sdsFormat.insertSection2(mapInhalationSteam.get("kubun"),  "急毒蒸気");
 		sdsFormat.insertSection2(mapInhalationDust.get("kubun"),   "急毒粉塵");
-
+	
 		//Section11
 		//関数kubunToIntの戻り値が0の場合は区分1～5以外なのでstrOralをそのまま使う。
 		//1~5の場合は、ATEmixの値を追加する。
@@ -603,7 +580,7 @@ class ExcelWorkComponent {
 					          mapOral.get("ateMix") +
 					           "mg/kg(ATEmix, 経口)";
 		}
-
+	
 		String strTransdermal = mapTransdermal.get("kubun");
 		if(kubunToInt(strTransdermal) > 0) {
 			strTransdermal =         strTransdermal +
@@ -611,7 +588,7 @@ class ExcelWorkComponent {
 					   mapTransdermal.get("ateMix") +
 					           "mg/kg(ATEmix, 経皮)";
 		}
-
+	
 		String strInhalationGas = mapInhalationGas.get("kubun");
 		if(kubunToInt(strInhalationGas) > 0) {
 			strInhalationGas =     strInhalationGas +
@@ -619,7 +596,7 @@ class ExcelWorkComponent {
 				     mapInhalationGas.get("ateMix") +
 					      "mg/kg(ATEmix, 吸入:気体)";
 		}
-
+	
 		String strInhalationSteam = mapInhalationSteam.get("kubun");
 		if(kubunToInt(strInhalationSteam) > 0) {
 			strInhalationSteam = strInhalationSteam +
@@ -627,7 +604,7 @@ class ExcelWorkComponent {
 		           mapInhalationSteam.get("ateMix") +
 		                  "mg/kg(ATEmix, 吸入:蒸気)";
 		}
-
+	
 		String strInhalationDust = mapInhalationDust.get("kubun");
 		if(kubunToInt(strInhalationDust) > 0) {
 			strInhalationDust =   strInhalationDust +
@@ -635,14 +612,14 @@ class ExcelWorkComponent {
 	   	            mapInhalationDust.get("ateMix") +
 				   "mg/kg(ATEmix, 吸入:粉塵,ミスト)";
 		}
-
+	
 		sdsFormat.insertSection11(strOral,             "s11急毒経口");
 		sdsFormat.insertSection11(strTransdermal,      "s11急毒経皮");
 		sdsFormat.insertSection11(strInhalationGas,    "s11急毒気体");
 		sdsFormat.insertSection11(strInhalationSteam,  "s11急毒蒸気");
 		sdsFormat.insertSection11(strInhalationDust,   "s11急毒粉塵");
-
-
+	
+	
 	}
 	private int kubunToInt(String str) {
 			int intKubun = 0;
@@ -650,71 +627,57 @@ class ExcelWorkComponent {
 			String smallStr = Normalizer.normalize(str, Normalizer.Form.NFKC);
 			//数字以外の文字を空文字にする
 			smallStr = smallStr.replaceAll("[^0-9]", "");
-
+	
 			//空文字しかなかったら即リターン
 			if(smallStr.equals("")) {
 				return intKubun;
 			}
-
+	
 			intKubun = Integer.parseInt(smallStr);
-
-
+	
+	
 			return intKubun;
 		}
-
+	
 	void insertSyoubouhou() {
 		String syoubouhou = handOverGhs.getSyoubouhou();
 		String tiiki = "消防法" + "  " + syoubouhou;
-
+	
 		sdsFormat.insertSection15(syoubouhou, "syoubouhou");
 		sdsFormat.insertSection3(tiiki, "tiikiInfo");
-
-
+	
+	
 	}
-
-*/
-
-
+	
+	*/
 
 	void insertComponent() {
 
-        //最後に成分表を挿入して不要な行を削除する。、ファイルに出力
+		//最後に成分表を挿入して不要な行を削除する。、ファイルに出力
 		sdsFormat.insertTableOfComponent(tableForNotice);
 
 	}
-
-
 
 	void outputExcel() {
 		sdsFormat.outputExcel();
 
 	}
 
-
-
-
-
-
-
 	void printResultDb() {
 		dataPrint.printResultDb(resultDb);
 	}
-
 
 	void printInputForm() {
 		dataPrint.printInputForm(inputForm);
 	}
 
-
 	void printListStructSol() {
 		dataPrint.printListStructSol(listStructSol);
 	}
 
-
 	void printTableForLabel() {
 		dataPrint.printTableForLabel(tableForLabel);
 	}
-
 
 	void printTableForNotice() {
 		dataPrint.printTableForNotice(tableForNotice);
@@ -724,26 +687,12 @@ class ExcelWorkComponent {
 		dataPrint.printListPhysicalData(listPhysicalData);
 	}
 
-
 	void printUnInfo() {
 		dataPrint.printUnInfo(unInfo);
 	}
 
-
 	void printMultiStructNite() {
 		dataPrint.printMultiStructNite(multiStructNite);
 	}
-
-
-
-
-
-
-
-
-
-
-
-
 
 }

@@ -9,12 +9,11 @@ public class HandOverSkinEye {
 	private EyeIrritation eye;
 
 	public HandOverSkinEye(List<String[]> listFilterdGmiccs,
-			                                      float nonListRatio) {
+			float nonListRatio) {
 		skin = new SkinIrritation(listFilterdGmiccs, nonListRatio);
-		Map<String,Float> mapSkinIrritationRatio =
-				                    skin.returnMapSkinIrritationRatio();
+		Map<String, Float> mapSkinIrritationRatio = skin.returnMapSkinIrritationRatio();
 		eye = new EyeIrritation(listFilterdGmiccs, nonListRatio,
-				                                mapSkinIrritationRatio);
+				mapSkinIrritationRatio);
 	}
 
 	public List<String[]> getListSkinIrritation() {
@@ -22,24 +21,21 @@ public class HandOverSkinEye {
 		return skin.getListSkinIrritation();
 	}
 
-
 	public Map<String, String> getMapSkinIrritation() {
- 		return skin.getMapSkinIrritation();
+		return skin.getMapSkinIrritation();
 	}
 
 	public List<String> getSkinCas() {
- 		return skin.getSkinCas();
+		return skin.getSkinCas();
 	}
 
-	public Map<String,String> getMapEyeIrritation(){
+	public Map<String, String> getMapEyeIrritation() {
 		return eye.getMapEyeIrritation();
 	}
 
-
-	public List<String> getEyeCas(){
-		Map<String,List<String>> mapSkinIrritationCas =
-		                           	  skin.returnMapSkinIrritationCas();
+	public List<String> getEyeCas() {
+		Map<String, List<String>> mapSkinIrritationCas = skin.returnMapSkinIrritationCas();
 
 		return eye.getEyeCas(mapSkinIrritationCas);
 	}
- }
+}

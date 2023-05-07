@@ -11,14 +11,11 @@ public class HandOverToxicity {
 	float unknownRatio;
 	float ateMix;
 
-
 	public HandOverToxicity(List<String[]> listFilterdGmiccs,
-			                                  float nonListRatio) {
+			float nonListRatio) {
 		this.listFilterdGmiccs = listFilterdGmiccs;
 		this.nonListRatio = nonListRatio;
 	}
-
-
 
 	public Map<String, String> getMapOral() {
 		Map<String, String> mapOral = new HashMap<>();
@@ -29,44 +26,40 @@ public class HandOverToxicity {
 		return mapOral;
 	}
 
-
 	public Map<String, String> getMapTransdermal() {
 		Map<String, String> mapTransdermal = new HashMap<>();
 		ABSAcuteToxicity transdermal = new Transdermal(listFilterdGmiccs,
-				                                                nonListRatio);
+				nonListRatio);
 
 		mapTransdermal = transdermal.getMapToxicity();
 
 		return mapTransdermal;
 	}
 
-
 	public Map<String, String> getMapInhalationGas() {
 		Map<String, String> mapInhalationGas = new HashMap<>();
 		ABSAcuteToxicity inhalationGas = new InhalationGas(listFilterdGmiccs,
-				                                                  nonListRatio);
+				nonListRatio);
 
 		mapInhalationGas = inhalationGas.getMapToxicity();
 
 		return mapInhalationGas;
 	}
 
-
 	public Map<String, String> getMapInhalationSteam() {
 		Map<String, String> mapInhalationSteam = new HashMap<>();
 		ABSAcuteToxicity inhalationSteam = new InhalationSteam(
-				                               listFilterdGmiccs, nonListRatio);
+				listFilterdGmiccs, nonListRatio);
 
 		mapInhalationSteam = inhalationSteam.getMapToxicity();
 
 		return mapInhalationSteam;
 	}
 
-
 	public Map<String, String> getMapInhalationDust() {
 		Map<String, String> mapInhalationDust = new HashMap<>();
 		ABSAcuteToxicity inhalationDust = new InhalationDust(
-				                               listFilterdGmiccs, nonListRatio);
+				listFilterdGmiccs, nonListRatio);
 
 		mapInhalationDust = inhalationDust.getMapToxicity();
 

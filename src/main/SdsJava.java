@@ -4,13 +4,10 @@ import gui.InputForm;
 
 public class SdsJava {
 
-    public static void main(String[] args) {
+	public static void main(String[] args) {
 
+		InputForm frame = new InputForm();
+		frame.setVisible(true);
 
-        InputForm frame = new InputForm();
-        frame.setVisible(true);
-
-
-    }
+	}
 }
-

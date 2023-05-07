@@ -14,16 +14,14 @@ public class HandOverGhs {
 	private Map<String, String> physicalHazardsMap;
 	private Map<String, String> mapPhysical;
 
-
-
 	//コンストラクタオーバーロード　flashPoint, boilingPoint, ignitionPoint
 	//が渡ってきたら、それらを渡して、HandOverPhysicalをインスタンス
 	//HandOverPhysicalでは引火性液体がインスタンス化される
 	public HandOverGhs(float flashPoint, float boilingPoint,
-			                                         float ignitionPoint) {
+			float ignitionPoint) {
 
 		handOverPhysical = new HandOverPhysical(
-				                      flashPoint, boilingPoint, ignitionPoint);
+				flashPoint, boilingPoint, ignitionPoint);
 	}
 
 	//コンストラクタオーバーロード resultDb
@@ -34,19 +32,14 @@ public class HandOverGhs {
 	public HandOverGhs(List<StructSolDb> resultDb, String ghsItem) {
 		//ghsItem(physical,health,env)によって、インスタンスを変える。
 
-		if(ghsItem.equals("physical")) {
+		if (ghsItem.equals("physical")) {
 			handOverPhysical = new HandOverPhysical(resultDb); //resultDb
 		}
 
-		if(ghsItem.equals("health")) {
+		if (ghsItem.equals("health")) {
 			handOverHealth = new HandOverHealth(resultDb); //listStructSol
 		}
 	}
-
-
-
-
-
 
 	//physixalHazards
 	//key: 爆発物、可燃性ガス、エアゾール、酸化性ガス、.....など
@@ -55,18 +48,15 @@ public class HandOverGhs {
 		return physicalHazardsMap;
 	}
 
-
 	public String getSyoubouhou() {
 		return handOverPhysical.getSyoubouhou();
 	}
 
-
 	//key: ateMix, kubun, pictogram, signalWord, hazardInfo
-	public Map<String, String> getMapPhysical(){
+	public Map<String, String> getMapPhysical() {
 		mapPhysical = handOverPhysical.getMapPhysical();
 		return mapPhysical;
 	}
-
 
 	//hazardToHealth.acuteToxicity
 	public Map<String, String> getMapOral() {
@@ -90,24 +80,22 @@ public class HandOverGhs {
 	}
 
 	public Map<String, String> getMapSkinIrritation() {
- 		return handOverHealth.getMapSkinIrritation();
+		return handOverHealth.getMapSkinIrritation();
 	}
 
 	public List<String> getSkinCas() {
- 		return handOverHealth.getSkinCas();
+		return handOverHealth.getSkinCas();
 	}
 
 	public Map<String, String> getMapEyeIrritation() {
- 		return handOverHealth.getMapEyeIrritation();
+		return handOverHealth.getMapEyeIrritation();
 	}
 
 	public List<String> getEyeCas() {
- 		return handOverHealth.getEyeCas();
+		return handOverHealth.getEyeCas();
 	}
 
 	public Map<String, List<String>> getMapSkinSensitizationCas() {
- 		return handOverHealth.getMapSkinSensitizationCas();
+		return handOverHealth.getMapSkinSensitizationCas();
 	}
 }
-
-

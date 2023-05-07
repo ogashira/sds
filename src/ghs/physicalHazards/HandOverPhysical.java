@@ -15,11 +15,10 @@ public class HandOverPhysical {
 	private IFPhysicalHazards hazardsObj;
 	private Map<String, String> mapPhysical;
 
-
 	//コンストラクタオーバーロード flashPoint, boilingPointが
 	//渡ってきたら引火性液体をインスタンス化する
 	public HandOverPhysical(float flashPoint, float boilingPoint,
-			                                         float ignitionPoint) {
+			float ignitionPoint) {
 
 		hazardsObj = Factory.create(flashPoint, boilingPoint, ignitionPoint);
 	}
@@ -31,25 +30,19 @@ public class HandOverPhysical {
 		hazardsObj = Factory.create(resultDb);
 	}
 
-
-
-
-	public Map<String, String> getPhysicalHazardsMap(){
+	public Map<String, String> getPhysicalHazardsMap() {
 
 		return hazardsObj.getPhysicalHazardsMap();
 	}
-
 
 	public String getSyoubouhou() {
 
 		return hazardsObj.getSyoubouhou();
 	}
 
-
-	public Map<String, String> getMapPhysical(){
+	public Map<String, String> getMapPhysical() {
 		mapPhysical = hazardsObj.getMapPhysical();
 		return mapPhysical;
 	}
-
 
 }

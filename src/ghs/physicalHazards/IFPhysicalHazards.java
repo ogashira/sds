@@ -4,7 +4,6 @@ import java.util.Map;
 
 interface IFPhysicalHazards {
 
-
 	//key: ateMix, kubun, pictogram, signalWord, hazardInfo
 	Map<String, String> getMapPhysical();
 

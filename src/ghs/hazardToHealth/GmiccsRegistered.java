@@ -24,20 +24,18 @@ class GmiccsRegistered {
 	空白で、区分が１～５以外であるため変換値を適合できないケースである。
 	*/
 
-	GmiccsRegistered(){
+	GmiccsRegistered() {
 		String filePath = GetPath.getPath("gmiccsRegistered");
 		DownLoadCsv dl = new DownLoadCsv(filePath, "shift-jis");
 		listGmiccsRegistered = dl.getCsvData();
 
 	}
 
-
-	List<String[]> getListGmiccsRegistered(){
+	List<String[]> getListGmiccsRegistered() {
 		return listGmiccsRegistered;
 	}
 
-
-	List<String[]> getFilterdGmiccs (List<StructSolDb> listStructSol) {
+	List<String[]> getFilterdGmiccs(List<StructSolDb> listStructSol) {
 		/*
 		 * filterdGmiccs-> listGmiccsRegisteredから求める塗料の原料
 		 * のみのデータを抽出したもの。
@@ -49,22 +47,22 @@ class GmiccsRegistered {
 
 		//G-ALL-TMBZ, G-SONOTAの場合はスルーする。(listStructSolのデータは
 		//この２つを除かないと合計1にならないから
-		for(StructSolDb line : listStructSol) {
+		for (StructSolDb line : listStructSol) {
 			if (line.hinban.equals("G-ALL-TMBZ") ||
-					     line.hinban.equals("G-SONOTA")) {
+					line.hinban.equals("G-SONOTA")) {
 				continue;
 			}
 			boolean isIn = false;
-			for(String[] Gline : listGmiccsRegistered) {
-				if((line.casNo.equals(Gline[2])) && (line.ratio > 0)) {
+			for (String[] Gline : listGmiccsRegistered) {
+				if ((line.casNo.equals(Gline[2])) && (line.ratio > 0)) {
 					//gmiccsRegisteredの最終列にratioを文字列変換して挿入
-					Gline[Gline.length -1] = Float.toString(line.ratio);
+					Gline[Gline.length - 1] = Float.toString(line.ratio);
 					filterdGmiccs.add(Gline);
 					isIn = true;
 					break;
 				}
 			}
-			if(isIn == false) {
+			if (isIn == false) {
 				nonListGmiccs.put(line.casNo, line.ratio);
 				nonListRatio += line.ratio;
 			}
@@ -72,15 +70,12 @@ class GmiccsRegistered {
 		return filterdGmiccs;
 	}
 
-
-	Map<String, Float> getNonListGmiccs(){
+	Map<String, Float> getNonListGmiccs() {
 		return nonListGmiccs;
 	}
-
 
 	float getNonListRatio() {
 		return nonListRatio;
 	}
-
 
 }
