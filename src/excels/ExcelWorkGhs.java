@@ -1,12 +1,12 @@
 package excels;
 
 import java.text.Normalizer;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 import excels.formats.IFSdsFormat;
 import ghs.HandOverGhs;
-import print.DataPrint;
 import structures.StructInputForm;
 import structures.StructPhysicalData;
 import structures.StructSolDb;
@@ -76,7 +76,16 @@ class ExcelWorkGhs {
 
 		this.insertEyeIrritation();
 
+		this.insertLiquidSensitization();
+
+		this.insertGasSensitization();
+
 		this.insertSkinSensitization();
+
+		this.insertMutagenicity();
+		this.insertCarcinogenic();
+		this.insertReproductiveToxicity();
+		this.insertMilk();
 
 		//sec3地域情報、sec15消防法を挿入する
 		this.insertSyoubouhou();
@@ -238,16 +247,298 @@ class ExcelWorkGhs {
 		sdsFormat.insertSection11(strEyeIrritation, "s11眼刺激性");
 	}
 
-	private void insertSkinSensitization() {
+
+	private void insertLiquidSensitization() {
 
 		// section2
-		Map<String, List<String>> mapSkinSensitization =
-				                 handOverGhsHealth.getMapSkinSensitizationCas();
-		DataPrint dataPrint = new DataPrint();
-		//>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-		System.out.println(mapSkinSensitization == null);
-		dataPrint.printMapStringList(mapSkinSensitization);
+		Map<String, String> mapLiquidSensitization = handOverGhsHealth.
+				                                    getMapLiquidSensitization();
+		String valueKubun = mapLiquidSensitization.get("kubun");
+		sdsFormat.insertSection2(valueKubun, "呼吸器感作固液体");
+
+		// section11
+		Map<String,List<String>> mapLiquidSensitizationCas =
+				              handOverGhsHealth .getMapLiquidSensitizationCas();
+		//myKeysにキーを入れる。キーは一つしかないはず。
+		List<String> myKeys = new ArrayList<>();
+		for(String myKey : mapLiquidSensitizationCas.keySet()) {
+			myKeys.add(myKey);
+		}
+
+		List<String> casNos = mapLiquidSensitizationCas.get(myKeys.get(0));
+
+		//リストcasNosをString hinmeisにする。
+		String hinmeis = null;
+		String hinmei = null;
+		for (String cas : casNos) {
+			hinmei = this.casToHinmei(cas);
+			if (hinmeis == null) {
+				hinmeis = " (" + hinmei;
+			} else {
+				hinmeis = hinmeis + "、" + hinmei;
+			}
+		}
+		hinmeis = hinmeis + ")";
+
+
+		//区分が１以上だったら、区分の後に品名を付ける。
+		String valueKubunHinmei = valueKubun;
+		if (kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei + hinmeis;
+		}
+
+		sdsFormat.insertSection11(valueKubunHinmei, "s11呼吸器感作固液体");
 	}
+
+
+	private void insertGasSensitization() {
+		// section2
+		Map<String, String> mapGasSensitization = handOverGhsHealth.
+				                                    getMapGasSensitization();
+		String valueKubun = mapGasSensitization.get("kubun");
+		sdsFormat.insertSection2(valueKubun, "呼吸器感作気体");
+
+		// section11
+		Map<String,List<String>> mapGasSensitizationCas =
+				              handOverGhsHealth .getMapGasSensitizationCas();
+		//myKeysにキーを入れる。キーは一つしかないはず。
+		List<String> myKeys = new ArrayList<>();
+		for(String myKey : mapGasSensitizationCas.keySet()) {
+			myKeys.add(myKey);
+		}
+
+		List<String> casNos = mapGasSensitizationCas.get(myKeys.get(0));
+
+		//リストcasNosをString hinmeisにする。
+		String hinmeis = null;
+		String hinmei = null;
+		for (String cas : casNos) {
+			hinmei = this.casToHinmei(cas);
+			if (hinmeis == null) {
+				hinmeis = " (" + hinmei;
+			} else {
+				hinmeis = hinmeis + "、" + hinmei;
+			}
+		}
+		hinmeis = hinmeis + ")";
+
+
+		//区分が１以上だったら、区分の後に品名を付ける。
+		String valueKubunHinmei = valueKubun;
+		if (kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei + hinmeis;
+		}
+
+		sdsFormat.insertSection11(valueKubunHinmei, "s11呼吸器感作気体");
+
+	}
+
+
+	private void insertSkinSensitization() {
+		// section2
+		Map<String, String> mapSkinSensitization = handOverGhsHealth.
+				                                    getMapSkinSensitization();
+		String valueKubun = mapSkinSensitization.get("kubun");
+		sdsFormat.insertSection2(valueKubun, "皮膚感作性");
+
+		// section11
+		Map<String,List<String>> mapSkinSensitizationCas =
+				              handOverGhsHealth .getMapSkinSensitizationCas();
+		//myKeysにキーを入れる。キーは一つしかないはず。
+		List<String> myKeys = new ArrayList<>();
+		for(String myKey : mapSkinSensitizationCas.keySet()) {
+			myKeys.add(myKey);
+		}
+
+		List<String> casNos = mapSkinSensitizationCas.get(myKeys.get(0));
+
+		//リストcasNosをString hinmeisにする。
+		String hinmeis = null;
+		String hinmei = null;
+		for (String cas : casNos) {
+			hinmei = this.casToHinmei(cas);
+			if (hinmeis == null) {
+				hinmeis = " (" + hinmei;
+			} else {
+				hinmeis = hinmeis + "、" + hinmei;
+			}
+		}
+		hinmeis = hinmeis + ")";
+
+		//区分が１以上だったら、区分の後に品名を付ける。
+		String valueKubunHinmei = valueKubun;
+		if (kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei + hinmeis;
+		}
+
+		sdsFormat.insertSection11(valueKubunHinmei, "s11皮膚感作性");
+	}
+
+
+	private void insertMutagenicity() {
+		// section2
+		Map<String, String> mapMutagenicity = handOverGhsHealth.
+				                                    getMapMutagenicity();
+		String valueKubun = mapMutagenicity.get("kubun");
+		sdsFormat.insertSection2(valueKubun, "変異原性");
+
+		// section11
+		Map<String,List<String>> mapMutagenicityCas =
+				              handOverGhsHealth .getMapMutagenicityCas();
+		//myKeysにキーを入れる。キーは一つしかないはず。
+		List<String> myKeys = new ArrayList<>();
+		for(String myKey : mapMutagenicityCas.keySet()) {
+			myKeys.add(myKey);
+		}
+
+		List<String> casNos = mapMutagenicityCas.get(myKeys.get(0));
+
+		//リストcasNosをString hinmeisにする。
+		String hinmeis = null;
+		String hinmei = null;
+		for (String cas : casNos) {
+			hinmei = this.casToHinmei(cas);
+			if (hinmeis == null) {
+				hinmeis = " (" + hinmei;
+			} else {
+				hinmeis = hinmeis + "、" + hinmei;
+			}
+		}
+		hinmeis = hinmeis + ")";
+
+		//区分が１以上だったら、区分の後に品名を付ける。
+		String valueKubunHinmei = valueKubun;
+		if (kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei + hinmeis;
+		}
+
+		sdsFormat.insertSection11(valueKubunHinmei, "s11変異原性");
+	}
+
+	private void insertCarcinogenic() {
+		// section2
+		Map<String, String> mapCarcinogenic = handOverGhsHealth.
+				                                    getMapCarcinogenic();
+		String valueKubun = mapCarcinogenic.get("kubun");
+		sdsFormat.insertSection2(valueKubun, "発がん性");
+
+		// section11
+		Map<String,List<String>> mapCarcinogenicCas =
+				              handOverGhsHealth .getMapCarcinogenicCas();
+		//myKeysにキーを入れる。キーは一つしかないはず。
+		List<String> myKeys = new ArrayList<>();
+		for(String myKey : mapCarcinogenicCas.keySet()) {
+			myKeys.add(myKey);
+		}
+
+		List<String> casNos = mapCarcinogenicCas.get(myKeys.get(0));
+
+		//リストcasNosをString hinmeisにする。
+		String hinmeis = null;
+		String hinmei = null;
+		for (String cas : casNos) {
+			hinmei = this.casToHinmei(cas);
+			if (hinmeis == null) {
+				hinmeis = " (" + hinmei;
+			} else {
+				hinmeis = hinmeis + "、" + hinmei;
+			}
+		}
+		hinmeis = hinmeis + ")";
+
+		//区分が１以上だったら、区分の後に品名を付ける。
+		String valueKubunHinmei = valueKubun;
+		if (kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei + hinmeis;
+		}
+
+		sdsFormat.insertSection11(valueKubunHinmei, "s11発がん性");
+	}
+
+	private void insertReproductiveToxicity() {
+		// section2
+		Map<String, String> mapReproductiveToxicity = handOverGhsHealth.
+				                                   getMapReproductiveToxicity();
+		String valueKubun = mapReproductiveToxicity.get("kubun");
+		sdsFormat.insertSection2(valueKubun, "生殖毒性");
+
+		// section11
+		Map<String,List<String>> mapReproductiveToxicityCas =
+				             handOverGhsHealth .getMapReproductiveToxicityCas();
+		//myKeysにキーを入れる。キーは一つしかないはず。
+		List<String> myKeys = new ArrayList<>();
+		for(String myKey : mapReproductiveToxicityCas.keySet()) {
+			myKeys.add(myKey);
+		}
+
+		List<String> casNos = mapReproductiveToxicityCas.get(myKeys.get(0));
+
+		//リストcasNosをString hinmeisにする。
+		String hinmeis = null;
+		String hinmei = null;
+		for (String cas : casNos) {
+			hinmei = this.casToHinmei(cas);
+			if (hinmeis == null) {
+				hinmeis = " (" + hinmei;
+			} else {
+				hinmeis = hinmeis + "、" + hinmei;
+			}
+		}
+		hinmeis = hinmeis + ")";
+
+		//区分が１以上だったら、区分の後に品名を付ける。
+		String valueKubunHinmei = valueKubun;
+		if (kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei + hinmeis;
+		}
+
+		sdsFormat.insertSection11(valueKubunHinmei, "s11生殖毒性");
+	}
+
+	private void insertMilk() {
+
+		final String KUBUN = "授乳に対するまたは授乳を介した影響に関する追加区分";
+
+		// section2
+		Map<String, String> mapMilk = handOverGhsHealth. getMapMilk();
+		String valueKubun = mapMilk.get("kubun");
+		sdsFormat.insertSection2(valueKubun, "生殖毒性授乳");
+
+		// section11
+		Map<String,List<String>> mapMilkCas =
+				                   handOverGhsHealth .getMapMilkCas();
+		//myKeysにキーを入れる。キーは一つしかないはず。
+		List<String> myKeys = new ArrayList<>();
+		for(String myKey : mapMilkCas.keySet()) {
+			myKeys.add(myKey);
+		}
+
+		List<String> casNos = mapMilkCas.get(myKeys.get(0));
+
+		//リストcasNosをString hinmeisにする。
+		String hinmeis = null;
+		String hinmei = null;
+		for (String cas : casNos) {
+			hinmei = this.casToHinmei(cas);
+			if (hinmeis == null) {
+				hinmeis = " (" + hinmei;
+			} else {
+				hinmeis = hinmeis + "、" + hinmei;
+			}
+		}
+		hinmeis = hinmeis + ")";
+
+		//区分が１以上だったら、区分の後に品名を付ける。
+		//ではなく、ここの区分は「授乳に対するまたは授乳を介した影響に関する追加区分」
+		//くそ長いやつ
+		String valueKubunHinmei = valueKubun;
+		if (valueKubun.equals(KUBUN)) {
+			valueKubunHinmei = valueKubunHinmei + hinmeis;
+		}
+
+		sdsFormat.insertSection11(valueKubunHinmei, "s11生殖毒性授乳");
+	}
+
 
 	private String casToHinmei(String strCas) {
 

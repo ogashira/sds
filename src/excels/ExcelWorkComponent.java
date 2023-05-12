@@ -1,6 +1,7 @@
 package excels;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
@@ -9,9 +10,7 @@ import csves.DownLoadCsv;
 import csves.GetPath;
 import excels.formats.FormatObjFactory;
 import excels.formats.IFSdsFormat;
-import print.DataPrint;
 import structures.StructInputForm;
-import structures.StructNite;
 import structures.StructPhysicalData;
 import structures.StructSolDb;
 import structures.StructTableForLabel;
@@ -20,7 +19,6 @@ import structures.StructUnInfo;
 
 class ExcelWorkComponent {
 
-	private DataPrint dataPrint;
 	private StructInputForm inputForm;
 	private IFSdsFormat sdsFormat;
 	private List<StructSolDb> resultDb;
@@ -29,7 +27,6 @@ class ExcelWorkComponent {
 	private List<StructTableForNotice> tableForNotice;
 	private List<StructPhysicalData> listPhysicalData;
 	private StructUnInfo unInfo;
-	private List<StructNite> multiStructNite;
 	private CreateComponent createComponent;
 
 	ExcelWorkComponent(StructInputForm inputForm) {
@@ -42,13 +39,12 @@ class ExcelWorkComponent {
 		listPhysicalData = this.getListPhysicalData();
 		tableForNotice = this.getTableForNotice();
 		tableForLabel = this.getTableForLabel();
-		multiStructNite = this.getMultiStructNite();
-		dataPrint = new DataPrint();
 		unInfo = new StructUnInfo();
 
 		sdsFormat = FormatObjFactory.create(inputForm);
-
 	}
+
+
 
 	private List<StructSolDb> getResultDb() {
 		return createComponent.createResultDb();
@@ -70,9 +66,6 @@ class ExcelWorkComponent {
 		return createComponent.createTableForLabel();
 	}
 
-	private List<StructNite> getMultiStructNite() {
-		return createComponent.createMultiStructNite();
-	}
 
 	void updateSolbentDb() {
 		//溶剤dbを更新する
@@ -466,11 +459,26 @@ class ExcelWorkComponent {
 
 	void insertSdsNotification() {
 
+		//最初にresultDbの重複をなくしておく。casNoで重複を探す
+		List<StructSolDb> dupliResultDb = new ArrayList<>();
+		for (StructSolDb beforeLine : resultDb) {
+			Boolean isExist = false;
+			for (StructSolDb dupliLine : dupliResultDb) {
+				if (dupliLine.casNo.equals(beforeLine.casNo)) {
+					dupliLine.ratio += beforeLine.ratio;
+					isExist = true;
+					break;
+				}
+			}
+			if (!isExist) {
+				dupliResultDb.add(beforeLine);
+			}
+		}
 		//ratioが、StructSolDb rouanMin以上の物質を挿入する
 
 		String sdsNotification = "該当なし";
 
-		for (StructSolDb line : resultDb) {
+		for (StructSolDb line : dupliResultDb) {
 			if ((line.ratio * 100) >= line.rouanMin) {
 				if (sdsNotification.equals("該当なし")) {
 					sdsNotification = line.hinmei;
@@ -538,118 +546,6 @@ class ExcelWorkComponent {
 		excelWorkGhs.insertGhs();
 	}
 
-	/*
-	void insertPhysicalHazards() {
-	
-		Map<String, String> physicalHazardsMap;
-			physicalHazardsMap = handOverGhs.getPhysicalHazardsMap();
-	
-		for(Map.Entry<String, String> entry : physicalHazardsMap.entrySet()) {
-			sdsFormat.insertSection2(entry.getValue(), entry.getKey());
-		}
-	}
-	
-	
-	void insertAcuteToxicity() {
-	
-		//Section2
-		Map<String,String> mapOral =            new HandOverHealth(
-				                                   listStructSol).getMapOral();
-		Map<String,String> mapTransdermal =     new HandOverHealth(
-				                            listStructSol).getMapTransdermal();
-		Map<String,String> mapInhalationGas =   new HandOverHealth(
-				                          listStructSol).getMapInhalationGas();
-		Map<String,String> mapInhalationSteam = new HandOverHealth(
-				                        listStructSol).getMapInhalationSteam();
-		Map<String,String> mapInhalationDust =  new HandOverHealth(
-				                         listStructSol).getMapInhalationDust();
-	
-		sdsFormat.insertSection2(mapOral.get("kubun"),             "急毒経口");
-		sdsFormat.insertSection2(mapTransdermal.get("kubun"),      "急毒経皮");
-		sdsFormat.insertSection2(mapInhalationGas.get("kubun"),    "急毒気体");
-		sdsFormat.insertSection2(mapInhalationSteam.get("kubun"),  "急毒蒸気");
-		sdsFormat.insertSection2(mapInhalationDust.get("kubun"),   "急毒粉塵");
-	
-		//Section11
-		//関数kubunToIntの戻り値が0の場合は区分1～5以外なのでstrOralをそのまま使う。
-		//1~5の場合は、ATEmixの値を追加する。
-		String strOral = mapOral.get("kubun");
-		if(kubunToInt(strOral) > 0) {
-			strOral =                       strOral +
-					                       " LD50 " +
-					          mapOral.get("ateMix") +
-					           "mg/kg(ATEmix, 経口)";
-		}
-	
-		String strTransdermal = mapTransdermal.get("kubun");
-		if(kubunToInt(strTransdermal) > 0) {
-			strTransdermal =         strTransdermal +
-					                       " LD50 " +
-					   mapTransdermal.get("ateMix") +
-					           "mg/kg(ATEmix, 経皮)";
-		}
-	
-		String strInhalationGas = mapInhalationGas.get("kubun");
-		if(kubunToInt(strInhalationGas) > 0) {
-			strInhalationGas =     strInhalationGas +
-					                       " LD50 " +
-				     mapInhalationGas.get("ateMix") +
-					      "mg/kg(ATEmix, 吸入:気体)";
-		}
-	
-		String strInhalationSteam = mapInhalationSteam.get("kubun");
-		if(kubunToInt(strInhalationSteam) > 0) {
-			strInhalationSteam = strInhalationSteam +
-					                       " LD50 " +
-		           mapInhalationSteam.get("ateMix") +
-		                  "mg/kg(ATEmix, 吸入:蒸気)";
-		}
-	
-		String strInhalationDust = mapInhalationDust.get("kubun");
-		if(kubunToInt(strInhalationDust) > 0) {
-			strInhalationDust =   strInhalationDust +
-					                       " LD50 " +
-	   	            mapInhalationDust.get("ateMix") +
-				   "mg/kg(ATEmix, 吸入:粉塵,ミスト)";
-		}
-	
-		sdsFormat.insertSection11(strOral,             "s11急毒経口");
-		sdsFormat.insertSection11(strTransdermal,      "s11急毒経皮");
-		sdsFormat.insertSection11(strInhalationGas,    "s11急毒気体");
-		sdsFormat.insertSection11(strInhalationSteam,  "s11急毒蒸気");
-		sdsFormat.insertSection11(strInhalationDust,   "s11急毒粉塵");
-	
-	
-	}
-	private int kubunToInt(String str) {
-			int intKubun = 0;
-			//文字に含まれる数字を半角にする。
-			String smallStr = Normalizer.normalize(str, Normalizer.Form.NFKC);
-			//数字以外の文字を空文字にする
-			smallStr = smallStr.replaceAll("[^0-9]", "");
-	
-			//空文字しかなかったら即リターン
-			if(smallStr.equals("")) {
-				return intKubun;
-			}
-	
-			intKubun = Integer.parseInt(smallStr);
-	
-	
-			return intKubun;
-		}
-	
-	void insertSyoubouhou() {
-		String syoubouhou = handOverGhs.getSyoubouhou();
-		String tiiki = "消防法" + "  " + syoubouhou;
-	
-		sdsFormat.insertSection15(syoubouhou, "syoubouhou");
-		sdsFormat.insertSection3(tiiki, "tiikiInfo");
-	
-	
-	}
-	
-	*/
 
 	void insertComponent() {
 
@@ -661,38 +557,6 @@ class ExcelWorkComponent {
 	void outputExcel() {
 		sdsFormat.outputExcel();
 
-	}
-
-	void printResultDb() {
-		dataPrint.printResultDb(resultDb);
-	}
-
-	void printInputForm() {
-		dataPrint.printInputForm(inputForm);
-	}
-
-	void printListStructSol() {
-		dataPrint.printListStructSol(listStructSol);
-	}
-
-	void printTableForLabel() {
-		dataPrint.printTableForLabel(tableForLabel);
-	}
-
-	void printTableForNotice() {
-		dataPrint.printTableForNotice(tableForNotice);
-	}
-
-	void printListPhysicalData() {
-		dataPrint.printListPhysicalData(listPhysicalData);
-	}
-
-	void printUnInfo() {
-		dataPrint.printUnInfo(unInfo);
-	}
-
-	void printMultiStructNite() {
-		dataPrint.printMultiStructNite(multiStructNite);
 	}
 
 }

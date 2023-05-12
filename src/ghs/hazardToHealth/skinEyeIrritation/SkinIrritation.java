@@ -144,7 +144,8 @@ class SkinIrritation {
 
 		Map<String, Float> mapSkinIrritationRatio = new HashMap<>();
 		//gmiccsの皮膚刺激性の列
-		int kubunCol = Integer.parseInt(listSkinIrritation.get(1)[14]) - 1;
+		int retuban = listSkinIrritation.get(0).length - 1;
+		int kubunCol = Integer.parseInt(listSkinIrritation.get(1)[retuban]) - 1;
 		//HashMapのキーがnullだったら、valueにratioを入力
 		//キーが既に存在していたら、valueのratioに加算する。
 		float ratio = 0;
@@ -192,7 +193,8 @@ class SkinIrritation {
 		Map<String, List<String>> mapSkinIrritationCas = new HashMap<>();
 
 		//gmiccsの皮膚刺激性の列
-		int kubunCol = Integer.parseInt(listSkinIrritation.get(1)[14]) - 1;
+		int retuban = listSkinIrritation.get(0).length -1;
+		int kubunCol = Integer.parseInt(listSkinIrritation.get(1)[retuban]) - 1;
 		//HashMapのキーがnullだったら、valueにcasNoのListを入力
 		//キーが既に存在していたら、valueのListにcasNoをaddする。
 		for (String[] line : listFilterdGmiccs) {
@@ -271,7 +273,7 @@ class SkinIrritation {
 		 * skinIrritationRowとなる
 		 */
 		int lastRow = (listSkinIrritation.size() - 1);
-		String[] skinIrritationRowCol = { String.valueOf(lastRow), "-" };
+		String[] skinIrritationRowCol = { String.valueOf(lastRow), "-" }; //初期値
 		String skinCase = null;
 		for (int i = 1; i < listSkinIrritation.size(); i++) {
 			skinCase = this.getSkinCase(listSkinIrritation.get(i), mapAllCasesRatio);
@@ -281,12 +283,13 @@ class SkinIrritation {
 				break;
 			}
 		}
+		//skinCase がnullだったら、skinIrritationRowColは初期値のままreturn
 		return skinIrritationRowCol;
 
 	}
 
 	private String getSkinCase(String[] skinIrritationLine,
-			Map<String, Float> mapAllCasesRatio) {
+			                                    Map<String, Float> mapAllCasesRatio) {
 		/*
 		 * skinCaseは列に相当する。
 		 * 表の一行とmapAllCasesRatioを受け取って、何列目でtrueとなるか？

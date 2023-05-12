@@ -60,14 +60,6 @@ public class ScrapingNite {
 			for (Element element : elements) {
 				String[] line = element.text().split(" ");
 				elementList.add(line);
-
-				/*
-				//220220627 test
-				for (String str : line) {
-					System.out.print(str +  ",");
-				}
-				System.out.println();
-				*/
 			}
 		} catch (NullPointerException e) {
 			structNite.isSuccess = false;

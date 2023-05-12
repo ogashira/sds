@@ -6,14 +6,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-class CalcSensitization {
+public class CalcSensitization {
 
-	List<String[]> listSensitization;
-	List<String[]> listFilterdGmiccs;
-	String[] sensitizationRowCol;
+	private List<String[]> listSensitization;
+	private List<String[]> listFilterdGmiccs;
+	private String[] sensitizationRowCol;
 
-	CalcSensitization(List<String[]> listFilterdGmiccs,
-			List<String[]> listSensitization) {
+	public CalcSensitization(List<String[]> listFilterdGmiccs,
+			                        List<String[]> listSensitization) {
 		this.listFilterdGmiccs = listFilterdGmiccs;
 		//Sensitization.csvの表
 		this.listSensitization = listSensitization;
@@ -22,49 +22,49 @@ class CalcSensitization {
 
 	}
 
-	Map<String, Float> getMapSensitizationCount() {
 
-		Map<String, Float> mapSensitizationRatio = new HashMap<>();
-		//gmiccsの該当する列(listSensitizationの最終列)
+	public Map<String, String> getMapSensitization(float nonListRatio){
+		int myRow = Integer.parseInt(sensitizationRowCol[0]);
+		Map<String, String> mapSensitization =  new HashMap<>();
 
-		//listSensitizationの最終列 - 1
-		int lastCol = listSensitization.get(1).length - 1;
-		int kubunCol = Integer.parseInt(listSensitization.get(1)[lastCol]) - 1;
-		//HashMapのキーがnullだったら、valueにratioを入力
-		//キーが既に存在していたら、valueのratioに加算する。
-		float ratio = 0;
+		//unknownRaioを求める
+
+		//gmiccsの感作性の列 (listSensitizationの最終列に書いてある列番号-1)
+		String[] sensitizationLine = listSensitization.get(1);
+		int kubunCol = Integer.parseInt(
+				sensitizationLine[sensitizationLine.length - 1]) - 1;
+
+		Float ratio = 0f;
 		for (String[] line : listFilterdGmiccs) {
-			//文字に含まれる数字を半角にする。
-			//区分１-> 区分1 にする。
-			String kubun = Normalizer.normalize(line[kubunCol], Normalizer.Form.NFKC);
-
-			if (kubun.equals("") || kubun == null) {
-				kubun = "分類できない";
-			}
-			if (mapSensitizationRatio.get(line[kubunCol]) == null) {
-				mapSensitizationRatio.put(kubun, Float.parseFloat(
-						line[line.length - 1]));
-				//lineの最終列がratioだから
-			} else {
-				ratio = mapSensitizationRatio.get(line[kubunCol]);
-				mapSensitizationRatio.put(kubun, ratio += Float.parseFloat(line[line.length - 1]));
+			if (line[kubunCol].equals("分類できない")
+					     || line[kubunCol].equals("")
+					     || line[kubunCol] ==  null)  {
+				ratio += Float.parseFloat(line[line.length - 1]);
 			}
 		}
 
-		//mapSkinIrritationRatioの区分1,2,3がnullだったら0.0にしておく
-		if (mapSensitizationRatio.get("区分1") == null) {
-			mapSensitizationRatio.put("区分1", 0f);
+		float unknownRatio = ratio + nonListRatio;
+
+		mapSensitization.put("kubun", listSensitization.get(myRow)[0]);
+		mapSensitization.put("pictogram", listSensitization.get(myRow)[1]);
+		mapSensitization.put("signalWord", listSensitization.get(myRow)[2]);
+		mapSensitization.put("hazardInfo", listSensitization.get(myRow)[3]);
+
+
+		//分類処理をした結果、「区分に該当しない」となった際、未知の成分合計
+		//濃度が考慮濃度の最小値(1%)以上含有している場合は「分類できない」と
+		//する
+		if (unknownRatio >= 0.01 && mapSensitization.get("kubun").equals(
+				                                          "区分に該当しない")) {
+			mapSensitization.put("kubun", "分類できない");
 		}
-		if (mapSensitizationRatio.get("区分1A") == null) {
-			mapSensitizationRatio.put("区分1A", 0f);
-		}
-		if (mapSensitizationRatio.get("区分1B") == null) {
-			mapSensitizationRatio.put("区分1B", 0f);
-		}
-		return mapSensitizationRatio;
+
+		return mapSensitization;
+
 	}
 
-	Map<String, List<String>> getMapSensitizationCas() {
+
+	public Map<String, List<String>> getMapSensitizationCas() {
 		/*
 		 * Map<String, List<String>>
 		 * mapSkinIrritationCas = {"区分1":[108-88-3, 1330-20-4,......], "区分2":[....]...}
@@ -82,8 +82,8 @@ class CalcSensitization {
 			casNos.add("-");
 			mapSensitizationCas.put("-", casNos);
 
-			//nullが返るは間違い 何も入ってない HashMapが返る
-			return mapSensitizationCas; //データが入っていないHashMapが返る
+			//nullが返るは間違い {"-":["-"]}が返る
+			return mapSensitizationCas;
 		}
 
 		Float limitRatio = 0f;
@@ -108,6 +108,7 @@ class CalcSensitization {
 		}
 
 		mapSensitizationCas.put(myKubun, casNos);
+
 
 		return mapSensitizationCas;
 	}

@@ -1,5 +1,5 @@
 package ghs.hazardToHealth.exposure;
 
-public class SingleExposure {
+public class Repeat {
 
 }

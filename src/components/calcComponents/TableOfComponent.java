@@ -83,9 +83,32 @@ public class TableOfComponent {
 			line.sdsDisplayName = line.hinmei;
 		}
 
+
+
+		//IK50でｱﾙﾐ顔料が重複したための措置。両顔料とも同casNoだが、通知義務あり
+		//listTuutiのCasNOの重複をなくしratioを調整する
+		//listDupliTuutiの中に重複するcasnoがあったら、ratioをﾌﾟﾗｽ
+		//無かったら、listDupliTuutiに追加する
+		List<StructSolDb> listDupliTuuti = new ArrayList<>();
+		for (StructSolDb resin : listTuuti) {
+			Boolean isExist = false;
+			for (StructSolDb dupliResin : listDupliTuuti) {
+				if (dupliResin.casNo.equals(resin.casNo)) {
+					dupliResin.ratio += resin.ratio;
+					isExist = true;
+					break;
+				}
+			}
+			if (!isExist) {
+				listDupliTuuti.add(resin);
+			}
+		}
+
+
+
 		//listResinの属NOの重複をなくしratioを調整する
-		//dupliResinの中に重複する属noがあったら、ratioをﾌﾟﾗｽ
-		//無かったら、supliResinに追加する
+		//listDupliResinの中に重複する属noがあったら、ratioをﾌﾟﾗｽ
+		//無かったら、listDupliResinに追加する
 		List<StructSolDb> listDupliResin = new ArrayList<>();
 		for (StructSolDb resin : listResin) {
 			Boolean isExist = false;
@@ -101,7 +124,7 @@ public class TableOfComponent {
 			}
 		}
 
-		//listDupliResinとlistTuutiをsortする
+		//listDupliResinとlistDupliTuutiをsortする
 		//
 		//属noの配列を作ってsortする
 		int[] zokuArr = new int[listDupliResin.size()];
@@ -124,9 +147,9 @@ public class TableOfComponent {
 		}
 
 		//ratioの配列を作ってsortする
-		float[] ratioArr = new float[listTuuti.size()];
+		float[] ratioArr = new float[listDupliTuuti.size()];
 		i = 0;
-		for (StructSolDb line : listTuuti) {
+		for (StructSolDb line : listDupliTuuti) {
 			ratioArr[i] = line.ratio;
 			i++;
 		}
@@ -160,11 +183,11 @@ public class TableOfComponent {
 		//uniqueRatioArrをソートする
 		Arrays.sort(uniqueRatioArr);
 
-		//listTuutiをsortする
+		//listDupliTuutiをsortする
 		//ratioArrの逆順にlistTuutiSortedに追加していく
 		List<StructSolDb> listTuutiSorted = new ArrayList<>();
 		for (i = ratioArr.length - 1; i >= 0; i--) {
-			for (StructSolDb line : listTuuti) {
+			for (StructSolDb line : listDupliTuuti) {
 				if (uniqueRatioArr[i] == line.ratio) {
 					listTuutiSorted.add(line);
 				}
@@ -202,7 +225,7 @@ public class TableOfComponent {
 	}
 
 	public List<StructTableForNotice> getTableForNotice(
-			List<StructSolDb> listComponentForNotice) {
+			                          List<StructSolDb> listComponentForNotice) {
 
 		//最終的なSDS用のﾃｰﾌﾞﾙを作る
 		List<StructTableForNotice> tableForNotice = new ArrayList<>();
@@ -221,14 +244,16 @@ public class TableOfComponent {
 
 			tableForNotice.add(tableRow);
 		}
+
+
 		return tableForNotice;
 	}
 
 	public List<StructTableForLabel> getTableForLabel(
-			List<StructSolDb> resultDb) {
+			                                 List<StructSolDb> resultDb) {
 
 		//最終的なﾗﾍﾞﾙ用の情報ﾃｰﾌﾞﾙを作る
-		List<StructTableForLabel> tableForLabel = new ArrayList<>();
+		List<StructTableForLabel> tempTableForLabel = new ArrayList<>();
 		for (StructSolDb line : resultDb) {
 			StructTableForLabel tableRow = new StructTableForLabel();
 
@@ -242,8 +267,25 @@ public class TableOfComponent {
 			tableRow.chn = line.chn;
 			tableRow.vet = null; //現時点ではvetの情報なし
 
-			tableForLabel.add(tableRow);
+			tempTableForLabel.add(tableRow);
 		}
+
+		//temptableForLabelの重複を無くしておく
+		List<StructTableForLabel> tableForLabel = new ArrayList<>();
+		for (StructTableForLabel beforeTable : tempTableForLabel) {
+			Boolean isExist = false;
+			for (StructTableForLabel afterTable : tableForLabel) {
+				if (afterTable.casNo.equals(beforeTable.casNo)) {
+					isExist = true;
+					break;
+				}
+			}
+			if (!isExist) {
+				tableForLabel.add(beforeTable);
+			}
+		}
+
+
 		return tableForLabel;
 	}
 

@@ -19,8 +19,7 @@ class EyeIrritation {
 	private Map<String, List<String>> mapEyeIrritationCas;
 	private String[] eyeIrritationRowCol;
 
-	EyeIrritation(List<String[]> listFilterdGmiccs, float nonListRatio,
-			Map<String, Float> mapSkinIrritationRatio) {
+	EyeIrritation(List<String[]> listFilterdGmiccs, float nonListRatio){
 		String filePath = GetPath.getPath("eyeIrritation");
 		DownLoadCsv dl = new DownLoadCsv(filePath, "shift-jis");
 		listEyeIrritation = dl.getCsvData();
@@ -29,7 +28,7 @@ class EyeIrritation {
 		this.nonListRatio = nonListRatio;
 		mapEyeIrritationRatio = this.getMapEyeIrritationRatio();
 		mapEyeIrritationCas = this.getMapEyeIrritationCas();
-		Map<String, float[]> mapAllCasesRatio = this.getMapAllCasesRatio(mapSkinIrritationRatio);
+		Map<String, Float> mapAllCasesRatio = this.getMapAllCasesRatio();
 		eyeIrritationRowCol = this.getEyeIrritationRowCol(mapAllCasesRatio);
 	}
 
@@ -98,62 +97,56 @@ class EyeIrritation {
 	List<String> getEyeCas(Map<String, List<String>> mapSkinIrritationCas) {
 		List<String> eyeCas = new ArrayList<>();
 		String eyeCase = eyeIrritationRowCol[1];
-		String anyOne = eyeIrritationRowCol[2];
 
-		if (eyeCase.equals("s1|e1") && anyOne.equals("0")) {
-			eyeCas = mapSkinIrritationCas.get("区分1");
-			return eyeCas;
-		}
-		if (eyeCase.equals("s1|e1") && anyOne.equals("1")) {
-			eyeCas = mapEyeIrritationCas.get("区分1");
-			return eyeCas;
-		}
+		//Map<kubun, list> でmap.get(kubun)をしたときに、kubunがnullだった場合
+		//エラーになるので、getOrDefaultでtempListを指定する。
+		final List<String> tempList = new ArrayList<>();
+		tempList.add("-");
+
+
+
 
 		if (eyeCase.equals("s1&e1")) {
 			//皮膚区分1と眼区分1を結合して、重複をなくす
-			eyeCas = mapSkinIrritationCas.get("区分1");
-			eyeCas.addAll(mapEyeIrritationCas.get("区分1"));
-			//重複を除去
+			eyeCas = mapSkinIrritationCas.getOrDefault("区分1", tempList);
+			eyeCas.addAll(mapEyeIrritationCas.getOrDefault("区分1", tempList));
+			//重複を除去して"-"を除去
 			eyeCas = eyeCas.stream().distinct().collect(Collectors.toList());
+			eyeCas.remove(eyeCas.indexOf("-"));
 			return eyeCas;
 		}
-
-		if (eyeCase.equals("e2|e2a") && anyOne.equals("0")) {
-			eyeCas = mapEyeIrritationCas.get("区分2");
-			return eyeCas;
-		}
-		if (eyeCase.equals("e2|e2a") && anyOne.equals("1")) {
-			eyeCas = mapEyeIrritationCas.get("区分2A");
-			return eyeCas;
-		}
-
-		if (eyeCase.equals("10*e1&(e2|e2a)") && anyOne.equals("0")) {
-			eyeCas = mapEyeIrritationCas.get("区分1");
-			eyeCas.addAll(mapEyeIrritationCas.get("区分2"));
-			return eyeCas;
-		}
-
-		if (eyeCase.equals("10*e1&(e2|e2a)") && anyOne.equals("1")) {
-			eyeCas = mapEyeIrritationCas.get("区分1");
-			eyeCas.addAll(mapEyeIrritationCas.get("区分2A"));
-			return eyeCas;
-		}
-
-		if (eyeCase.equals("10*(s1&e1)&(e2a|e2b") && anyOne.equals("0")) {
-			eyeCas = mapSkinIrritationCas.get("区分1");
-			eyeCas.addAll(mapEyeIrritationCas.get("区分1"));
-			eyeCas.addAll(mapEyeIrritationCas.get("区分2A"));
-			//重複を除去
+		if (eyeCase.equals("e2&e2a")) {
+			//皮膚区分1と眼区分1を結合して、重複をなくす
+			eyeCas = mapEyeIrritationCas.getOrDefault("区分2", tempList);
+			eyeCas.addAll(mapEyeIrritationCas.getOrDefault("区分2A", tempList));
+			//重複を除去して"-"を除去
 			eyeCas = eyeCas.stream().distinct().collect(Collectors.toList());
+			eyeCas.remove(eyeCas.indexOf("-"));
 			return eyeCas;
 		}
 
-		if (eyeCase.equals("10*(s1&e1)&(e2a|e2b") && anyOne.equals("1")) {
-			eyeCas = mapSkinIrritationCas.get("区分1");
-			eyeCas.addAll(mapEyeIrritationCas.get("区分1"));
-			eyeCas.addAll(mapEyeIrritationCas.get("区分2B"));
-			//重複を除去
+		if (eyeCase.equals("10*e1&e2&e2a&e2b")) {
+			//皮膚区分1と眼区分1を結合して、重複をなくす
+			eyeCas = mapEyeIrritationCas.getOrDefault("区分1", tempList);
+			eyeCas.addAll(mapEyeIrritationCas.getOrDefault("区分2", tempList));
+			eyeCas.addAll(mapEyeIrritationCas.getOrDefault("区分2A", tempList));
+			eyeCas.addAll(mapEyeIrritationCas.getOrDefault("区分2B", tempList));
+			//重複を除去して"-"を除去
 			eyeCas = eyeCas.stream().distinct().collect(Collectors.toList());
+			eyeCas.remove(eyeCas.indexOf("-"));
+			return eyeCas;
+		}
+
+		if (eyeCase.equals("10*(s1&e1)&e2&e2a&e2b")) {
+			//皮膚区分1と眼区分1を結合して、重複をなくす
+			eyeCas = mapSkinIrritationCas.getOrDefault("区分1", tempList);
+			eyeCas.addAll(mapEyeIrritationCas.getOrDefault("区分1", tempList));
+			eyeCas.addAll(mapEyeIrritationCas.getOrDefault("区分2", tempList));
+			eyeCas.addAll(mapEyeIrritationCas.getOrDefault("区分2A", tempList));
+			eyeCas.addAll(mapEyeIrritationCas.getOrDefault("区分2B", tempList));
+			//重複を除去して"-"を除去
+			eyeCas = eyeCas.stream().distinct().collect(Collectors.toList());
+			eyeCas.remove(eyeCas.indexOf("-"));
 			return eyeCas;
 		}
 
@@ -172,7 +165,8 @@ class EyeIrritation {
 
 		Map<String, Float> mapEyeIrritationRatio = new HashMap<>();
 		//gmiccsの皮膚刺激性の列
-		int kubunCol = Integer.parseInt(listEyeIrritation.get(1)[14]) - 1;
+		int retuban = listEyeIrritation.get(0).length - 1;
+		int kubunCol = Integer.parseInt(listEyeIrritation.get(1)[retuban]) - 1;
 		//HashMapのキーがnullだったら、valueにratioを入力
 		//キーが既に存在していたら、valueのratioに加算する。
 		float ratio = 0;
@@ -210,7 +204,7 @@ class EyeIrritation {
 		//一つの成分が皮膚区分1及び眼区分1の両方に分類されていた場合、その濃度は計算に
 		//一度だけ入れる。getMapAllCasesRatioで皮膚と眼の区分1の合計が必要になるので
 		//ここで作っておく。（ここじゃないと作れない)
-		int eyeCol = Integer.parseInt(listEyeIrritation.get(1)[14]) - 1;
+		int eyeCol = Integer.parseInt(listEyeIrritation.get(1)[retuban]) - 1;
 		int skinCol = eyeCol - 1; // 眼刺激のひとつ前の列が皮膚刺激
 		float kubun1Mix = 0;
 		for (String[] line : listFilterdGmiccs) {
@@ -243,7 +237,8 @@ class EyeIrritation {
 		Map<String, List<String>> mapEyeIrritationCas = new HashMap<>();
 
 		//gmiccsの眼刺激性の列
-		int kubunCol = Integer.parseInt(listEyeIrritation.get(1)[14]) - 1;
+		int retuban = listEyeIrritation.get(0).length -1;
+		int kubunCol = Integer.parseInt(listEyeIrritation.get(1)[retuban]) - 1;
 		//HashMapのキーがnullだったら、valueにcasNoのListを入力
 		//キーが既に存在していたら、valueのListにcasNoをaddする。
 		for (String[] line : listFilterdGmiccs) {
@@ -289,8 +284,7 @@ class EyeIrritation {
 	}
 	*/
 
-	private Map<String, float[]> getMapAllCasesRatio(
-			Map<String, Float> mapSkinIrritationRatio) {
+	private Map<String, Float> getMapAllCasesRatio(){
 		/*
 		 * mapSkinIrritationRateが必要
 		 * s1|e1, s1&e1, e2|e2a, 10*e1&(e2|e2a), 10*(s1&e1)&(e2a|e2b) を
@@ -298,9 +292,8 @@ class EyeIrritation {
 		 * mapAllCasesRatio = {"s1|e1":[o%,o%], "s1&e1":[o%], "e2|e2a":[o%,o%],
 		 * "10*e1&(e2|e2a)":[o%,o%],"10*(s1&e1)&(e2a|e2b)":[o%,o%]}
 		 */
-		Map<String, float[]> mapAllCasesRatio = new HashMap<>();
+		Map<String, Float> mapAllCasesRatio = new HashMap<>();
 
-		float skin1 = mapSkinIrritationRatio.get("区分1");
 		float eye1 = mapEyeIrritationRatio.get("区分1");
 		float eye2 = mapEyeIrritationRatio.get("区分2");
 		float eye2a = mapEyeIrritationRatio.get("区分2A");
@@ -310,26 +303,22 @@ class EyeIrritation {
 		//要素数1と2の配列を用意しておく
 		//一つの成分が皮膚区分1及び眼区分1の両方に分類されていた場合、その濃度は計算に
 		//一度だけ入れる。 skin1 + eye1 の時は skin1Eye1Mixを使う。
-		float[] arrS1orE1 = { skin1, eye1 };
-		float[] arrS1addE1 = { skin1Eye1Mix };
-		float[] arrE1orE2A = { eye2, eye2a };
-		float[] arr10E1add_E2orE2A = { (10 * eye1 + eye2), (10 * eye1 + eye2a) };
-		float[] arr10_S1addE1_add_E2AorE2B = { (10 * skin1Eye1Mix + eye2a),
-				(10 * skin1Eye1Mix + eye2b) };
+		float S1addE1 =  skin1Eye1Mix;
+		float E2addE2A = eye2 + eye2a;
+		float E1times10addE2addE2AaddE2B = (10 * eye1) + eye2 + eye2a + eye2b;
+		float S1addE1_times10addE2addE2AaddE2B = (10 * skin1Eye1Mix + eye2 + eye2a + eye2b);
 
-		mapAllCasesRatio.put("s1|e1", arrS1orE1);
-
-		mapAllCasesRatio.put("s1&e1", arrS1addE1);
-		mapAllCasesRatio.put("e2|e2a", arrE1orE2A);
-		mapAllCasesRatio.put("10*e1&(e2|e2a)", arr10E1add_E2orE2A);
-		mapAllCasesRatio.put("10*(s1&e1)&(e2a|e2b)", arr10_S1addE1_add_E2AorE2B);
+		mapAllCasesRatio.put("s1&e1", S1addE1);
+		mapAllCasesRatio.put("e2&e2a", E2addE2A);
+		mapAllCasesRatio.put("10*e1&e2&e2a&e2b",E1times10addE2addE2AaddE2B );
+		mapAllCasesRatio.put("10*(s1&e1)&e2&e2a&e2b",S1addE1_times10addE2addE2AaddE2B);
 
 
 		return mapAllCasesRatio;
 	}
 
 	private String[] getEyeIrritationRowCol(
-			Map<String, float[]> mapAllCasesRatio) {
+			Map<String, Float> mapAllCasesRatio) {
 		/*
 		 * getEyeCaseからnull以外が返ってきた時点で、eyeIrritationRow(行)
 		 * が決まる。null以外(eyeCase)が返ってこなかったら、最後の行が
@@ -337,95 +326,90 @@ class EyeIrritation {
 		 */
 
 		int lastRow = (listEyeIrritation.size() - 1);
-		String[] eyeIrritationRowCol = { String.valueOf(lastRow), "-", "9999" };
-		//{"2", "s1|e1", "1"} = 表の行が3行目、caseがs1|e1、e1の方で該当した.
+		String[] eyeIrritationRowCol = { String.valueOf(lastRow), "-"}; //初期値
+		String eyeCase = null;
 		for (int i = 1; i < listEyeIrritation.size(); i++) {
-			String[] eyeCase = this.getEyeCase(listEyeIrritation.get(i), mapAllCasesRatio);
-			//eyeCaseの初期値は["-", "9999"]
-			if (!eyeCase[0].equals("-")) {
+			eyeCase = this.getEyeCase(listEyeIrritation.get(i), mapAllCasesRatio);
+			if (eyeCase != null) {
 				eyeIrritationRowCol[0] = String.valueOf(i);
-				eyeIrritationRowCol[1] = eyeCase[0];
-				eyeIrritationRowCol[2] = eyeCase[1];
+				eyeIrritationRowCol[1] = eyeCase;
 				break;
 			}
 		}
 
-		//eyeCaseがnullだったら、初期値[lastRow, "-", "9999"]がreturnされる
+		//eyeCaseがnullだったら、初期値[lastRow, "-"]がreturnされる
 		return eyeIrritationRowCol;
 
 	}
 
-	private String[] getEyeCase(String[] eyeIrritationLine,
-			Map<String, float[]> mapAllCasesRatio) {
+	private String getEyeCase(String[] eyeIrritationLine,
+			                                Map<String, Float> mapAllCasesRatio) {
 		/*
 		 * eyeCaseは列に相当する。下の表は皮膚の例
 		 * 表の一行とmapAllCasesRatioを受け取って、何列目でtrueとなるか？
 		 * trueとなった時点で、"s1|e1", "s1&e1", "e2|e2a", "10*e1&(e2|e2a)",
 		 *	"10*(s1&e1)&(e2a|e2b) を返す
-		 * |----------------|-----------|----|------|--|----|--|----|--|----|--|----|--|----|----|
-		 * |区分            |ピクトグラ |注意|危報  |op|s1|e|op|s1&e|op|e2|e|op|10*e|op|10*e|列番|
-		   |----------------|-----------|----|------|--|----|--|----|--|----|--|----|--|----|----|
-		   |区分１          |corrosion  |危険|重篤な|>=|5   |>=|9999|>=|9999|>=|9999|>=|9999|39  |
-		   |区分２          |exclamation|警告|皮膚刺|>=|1   |>=|10  |>=|9999|>=|10  |>=|9999|39  |
-		   |区分に該当しない|-          |-   |-     |>=|9999|>=|9999|>=|9999|>=|9999|>=|9999|39  |
-		   |----------------|-----------|----|------|--|----|--|----|--|----|--|----|--|----|----|
+		 * |----------------|-----------|----|------|--|----|--|----|--|----|--|----|----|
+		 * |区分            |ピクトグラ |注意|危報  |op|s1&e|op|e2&e|op|10*e|op|10*e|列番|
+		   |----------------|-----------|----|------|--|----|--|----|--|----|--|----|----|
+		   |区分１          |corrosion  |危険|重篤な|>=|9999|>=|9999|>=|9999|>=|9999|39  |
+		   |区分２          |exclamation|警告|皮膚刺|>=|10  |>=|9999|>=|10  |>=|9999|39  |
+		   |区分に該当しない|-          |-   |-     |>=|9999|>=|9999|>=|9999|>=|9999|39  |
+		   |----------------|-----------|----|------|--|----|--|----|--|----|--|----|----|
 		 */
-		String[] eyeCase = { "-", "9999" };
-		//eyeCase = {"s1|e1", "0"} "0"はs1|e1のどちらでs1|e1になったのかを表す。
-		//この場合は、s1で該当となった。
-		String[] cases = { "s1|e1", "s1&e1", "e2|e2a", "10*e1&(e2|e2a)",
-				"10*(s1&e1)&(e2a|e2b)" };
+
+		String eyeCase = null;
+		String[] cases = {"s1&e1", "e2&e2a", "10*e1&e2&e2a&e2b",
+				                                       "10*(s1&e1)&e2&e2a&e2b"};
 		for (int i = 4; i < (eyeIrritationLine.length - 2); i += 2) {
+
 			boolean boolCol = false;
 
 			String operator = eyeIrritationLine[i];
 			//表は%表示なので、100で割って、ratioに合わせる
-			float eyeRatio = (Float.parseFloat(eyeIrritationLine[i + 1])) / 100;
+			float limitRatio = (Float.parseFloat(eyeIrritationLine[i + 1])) / 100;
 			//casesの要素数0~4をiで表現するには(i-4)/2となる
-			//caseRatio= "s1|e1"キーのバリュー(ratioの配列)
-			float[] caseRatio = mapAllCasesRatio.get(cases[(i - 4) / 2]);
+			float caseRatio = mapAllCasesRatio.get(cases[(i - 4) / 2]);
 
 			//operator:表の不等号、 eyeRatio:表の閾値、
 			//caseRatio:case1,2,3,12,123の計算値
-			for (int j = 0; j < caseRatio.length; j++) {
-				boolCol = this.boolJudge(operator, eyeRatio, caseRatio[j]);
-				if (boolCol) {
-					eyeCase[0] = cases[(i - 4) / 2];
-					eyeCase[1] = String.valueOf(j);
-					return eyeCase;
-				}
+			boolCol = this.boolJudge(operator, limitRatio, caseRatio);
+
+			if (boolCol) {
+				eyeCase = cases[(i - 4) / 2];
+				return eyeCase;
 			}
 		}
 
-		return eyeCase;
+		return eyeCase; //eyeCaseはnullのままreturn
 	}
 
-	private boolean boolJudge(String comparisonOperator, float eyeRatio,
+	private boolean boolJudge(String comparisonOperator, float limitRatio,
 			float caseRatio) {
 		/*
 		 * 表の比較演算子、表のATE（文字列）、ATEMixを受け取って、
 		 * 判定する。
 		 */
 		if (comparisonOperator.equals("<=")) {
-			if (caseRatio <= eyeRatio) {
+			if (caseRatio <= limitRatio) {
 				return true;
 			}
 			return false;
 		}
 		if (comparisonOperator.equals("<")) {
-			if (caseRatio < eyeRatio) {
+			if (caseRatio < limitRatio) {
 				return true;
 			}
 			return false;
 		}
 		if (comparisonOperator.equals(">=")) {
-			if (caseRatio >= eyeRatio) {
+			if (caseRatio >= limitRatio) {
 				return true;
 			}
 			return false;
 		}
 		if (comparisonOperator.equals(">")) {
-			if (caseRatio > eyeRatio) {
+			if (caseRatio > limitRatio) {
 				return true;
 			}
 			return false;

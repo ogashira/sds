@@ -8,9 +8,9 @@ import csves.GetPath;
 
 class SkinSensitization {
 
-	List<String[]> listFilterdGmiccs;
-	float nonListRatio;
-	List<String[]> listSkinSensitization;
+	private float nonListRatio;
+	private List<String[]> listSkinSensitization;
+	private CalcSensitization calcSensitization;
 
 	SkinSensitization(List<String[]> listFilterdGmiccs, float nonListRatio) {
 
@@ -18,15 +18,22 @@ class SkinSensitization {
 		DownLoadCsv dl = new DownLoadCsv(filePath, "shift-jis");
 		listSkinSensitization = dl.getCsvData();
 
-		this.listFilterdGmiccs = listFilterdGmiccs;
 		this.nonListRatio = nonListRatio;
+
+		calcSensitization = new CalcSensitization(
+				                      listFilterdGmiccs, listSkinSensitization);
 	}
+
 
 	Map<String, List<String>> getMapSkinSensitizationCas() {
 
-		CalcSensitization calcSensitization = new CalcSensitization(
-				listFilterdGmiccs, listSkinSensitization);
-
 		return calcSensitization.getMapSensitizationCas();
 	}
+
+
+	Map<String, String> getMapSkinSensitization() {
+
+		return calcSensitization.getMapSensitization(nonListRatio);
+	}
 }
+

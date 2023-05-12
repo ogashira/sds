@@ -171,14 +171,15 @@ abstract class ABSAcuteToxicity {
 		if (comparisonOperator.equals("-")) {
 			return true;
 		}
+		//ateMix==0の時trueになってしまわないように、&& ateMix>0を追加した。
 		if (comparisonOperator.equals("<=")) {
-			if (ateMix <= Float.parseFloat(strAte)) {
+			if (ateMix <= Float.parseFloat(strAte) && ateMix > 0) {
 				return true;
 			}
 			return false;
 		}
 		if (comparisonOperator.equals("<")) {
-			if (ateMix < Float.parseFloat(strAte)) {
+			if (ateMix < Float.parseFloat(strAte) && ateMix > 0) {
 				return true;
 			}
 			return false;
