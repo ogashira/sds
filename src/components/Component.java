@@ -69,17 +69,7 @@ public class Component {
 		return listStructSol;
 	}
 
-	/*
-	private void displayData(List<String[]> data){
-	
-	    for(String[] line : data){
-	        for(String str : line){
-	            System.out.print(str + ",");
-	        }
-	        System.out.println();
-	    }
-	}
-	*/
+
 
 	//    public List<StructSolDb> getResultDb(List<StructSolDb> listStructSol) {
 	public List<StructSolDb> getResultDb(List<StructSolDb> listStructSol) {

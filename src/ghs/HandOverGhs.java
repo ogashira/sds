@@ -95,7 +95,50 @@ public class HandOverGhs {
 		return handOverHealth.getEyeCas();
 	}
 
+
+	public Map<String, List<String>> getMapLiquidSensitizationCas() {
+		return handOverHealth.getMapLiquidSensitizationCas();
+	}
+	public Map<String, String> getMapLiquidSensitization() {
+		return handOverHealth.getMapLiquidSensitization();
+	}
+
+	public Map<String, List<String>> getMapGasSensitizationCas() {
+		return handOverHealth.getMapGasSensitizationCas();
+	}
+	public Map<String, String> getMapGasSensitization() {
+		return handOverHealth.getMapGasSensitization();
+	}
 	public Map<String, List<String>> getMapSkinSensitizationCas() {
 		return handOverHealth.getMapSkinSensitizationCas();
+	}
+	public Map<String, String> getMapSkinSensitization() {
+		return handOverHealth.getMapSkinSensitization();
+	}
+
+
+	public Map<String, List<String>> getMapMutagenicityCas() {
+		return handOverHealth.getMapMutagenicityCas();
+	}
+	public Map<String, String> getMapMutagenicity() {
+		return handOverHealth.getMapMutagenicity();
+	}
+	public Map<String, List<String>> getMapCarcinogenicCas() {
+		return handOverHealth.getMapCarcinogenicCas();
+	}
+	public Map<String, String> getMapCarcinogenic() {
+		return handOverHealth.getMapCarcinogenic();
+	}
+	public Map<String, List<String>> getMapReproductiveToxicityCas() {
+		return handOverHealth.getMapReproductiveToxicityCas();
+	}
+	public Map<String, String> getMapReproductiveToxicity() {
+		return handOverHealth.getMapReproductiveToxicity();
+	}
+	public Map<String, List<String>> getMapMilkCas() {
+		return handOverHealth.getMapMilkCas();
+	}
+	public Map<String, String> getMapMilk() {
+		return handOverHealth.getMapMilk();
 	}
 }

@@ -90,8 +90,6 @@ public class CreateStruct {
 
 			listStructSol.add(structSol);
 
-			//20220512 test
-			//System.out.println(structSol.hinban + " " + structSol.rouanMin);
 		}
 		return listStructSol;
 	}

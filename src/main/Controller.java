@@ -1,10 +1,6 @@
 package main;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import excels.InsertExcel;
-import ghs.HandOverGhs;
 import structures.StructInputForm;
 
 public class Controller {
@@ -42,20 +38,7 @@ public class Controller {
 		insertExcel.printTableForNotice();
 		*/
 
-		// TODO 後で消す
-		float flashPoint = 60;
-		float boilingPoint = 35;
-		float ignitionPoint = 10;
-		HandOverGhs handOver = new HandOverGhs(flashPoint, boilingPoint, ignitionPoint);
-
-		Map<String, String> physicalHazardsMap = handOver.getPhysicalHazardsMap();
-		Map<String, String> mapPhysical = handOver.getMapPhysical();
-		for (HashMap.Entry<String, String> entry : physicalHazardsMap.entrySet()) {
-			System.out.println(entry.getKey() + ":" + entry.getValue());
-		}
-		for (HashMap.Entry<String, String> entry : mapPhysical.entrySet()) {
-			System.out.println(entry.getKey() + ":" + entry.getValue());
-		}
+		System.out.println("SDS作成しました。✌");
 
 	}
 

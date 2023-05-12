@@ -11,9 +11,8 @@ public class HandOverSkinEye {
 	public HandOverSkinEye(List<String[]> listFilterdGmiccs,
 			float nonListRatio) {
 		skin = new SkinIrritation(listFilterdGmiccs, nonListRatio);
-		Map<String, Float> mapSkinIrritationRatio = skin.returnMapSkinIrritationRatio();
-		eye = new EyeIrritation(listFilterdGmiccs, nonListRatio,
-				mapSkinIrritationRatio);
+		//Map<String, Float> mapSkinIrritationRatio = skin.returnMapSkinIrritationRatio();
+		eye = new EyeIrritation(listFilterdGmiccs, nonListRatio);
 	}
 
 	public List<String[]> getListSkinIrritation() {

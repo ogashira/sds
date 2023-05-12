@@ -322,6 +322,16 @@ public class DataPrint {
 		}
 	}
 
+	public void printMapStringString(Map<String, String> mapStringString) {
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("mapStringString");
+		System.out.println();
+		for(Map.Entry<String, String> entry : mapStringString.entrySet()) {
+			System.out.println(entry.getKey() + ":" + entry.getValue());
+		}
+
+	}
+
 	public void printCase(String[] hogecase) {
 		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
 		System.out.println("hogeCase");
@@ -341,6 +351,25 @@ public class DataPrint {
 			for (String line : V) {
 				System.out.println(K + ":" + line);
 			}
+		}
+	}
+	public void printListString(List<String[]> listString) {
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("listString[]");
+		System.out.println();
+		for (String[] line : listString) {
+			for(String hoge : line) {
+				System.out.print(hoge + ",");
+			}
+			System.out.println();
+		}
+	}
+	public void printList(List<String> myList) {
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("myList");
+		System.out.println();
+		for(String myStr : myList) {
+			System.out.println(myStr);
 		}
 	}
 }

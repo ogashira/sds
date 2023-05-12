@@ -71,7 +71,7 @@ class InsertJapFormat {
 			if (str==null || item==null || insertCell==null) {
 				throw new NullPointerException("Nullだよ");
 			}
-		
+
 		}catch (NullPointerException e) {
 			System.out.println(e.getMessage());
 			return;
@@ -120,10 +120,10 @@ class InsertJapFormat {
 		CellStyle styleLeft = wb.createCellStyle();
 		styleLeft.setBorderLeft(BorderStyle.THIN);
 		styleLeft.setBorderBottom(BorderStyle.THIN);
-		
+
 		CellStyle styleBottom = wb.createCellStyle();
 		styleBottom.setBorderBottom(BorderStyle.THIN);
-		
+
 		CellStyle styleRight = wb.createCellStyle();
 		styleRight.setBorderRight(BorderStyle.THIN);
 		styleRight.setBorderBottom(BorderStyle.THIN);
@@ -276,22 +276,22 @@ class InsertJapFormat {
 	/*
 	//これは使っていない
 	public String getStringValue(Cell cell) {
-	
+
 	    if (cell == null) {
 	        return null;
 	    }
-	
+
 	    switch (cell.getCellType()) {
-	
+
 	    case STRING:
 	        return cell.getStringCellValue();
-	
+
 	    case NUMERIC:
 	        return Double.toString(cell.getNumericCellValue());
-	
+
 	    case BOOLEAN:
 	        return Boolean.toString(cell.getBooleanCellValue());
-	
+
 	    case FORMULA:
 	        //計算結果を取得する
 	        Workbook book = cell.getSheet().getWorkbook();
@@ -307,13 +307,13 @@ class InsertJapFormat {
 	                return Boolean.toString(cell.getBooleanCellValue());
 	            default:
 	        }
-	
-	
+
+
 	    default:
 	        return null;
-	
+
 	    }
-	
+
 	}
 	*/
 

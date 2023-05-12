@@ -12,39 +12,40 @@ public class HandOverSensitization {
 	public HandOverSensitization(List<String[]> listFilterdGmiccs,
 			float nonListRatio) {
 
-		skin = new SkinSensitization(listFilterdGmiccs, nonListRatio);
-		/*
 		liquid = new RespiratorySensitizationLiquid(listFilterdGmiccs,
-				                  nonListRatio, mapSkinIrritationRatio);
+				                                        nonListRatio);
+		gas = new RespiratorySensitizationGas(listFilterdGmiccs,
+				                                        nonListRatio);
+		skin = new SkinSensitization(listFilterdGmiccs, nonListRatio);
+
+		/*
 		gas = new RespiratorySensitizationGas(listFilterdGmiccs,
 				                  nonListRatio, mapSkinIrritationRatio);
 				                  */
+	}
+
+	public Map<String, List<String>> getMapLiquidSensitizationCas(){
+		return liquid.getMapLiquidSensitizationCas();
+	}
+
+	public Map<String, String> getMapLiquidSensitization(){
+		return liquid.getMapLiquidSensitization();
+	}
+
+
+	public Map<String, List<String>> getMapGasSensitizationCas(){
+		return gas.getMapGasSensitizationCas();
+	}
+
+	public Map<String, String> getMapGasSensitization(){
+		return gas.getMapGasSensitization();
 	}
 
 	public Map<String, List<String>> getMapSkinSensitizationCas() {
 		return skin.getMapSkinSensitizationCas();
 	}
 
-	/*
 	public Map<String, String> getMapSkinSensitization() {
 		return skin.getMapSkinSensitization();
 	}
-	
-	
-	public Map<String,String> getMapLiquidSensitization(){
-		return liquid.getMapLiquidSensitization();
-	}
-	
-	public List<String> getLiquidSensitizationCas(){
-		return liquid.getLiquidSensitizationCas();
-	}
-	
-	public Map<String,String> getMapGasSensitization(){
-		return liquid.getMapGasSensitization();
-	}
-	
-	public List<String> getGasSensitizationCas(){
-		return liquid.getGasSensitizationCas();
-	}
-	*/
 }
