@@ -112,7 +112,10 @@ class EyeIrritation {
 			eyeCas.addAll(mapEyeIrritationCas.getOrDefault("区分1", tempList));
 			//重複を除去して"-"を除去
 			eyeCas = eyeCas.stream().distinct().collect(Collectors.toList());
-			eyeCas.remove(eyeCas.indexOf("-"));
+			//"-"が含まれていたら削除する
+			if(eyeCas.contains("-")) {
+				eyeCas.remove(eyeCas.indexOf("-"));
+			}
 			return eyeCas;
 		}
 		if (eyeCase.equals("e2&e2a")) {
@@ -121,7 +124,9 @@ class EyeIrritation {
 			eyeCas.addAll(mapEyeIrritationCas.getOrDefault("区分2A", tempList));
 			//重複を除去して"-"を除去
 			eyeCas = eyeCas.stream().distinct().collect(Collectors.toList());
-			eyeCas.remove(eyeCas.indexOf("-"));
+			if(eyeCas.contains("-")) {
+				eyeCas.remove(eyeCas.indexOf("-"));
+			}
 			return eyeCas;
 		}
 
@@ -133,7 +138,9 @@ class EyeIrritation {
 			eyeCas.addAll(mapEyeIrritationCas.getOrDefault("区分2B", tempList));
 			//重複を除去して"-"を除去
 			eyeCas = eyeCas.stream().distinct().collect(Collectors.toList());
-			eyeCas.remove(eyeCas.indexOf("-"));
+			if(eyeCas.contains("-")) {
+				eyeCas.remove(eyeCas.indexOf("-"));
+			}
 			return eyeCas;
 		}
 
@@ -146,7 +153,9 @@ class EyeIrritation {
 			eyeCas.addAll(mapEyeIrritationCas.getOrDefault("区分2B", tempList));
 			//重複を除去して"-"を除去
 			eyeCas = eyeCas.stream().distinct().collect(Collectors.toList());
-			eyeCas.remove(eyeCas.indexOf("-"));
+			if(eyeCas.contains("-")) {
+				eyeCas.remove(eyeCas.indexOf("-"));
+			}
 			return eyeCas;
 		}
 

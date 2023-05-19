@@ -372,4 +372,24 @@ public class DataPrint {
 			System.out.println(myStr);
 		}
 	}
+
+	public void printMapStringListArray(
+			                    Map<String,List<String[]>> mapStringListArray) {
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("myList");
+		System.out.println();
+		for (Map.Entry<String, List<String[]>> entry :
+			                                    mapStringListArray.entrySet()) {
+			String K = entry.getKey();
+			List<String[]> VArray = entry.getValue();
+			for (String[] line : VArray) {
+				for(String myStr : line) {
+					System.out.print(K + ":" + myStr + ":" );
+				}
+				System.out.println();
+			}
+		}
+
+
+	}
 }

@@ -16,6 +16,7 @@ class ExcelWorkGhs {
 	private IFSdsFormat sdsFormat;
 	private HandOverGhs handOverGhsPhysical;
 	private HandOverGhs handOverGhsHealth;
+	private HandOverGhs handOverGhsEnv;
 	private StructInputForm inputForm;
 	private List<StructSolDb> resultDb;
 	private List<StructSolDb> listStructSol;
@@ -61,7 +62,8 @@ class ExcelWorkGhs {
 			handOverGhsPhysical = new HandOverGhs(flashPoint, boilingPoint, ignitionPoint);
 		}
 
-		handOverGhsHealth = new HandOverGhs(listStructSol, "health");
+		handOverGhsHealth = new HandOverGhs(listStructSol, "health"); //overLoad
+		handOverGhsEnv = new HandOverGhs(listStructSol); //overLoad
 
 	}
 
@@ -86,6 +88,9 @@ class ExcelWorkGhs {
 		this.insertCarcinogenic();
 		this.insertReproductiveToxicity();
 		this.insertMilk();
+		this.insertSingle();
+		this.insertRepeat();
+		this.insertAspiration();
 
 		//sec3地域情報、sec15消防法を挿入する
 		this.insertSyoubouhou();
@@ -121,7 +126,7 @@ class ExcelWorkGhs {
 		//関数kubunToIntの戻り値が0の場合は区分1～5以外なのでstrOralをそのまま使う。
 		//1~5の場合は、ATEmixの値を追加する。
 		String strOral = mapOral.get("kubun");
-		if (kubunToInt(strOral) > 0) {
+		if (this.kubunToInt(strOral) > 0) {
 			strOral = strOral +
 					" LD50 " +
 					mapOral.get("ateMix") +
@@ -129,7 +134,7 @@ class ExcelWorkGhs {
 		}
 
 		String strTransdermal = mapTransdermal.get("kubun");
-		if (kubunToInt(strTransdermal) > 0) {
+		if (this.kubunToInt(strTransdermal) > 0) {
 			strTransdermal = strTransdermal +
 					" LD50 " +
 					mapTransdermal.get("ateMix") +
@@ -137,7 +142,7 @@ class ExcelWorkGhs {
 		}
 
 		String strInhalationGas = mapInhalationGas.get("kubun");
-		if (kubunToInt(strInhalationGas) > 0) {
+		if (this.kubunToInt(strInhalationGas) > 0) {
 			strInhalationGas = strInhalationGas +
 					" LD50 " +
 					mapInhalationGas.get("ateMix") +
@@ -145,7 +150,7 @@ class ExcelWorkGhs {
 		}
 
 		String strInhalationSteam = mapInhalationSteam.get("kubun");
-		if (kubunToInt(strInhalationSteam) > 0) {
+		if (this.kubunToInt(strInhalationSteam) > 0) {
 			strInhalationSteam = strInhalationSteam +
 					" LD50 " +
 					mapInhalationSteam.get("ateMix") +
@@ -153,7 +158,7 @@ class ExcelWorkGhs {
 		}
 
 		String strInhalationDust = mapInhalationDust.get("kubun");
-		if (kubunToInt(strInhalationDust) > 0) {
+		if (this.kubunToInt(strInhalationDust) > 0) {
 			strInhalationDust = strInhalationDust +
 					" LD50 " +
 					mapInhalationDust.get("ateMix") +
@@ -195,21 +200,11 @@ class ExcelWorkGhs {
 
 		//物質名を、で繋げて一つの文字にする。
 		List<String> skinCas = handOverGhsHealth.getSkinCas();
-		String hinmeis = null;
-		String hinmei = null;
-		for (String cas : skinCas) {
-			hinmei = this.casToHinmei(cas);
-			if (hinmeis == null) {
-				hinmeis = " (" + hinmei;
-			} else {
-				hinmeis = hinmeis + "、" + hinmei;
-			}
-		}
-		hinmeis = hinmeis + ")";
+		String hinmeis = this.getHinmeis(skinCas);
 
 		//区分が１以上だったら、区分の後に品名を付ける。
 		String strSkinIrritation = mapSkinIrritation.get("kubun");
-		if (kubunToInt(strSkinIrritation) > 0) {
+		if (this.kubunToInt(strSkinIrritation) > 0) {
 			strSkinIrritation = strSkinIrritation + hinmeis;
 		}
 
@@ -226,21 +221,11 @@ class ExcelWorkGhs {
 
 		//物質名を、で繋げて一つの文字にする。
 		List<String> eyeCas = handOverGhsHealth.getEyeCas();
-		String hinmeis = null;
-		String hinmei = null;
-		for (String cas : eyeCas) {
-			hinmei = this.casToHinmei(cas);
-			if (hinmeis == null) {
-				hinmeis = " (" + hinmei;
-			} else {
-				hinmeis = hinmeis + "、" + hinmei;
-			}
-		}
-		hinmeis = hinmeis + ")";
+		String hinmeis = this.getHinmeis(eyeCas);
 
 		//区分が１以上だったら、区分の後に品名を付ける。
 		String strEyeIrritation = mapEyeIrritation.get("kubun");
-		if (kubunToInt(strEyeIrritation) > 0) {
+		if (this.kubunToInt(strEyeIrritation) > 0) {
 			strEyeIrritation = strEyeIrritation + hinmeis;
 		}
 
@@ -268,23 +253,12 @@ class ExcelWorkGhs {
 		List<String> casNos = mapLiquidSensitizationCas.get(myKeys.get(0));
 
 		//リストcasNosをString hinmeisにする。
-		String hinmeis = null;
-		String hinmei = null;
-		for (String cas : casNos) {
-			hinmei = this.casToHinmei(cas);
-			if (hinmeis == null) {
-				hinmeis = " (" + hinmei;
-			} else {
-				hinmeis = hinmeis + "、" + hinmei;
-			}
-		}
-		hinmeis = hinmeis + ")";
-
+		String hinmeis = this.getHinmeis(casNos);
 
 		//区分が１以上だったら、区分の後に品名を付ける。
 		String valueKubunHinmei = valueKubun;
-		if (kubunToInt(valueKubun) > 0) {
-			valueKubunHinmei = valueKubunHinmei + hinmeis;
+		if (this.kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei +"  " + hinmeis;
 		}
 
 		sdsFormat.insertSection11(valueKubunHinmei, "s11呼吸器感作固液体");
@@ -310,23 +284,12 @@ class ExcelWorkGhs {
 		List<String> casNos = mapGasSensitizationCas.get(myKeys.get(0));
 
 		//リストcasNosをString hinmeisにする。
-		String hinmeis = null;
-		String hinmei = null;
-		for (String cas : casNos) {
-			hinmei = this.casToHinmei(cas);
-			if (hinmeis == null) {
-				hinmeis = " (" + hinmei;
-			} else {
-				hinmeis = hinmeis + "、" + hinmei;
-			}
-		}
-		hinmeis = hinmeis + ")";
-
+		String hinmeis = this.getHinmeis(casNos);
 
 		//区分が１以上だったら、区分の後に品名を付ける。
 		String valueKubunHinmei = valueKubun;
-		if (kubunToInt(valueKubun) > 0) {
-			valueKubunHinmei = valueKubunHinmei + hinmeis;
+		if (this.kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei + "  " + hinmeis;
 		}
 
 		sdsFormat.insertSection11(valueKubunHinmei, "s11呼吸器感作気体");
@@ -353,22 +316,12 @@ class ExcelWorkGhs {
 		List<String> casNos = mapSkinSensitizationCas.get(myKeys.get(0));
 
 		//リストcasNosをString hinmeisにする。
-		String hinmeis = null;
-		String hinmei = null;
-		for (String cas : casNos) {
-			hinmei = this.casToHinmei(cas);
-			if (hinmeis == null) {
-				hinmeis = " (" + hinmei;
-			} else {
-				hinmeis = hinmeis + "、" + hinmei;
-			}
-		}
-		hinmeis = hinmeis + ")";
+		String hinmeis = this.getHinmeis(casNos);
 
 		//区分が１以上だったら、区分の後に品名を付ける。
 		String valueKubunHinmei = valueKubun;
-		if (kubunToInt(valueKubun) > 0) {
-			valueKubunHinmei = valueKubunHinmei + hinmeis;
+		if (this.kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei + "  " + hinmeis;
 		}
 
 		sdsFormat.insertSection11(valueKubunHinmei, "s11皮膚感作性");
@@ -394,22 +347,12 @@ class ExcelWorkGhs {
 		List<String> casNos = mapMutagenicityCas.get(myKeys.get(0));
 
 		//リストcasNosをString hinmeisにする。
-		String hinmeis = null;
-		String hinmei = null;
-		for (String cas : casNos) {
-			hinmei = this.casToHinmei(cas);
-			if (hinmeis == null) {
-				hinmeis = " (" + hinmei;
-			} else {
-				hinmeis = hinmeis + "、" + hinmei;
-			}
-		}
-		hinmeis = hinmeis + ")";
+		String hinmeis = this.getHinmeis(casNos);
 
 		//区分が１以上だったら、区分の後に品名を付ける。
 		String valueKubunHinmei = valueKubun;
-		if (kubunToInt(valueKubun) > 0) {
-			valueKubunHinmei = valueKubunHinmei + hinmeis;
+		if (this.kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei + "  " + hinmeis;
 		}
 
 		sdsFormat.insertSection11(valueKubunHinmei, "s11変異原性");
@@ -434,22 +377,12 @@ class ExcelWorkGhs {
 		List<String> casNos = mapCarcinogenicCas.get(myKeys.get(0));
 
 		//リストcasNosをString hinmeisにする。
-		String hinmeis = null;
-		String hinmei = null;
-		for (String cas : casNos) {
-			hinmei = this.casToHinmei(cas);
-			if (hinmeis == null) {
-				hinmeis = " (" + hinmei;
-			} else {
-				hinmeis = hinmeis + "、" + hinmei;
-			}
-		}
-		hinmeis = hinmeis + ")";
+		String hinmeis = this.getHinmeis(casNos);
 
 		//区分が１以上だったら、区分の後に品名を付ける。
 		String valueKubunHinmei = valueKubun;
-		if (kubunToInt(valueKubun) > 0) {
-			valueKubunHinmei = valueKubunHinmei + hinmeis;
+		if (this.kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei + "  " + hinmeis;
 		}
 
 		sdsFormat.insertSection11(valueKubunHinmei, "s11発がん性");
@@ -474,22 +407,12 @@ class ExcelWorkGhs {
 		List<String> casNos = mapReproductiveToxicityCas.get(myKeys.get(0));
 
 		//リストcasNosをString hinmeisにする。
-		String hinmeis = null;
-		String hinmei = null;
-		for (String cas : casNos) {
-			hinmei = this.casToHinmei(cas);
-			if (hinmeis == null) {
-				hinmeis = " (" + hinmei;
-			} else {
-				hinmeis = hinmeis + "、" + hinmei;
-			}
-		}
-		hinmeis = hinmeis + ")";
+		String hinmeis = this.getHinmeis(casNos);
 
 		//区分が１以上だったら、区分の後に品名を付ける。
 		String valueKubunHinmei = valueKubun;
-		if (kubunToInt(valueKubun) > 0) {
-			valueKubunHinmei = valueKubunHinmei + hinmeis;
+		if (this.kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei + "  " + hinmeis;
 		}
 
 		sdsFormat.insertSection11(valueKubunHinmei, "s11生殖毒性");
@@ -516,27 +439,185 @@ class ExcelWorkGhs {
 		List<String> casNos = mapMilkCas.get(myKeys.get(0));
 
 		//リストcasNosをString hinmeisにする。
-		String hinmeis = null;
-		String hinmei = null;
-		for (String cas : casNos) {
-			hinmei = this.casToHinmei(cas);
-			if (hinmeis == null) {
-				hinmeis = " (" + hinmei;
-			} else {
-				hinmeis = hinmeis + "、" + hinmei;
-			}
-		}
-		hinmeis = hinmeis + ")";
+		String hinmeis = this.getHinmeis(casNos);
 
 		//区分が１以上だったら、区分の後に品名を付ける。
 		//ではなく、ここの区分は「授乳に対するまたは授乳を介した影響に関する追加区分」
 		//くそ長いやつ
 		String valueKubunHinmei = valueKubun;
 		if (valueKubun.equals(KUBUN)) {
-			valueKubunHinmei = valueKubunHinmei + hinmeis;
+			valueKubunHinmei = valueKubunHinmei + "  " + hinmeis;
 		}
 
 		sdsFormat.insertSection11(valueKubunHinmei, "s11生殖毒性授乳");
+	}
+
+	private void insertSingle() {
+		List<String> listOrganSingle1 = handOverGhsHealth.getListOrganSingle1();
+		List<String> listOrganSingle2 = handOverGhsHealth.getListOrganSingle2();
+		List<String> listOrganSingle3 = handOverGhsHealth.getListOrganSingle3();
+		List<String> listCasSingle1 = handOverGhsHealth.getListCasSingle1();
+		List<String> listCasSingle2 = handOverGhsHealth.getListCasSingle2();
+		List<String> listCasSingle3 = handOverGhsHealth.getListCasSingle3();
+		Map<String, String> mapSingle1 = handOverGhsHealth.getMapSingle1();
+		Map<String, String> mapSingle2 = handOverGhsHealth.getMapSingle2();
+		Map<String, String> mapSingle3 = handOverGhsHealth.getMapSingle3();
+
+		// section2 区分1>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+		String valueKubun = mapSingle1.get("hazardInfo") + "(";
+		for(int i=0; i<listOrganSingle1.size() -1; i++) {
+			valueKubun = valueKubun + listOrganSingle1.get(i) + "、";
+		}
+		valueKubun = valueKubun
+				      + listOrganSingle1.get(listOrganSingle1.size()-1) + ")";
+
+		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		if(this.kubunToInt(mapSingle1.get("kubun")) > 0){
+			valueKubun = "区分1" + "  " + valueKubun;
+		}else {
+			valueKubun = "区分1" + "  " + mapSingle1.get("kubun");
+		}
+
+		sdsFormat.insertSection2(valueKubun, "単回ばく露1");
+
+		//section11 区分1
+		valueKubun = this.getHinmeis(listCasSingle1);
+
+		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		if(this.kubunToInt(mapSingle1.get("kubun")) > 0){
+			valueKubun = "区分1" + "  " + valueKubun;
+		}else {
+			valueKubun = "区分1" + "  " + mapSingle1.get("kubun");
+		}
+		sdsFormat.insertSection11(valueKubun, "s11単回ばく露1");
+
+
+		// section2 区分2>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+		valueKubun = mapSingle2.get("hazardInfo") + "(";
+		for(int i=0; i<listOrganSingle2.size() -1; i++) {
+			valueKubun = valueKubun + listOrganSingle2.get(i) + "、";
+		}
+		valueKubun = valueKubun
+				      + listOrganSingle2.get(listOrganSingle2.size()-1) + ")";
+		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		if(this.kubunToInt(mapSingle2.get("kubun")) > 0){
+			valueKubun = "区分2" + "  " + valueKubun;
+		}else {
+			valueKubun = "区分2" + "  " + mapSingle2.get("kubun");
+		}
+		sdsFormat.insertSection2(valueKubun, "単回ばく露2");
+
+		//section11 区分2
+		valueKubun = this.getHinmeis(listCasSingle2);
+		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		if(this.kubunToInt(mapSingle2.get("kubun")) > 0){
+			valueKubun = "区分2" + "  " + valueKubun;
+		}else {
+			valueKubun = "区分2" + "  " + mapSingle2.get("kubun");
+		}
+		sdsFormat.insertSection11(valueKubun, "s11単回ばく露2");
+
+
+		// section2 区分3>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+		valueKubun = mapSingle3.get("hazardInfo") + "(";
+		for(int i=0; i<listOrganSingle3.size() -1; i++) {
+			valueKubun = valueKubun + listOrganSingle3.get(i) + "、";
+		}
+		valueKubun = valueKubun
+				      + listOrganSingle3.get(listOrganSingle3.size()-1) + ")";
+		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		if(this.kubunToInt(mapSingle3.get("kubun")) > 0){
+			valueKubun = "区分3" + "  " + valueKubun;
+		}else {
+			valueKubun = "区分3" + "  " + mapSingle3.get("kubun");
+		}
+		sdsFormat.insertSection2(valueKubun, "単回ばく露3");
+
+		//section11 区分3
+		valueKubun = this.getHinmeis(listCasSingle3);
+		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		if(this.kubunToInt(mapSingle3.get("kubun")) > 0){
+			valueKubun = "区分3" + "  " + valueKubun;
+		}else {
+			valueKubun = "区分3" + "  " + mapSingle3.get("kubun");
+		}
+		sdsFormat.insertSection11(valueKubun, "s11単回ばく露3");
+	}
+
+
+	private void insertRepeat() {
+
+		List<String> listOrganRepeat1 = handOverGhsHealth.getListOrganRepeat1();
+		List<String> listOrganRepeat2 = handOverGhsHealth.getListOrganRepeat2();
+		List<String> listCasRepeat1 = handOverGhsHealth.getListCasRepeat1();
+		List<String> listCasRepeat2 = handOverGhsHealth.getListCasRepeat2();
+		Map<String, String> mapRepeat1 = handOverGhsHealth.getMapRepeat1();
+		Map<String, String> mapRepeat2 = handOverGhsHealth.getMapRepeat2();
+
+		// section2 区分1>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+		String valueKubun = mapRepeat1.get("hazardInfo") + "(";
+		for(int i=0; i<listOrganRepeat1.size() -1; i++) {
+			valueKubun = valueKubun + listOrganRepeat1.get(i) + "、";
+		}
+		valueKubun = valueKubun
+				      + listOrganRepeat1.get(listOrganRepeat1.size()-1) + ")";
+
+		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		if(this.kubunToInt(mapRepeat1.get("kubun")) > 0){
+			valueKubun = "区分1" + "  " + valueKubun;
+		}else {
+			valueKubun = "区分1" + "  " + mapRepeat1.get("kubun");
+		}
+
+		sdsFormat.insertSection2(valueKubun, "反復ばく露1");
+
+		//section11 区分1
+		valueKubun = this.getHinmeis(listCasRepeat1);
+
+		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		if(this.kubunToInt(mapRepeat1.get("kubun")) > 0){
+			valueKubun = "区分1" + "  " + valueKubun;
+		}else {
+			valueKubun = "区分1" + "  " + mapRepeat1.get("kubun");
+		}
+		sdsFormat.insertSection11(valueKubun, "s11反復ばく露1");
+
+
+		// section2 区分2>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+		valueKubun = mapRepeat2.get("hazardInfo") + "(";
+		for(int i=0; i<listOrganRepeat2.size() -1; i++) {
+			valueKubun = valueKubun + listOrganRepeat2.get(i) + "、";
+		}
+		valueKubun = valueKubun
+				      + listOrganRepeat2.get(listOrganRepeat2.size()-1) + ")";
+		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		if(this.kubunToInt(mapRepeat2.get("kubun")) > 0){
+			valueKubun = "区分2" + "  " + valueKubun;
+		}else {
+			valueKubun = "区分2" + "  " + mapRepeat2.get("kubun");
+		}
+		sdsFormat.insertSection2(valueKubun, "反復ばく露2");
+
+		//section11 区分2
+		valueKubun = this.getHinmeis(listCasRepeat2);
+		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		if(this.kubunToInt(mapRepeat2.get("kubun")) > 0){
+			valueKubun = "区分2" + "  " + valueKubun;
+		}else {
+			valueKubun = "区分2" + "  " + mapRepeat2.get("kubun");
+		}
+		sdsFormat.insertSection11(valueKubun, "s11反復ばく露2");
+	}
+
+	private void insertAspiration() {
+		Map<String, String> mapAspiration = handOverGhsHealth.getMapAspiration();
+		// section2
+		String valueKubun = mapAspiration.get("kubun");
+
+		sdsFormat.insertSection2(valueKubun, "誤えん有害性");
+
+		// section11
+		sdsFormat.insertSection11(valueKubun, "s11誤えん有害性");
 	}
 
 
@@ -558,5 +639,20 @@ class ExcelWorkGhs {
 		sdsFormat.insertSection15(syoubouhou, "syoubouhou");
 		sdsFormat.insertSection3(tiiki, "tiikiInfo");
 
+	}
+
+	private String getHinmeis(List<String> listCas) {
+		String hinmeis = null;
+		String hinmei = null;
+		for (String cas : listCas) {
+			hinmei = this.casToHinmei(cas);
+			if (hinmeis == null) {
+				hinmeis = " (" + hinmei;
+			} else {
+				hinmeis = hinmeis + "、" + hinmei;
+			}
+		}
+		hinmeis = hinmeis + ")";
+		return hinmeis;
 	}
 }

@@ -3,6 +3,7 @@ package ghs;
 import java.util.List;
 import java.util.Map;
 
+import ghs.hazardToEnv.HandOverEnv;
 import ghs.hazardToHealth.HandOverHealth;
 import ghs.physicalHazards.HandOverPhysical;
 import structures.StructSolDb;
@@ -11,6 +12,7 @@ public class HandOverGhs {
 
 	private HandOverPhysical handOverPhysical;
 	private HandOverHealth handOverHealth;
+	private HandOverEnv handOverEnv;
 	private Map<String, String> physicalHazardsMap;
 	private Map<String, String> mapPhysical;
 
@@ -39,7 +41,19 @@ public class HandOverGhs {
 		if (ghsItem.equals("health")) {
 			handOverHealth = new HandOverHealth(resultDb); //listStructSol
 		}
+
 	}
+
+	//オーバーロード
+	public HandOverGhs(List<StructSolDb> listStructSol) {
+		//HandOverHealthをインスタンス化してlistFilterdGmiccs,nonListRatioを
+		//取得する
+		HandOverHealth handOverHealth = new HandOverHealth(listStructSol);
+		List<String[]> listFilterdGmiccs = handOverHealth.getListFilterdGmiccs();
+		float nonListRatio = handOverHealth.getNonListRatio();
+		handOverEnv = new HandOverEnv(listFilterdGmiccs, nonListRatio);
+	}
+
 
 	//physixalHazards
 	//key: 爆発物、可燃性ガス、エアゾール、酸化性ガス、.....など
@@ -140,5 +154,65 @@ public class HandOverGhs {
 	}
 	public Map<String, String> getMapMilk() {
 		return handOverHealth.getMapMilk();
+	}
+
+
+	public Map<String, List<String[]>> getMapKubunOrganCasSingle() {
+		return handOverHealth.getMapKubunOrganCasSingle();
+	}
+	public Map<String, String> getMapSingle1(){
+		return handOverHealth.getMapSingle1();
+	}
+	public Map<String, String> getMapSingle2(){
+		return handOverHealth.getMapSingle2();
+	}
+	public Map<String, String> getMapSingle3(){
+		return handOverHealth.getMapSingle3();
+	}
+
+	public List<String> getListOrganSingle1(){
+		return handOverHealth.getListOrganSingle1();
+	}
+	public List<String> getListOrganSingle2(){
+		return handOverHealth.getListOrganSingle2();
+	}
+	public List<String> getListOrganSingle3(){
+		return handOverHealth.getListOrganSingle3();
+	}
+	public List<String> getListCasSingle1(){
+		return handOverHealth.getListCasSingle1();
+	}
+	public List<String> getListCasSingle2(){
+		return handOverHealth.getListCasSingle2();
+	}
+	public List<String> getListCasSingle3(){
+		return handOverHealth.getListCasSingle3();
+	}
+
+
+
+	public Map<String, String> getMapRepeat1(){
+		return handOverHealth.getMapRepeat1();
+	}
+	public Map<String, String> getMapRepeat2(){
+		return handOverHealth.getMapRepeat2();
+	}
+
+	public List<String> getListOrganRepeat1(){
+		return handOverHealth.getListOrganRepeat1();
+	}
+	public List<String> getListOrganRepeat2(){
+		return handOverHealth.getListOrganRepeat2();
+	}
+	public List<String> getListCasRepeat1(){
+		return handOverHealth.getListCasRepeat1();
+	}
+	public List<String> getListCasRepeat2(){
+		return handOverHealth.getListCasRepeat2();
+	}
+
+
+	public Map<String, String> getMapAspiration(){
+		return handOverHealth.getMapAspiration();
 	}
 }

@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Map;
 
 import ghs.hazardToHealth.acuteToxicity.HandOverToxicity;
+import ghs.hazardToHealth.aspirationHazard.HandOverAspiration;
+import ghs.hazardToHealth.exposure.HandOverExposure;
 import ghs.hazardToHealth.reproduction.HandOverReproduction;
 import ghs.hazardToHealth.sensitization.HandOverSensitization;
 import ghs.hazardToHealth.skinEyeIrritation.HandOverSkinEye;
@@ -17,6 +19,7 @@ public class HandOverHealth {
 	private HandOverSkinEye handOverSkinEye;
 	private HandOverSensitization handOverSensitization;
 	private HandOverReproduction handOverReproduction;
+	private HandOverExposure handOverExposure;
 
 	public HandOverHealth(List<StructSolDb> listStructSol) {
 
@@ -32,6 +35,8 @@ public class HandOverHealth {
 		handOverSensitization = new HandOverSensitization(
 				                              listFilterdGmiccs, nonListRatio);
 		handOverReproduction = new HandOverReproduction(
+				                              listFilterdGmiccs, nonListRatio);
+		handOverExposure = new HandOverExposure(
 				                              listFilterdGmiccs, nonListRatio);
 
 	}
@@ -129,4 +134,65 @@ public class HandOverHealth {
 	public Map<String, String> getMapMilk() {
 		return handOverReproduction.getMapMilk();
 	}
+
+
+	public Map<String, List<String[]>> getMapKubunOrganCasSingle() {
+		return handOverExposure.getMapKubunOrganCasSingle();
+	}
+
+	public Map<String, String> getMapSingle1(){
+		return handOverExposure.getMapSingle1();
+	}
+	public Map<String, String> getMapSingle2(){
+		return handOverExposure.getMapSingle2();
+	}
+	public Map<String, String> getMapSingle3(){
+		return handOverExposure.getMapSingle3();
+	}
+
+	public List<String> getListOrganSingle1(){
+		return handOverExposure.getListOrganSingle1();
+	}
+	public List<String> getListOrganSingle2(){
+		return handOverExposure.getListOrganSingle2();
+	}
+	public List<String> getListOrganSingle3(){
+		return handOverExposure.getListOrganSingle3();
+	}
+	public List<String> getListCasSingle1(){
+		return handOverExposure.getListCasSingle1();
+	}
+	public List<String> getListCasSingle2(){
+		return handOverExposure.getListCasSingle2();
+	}
+	public List<String> getListCasSingle3(){
+		return handOverExposure.getListCasSingle3();
+	}
+
+
+	public Map<String, String> getMapRepeat1(){
+		return handOverExposure.getMapRepeat1();
+	}
+	public Map<String, String> getMapRepeat2(){
+		return handOverExposure.getMapRepeat2();
+	}
+	public List<String> getListOrganRepeat1(){
+		return handOverExposure.getListOrganRepeat1();
+	}
+	public List<String> getListOrganRepeat2(){
+		return handOverExposure.getListOrganRepeat2();
+	}
+	public List<String> getListCasRepeat1(){
+		return handOverExposure.getListCasRepeat1();
+	}
+	public List<String> getListCasRepeat2(){
+		return handOverExposure.getListCasRepeat2();
+	}
+
+
+	public Map<String, String> getMapAspiration(){
+		HandOverAspiration handOverAspiration = new HandOverAspiration();
+		return handOverAspiration.getMapAspiration();
+	}
+
 }
