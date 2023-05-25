@@ -1,5 +1,7 @@
 package excels.formats;
 
+import java.util.List;
+
 abstract class ABSJapFormat implements IFSdsFormat {
 
 	//Section1
@@ -258,12 +260,16 @@ abstract class ABSJapFormat implements IFSdsFormat {
 		case "オゾン層有害性":
 			insertCell = オゾン層有害性;
 			break;
+		case "SIGNAL_WORD":
+			insertCell = SIGNAL_WORD;
+			break;
 		}
 		insertJapFormat.insertInfo(str, item, insertCell);
 	}
 
 	@Override
-	public void insertPictogram() {
+	public void insertPictogram(List<String> listPict) {
+		insertJapFormat.insertPict(listPict);
 
 	}
 
@@ -274,19 +280,19 @@ abstract class ABSJapFormat implements IFSdsFormat {
 
 	/*
 	abstract public void insertSection3();
-	
+
 	abstract public void insertTableOfComponent(List<StructTableForNotice> tableForNotice);
-	
+
 	abstract public void insertSection8();
-	
+
 	abstract public void insertSection9();
-	
+
 	abstract public void insertSection11();
-	
+
 	abstract public void insertSection12();
-	
+
 	abstract public void insertSection14();
-	
+
 	abstract public void insertSection15();
 	*/
 }

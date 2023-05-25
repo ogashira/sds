@@ -108,6 +108,17 @@ class InsertJapFormat {
 		return syou;
 	}
 
+	//TODO まだ仮のメソッド
+	void insertPict(List<String> listPict) {
+		String picts = "";
+		for(String pict : listPict) {
+			picts = picts + ", " + pict;
+		}
+		Row row = sh.getRow(65);
+		Cell cell = row.getCell(5);
+		cell.setCellValue(picts);
+	}
+
 	void insertTableOfComponent(
 			List<StructTableForNotice> tableForNotice,
 			Map<String, Integer> tableComponentSize) {

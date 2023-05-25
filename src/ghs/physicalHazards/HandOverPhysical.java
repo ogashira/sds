@@ -1,5 +1,7 @@
 package ghs.physicalHazards;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -21,6 +23,7 @@ public class HandOverPhysical {
 			float ignitionPoint) {
 
 		hazardsObj = Factory.create(flashPoint, boilingPoint, ignitionPoint);
+		mapPhysical = hazardsObj.getMapPhysical();
 	}
 
 	//コンストラクタオーバーロード resultDbがわたってきたら
@@ -31,18 +34,34 @@ public class HandOverPhysical {
 	}
 
 	public Map<String, String> getPhysicalHazardsMap() {
-
-		return hazardsObj.getPhysicalHazardsMap();
+		Map<String, String> physicalHazardsMap = hazardsObj.getPhysicalHazardsMap();
+		return physicalHazardsMap;
 	}
 
 	public String getSyoubouhou() {
-
 		return hazardsObj.getSyoubouhou();
 	}
 
 	public Map<String, String> getMapPhysical() {
-		mapPhysical = hazardsObj.getMapPhysical();
 		return mapPhysical;
+	}
+
+	public Map<String, List<String>> getMapFire(){
+		Map<String, List<String>> mapFire = new HashMap<>();
+		List<String> pict = new ArrayList<>();
+		if(!mapPhysical.get("pictogram").equals("-")) {
+			pict.add(mapPhysical.get("pictogram"));
+		}
+		mapFire.put("fire", pict);
+
+		return mapFire;
+	}
+
+
+	public List<String> getListSignalPhysical(){
+		List<String> listSignalPhysical = new ArrayList<>();
+		listSignalPhysical.add(mapPhysical.get("signalWord"));
+		return listSignalPhysical;
 	}
 
 }

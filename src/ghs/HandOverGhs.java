@@ -6,6 +6,7 @@ import java.util.Map;
 import ghs.hazardToEnv.HandOverEnv;
 import ghs.hazardToHealth.HandOverHealth;
 import ghs.physicalHazards.HandOverPhysical;
+import print.DataPrint;
 import structures.StructSolDb;
 
 public class HandOverGhs {
@@ -24,6 +25,9 @@ public class HandOverGhs {
 
 		handOverPhysical = new HandOverPhysical(
 				flashPoint, boilingPoint, ignitionPoint);
+
+		//このコンストラクタでmapPhysicalを得る(引火性液体)
+		mapPhysical = this.getMapPhysical();
 	}
 
 	//コンストラクタオーバーロード resultDb
@@ -36,6 +40,8 @@ public class HandOverGhs {
 
 		if (ghsItem.equals("physical")) {
 			handOverPhysical = new HandOverPhysical(resultDb); //resultDb
+			//このコンストラクタでmapPhysicalを得る(可燃性固体)
+			mapPhysical = this.getMapPhysical();
 		}
 
 		if (ghsItem.equals("health")) {
@@ -52,6 +58,9 @@ public class HandOverGhs {
 		List<String[]> listFilterdGmiccs = handOverHealth.getListFilterdGmiccs();
 		float nonListRatio = handOverHealth.getNonListRatio();
 		handOverEnv = new HandOverEnv(listFilterdGmiccs, nonListRatio);
+
+		DataPrint print = new DataPrint();
+		print.printListString(listFilterdGmiccs);
 	}
 
 
@@ -215,4 +224,62 @@ public class HandOverGhs {
 	public Map<String, String> getMapAspiration(){
 		return handOverHealth.getMapAspiration();
 	}
+
+
+	public Map<String, String> getMapShort(){
+		return handOverEnv.returnMapShort();
+	}
+	public List<String> getListShortCas(){
+		return handOverEnv.getlistShortCas();
+	}
+	public Map<String, String> getMapLong(){
+		return handOverEnv.returnMapLong();
+	}
+	public List<String> getListLongCas(){
+		return handOverEnv.getListLongCas();
+	}
+	public Map<String, String> getMapOzone(){
+		return handOverEnv.returnMapOzone();
+	}
+	public List<String> getListOzoneCas(){
+		return handOverEnv.getListOzoneCas();
+	}
+
+	//pictogram>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+	//ExcelWorkGhsから呼び出される
+	public Map<String, List<String>> getMapFire(){
+		//handOverGhsPhysicalのインスタンスを使って呼び出される
+		return handOverPhysical.getMapFire();
+	}
+	public Map<String, List<String>> getMapDocro(){
+		//handOverGhsHealthのインスタンスを使って呼び出される
+		return handOverHealth.getMapDocro();
+	}
+	public Map<String, List<String>> getMapCorrosion(){
+		//handOverGhsHealthのインスタンスを使って呼び出される
+		return handOverHealth.getMapCorrosion();
+	}
+	public Map<String, List<String>> getMapHealth(){
+		//handOverGhsHealthのインスタンスを使って呼び出される
+		return handOverHealth.getMapHealth();
+	}
+	public Map<String, List<String>> getMapFish() {
+		//handOverGhsEnvのインスタンスを使って呼び出される
+		return handOverEnv.getMapFish();
+	}
+	//pictogram>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+	//signalWord>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+	public List<String> getListSignalPhysical(){
+		return handOverPhysical.getListSignalPhysical();
+	}
+	public List<String> getListSignalHealth(){
+		return handOverHealth.getListSignalHealth();
+	}
+	public List<String> getListSignalEnv(){
+		return handOverEnv.getListSignalEnv();
+	}
+	//signalWord>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
 }

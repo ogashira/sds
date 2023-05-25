@@ -12,7 +12,7 @@ public interface IFSdsFormat {
 
 	void insertSection2(String str, String item);
 
-	void insertPictogram();
+	void insertPictogram(List<String> listPict);
 
 	void insertHazardsInfo();
 

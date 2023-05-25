@@ -1,5 +1,7 @@
 package ghs.hazardToHealth.reproduction;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -10,6 +12,10 @@ public class HandOverReproduction {
 	private Carcinogenic carcinogenic;
 	private ReproductiveToxicity reproductiveToxicity;
 	private Milk milk;
+	private Map<String, String> mapMutagenicity;
+	private Map<String, String> mapCarcinogenic;
+	private Map<String, String> mapReproductiveToxicity;
+	private Map<String, String> mapMilk;
 
 
 	public HandOverReproduction(List<String[]> listFilterdGmiccs,
@@ -23,13 +29,36 @@ public class HandOverReproduction {
 				                     listFilterdGmiccs, nonListRatio);
 		milk = new Milk(listFilterdGmiccs, nonListRatio);
 
+		mapMutagenicity = this.getMapMutagenicity();
+		mapCarcinogenic = this.getMapCarcinogenic();
+		mapReproductiveToxicity = this.getMapReproductiveToxicity();
+		mapMilk = this.getMapMilk();
+
 	}
+
+
+
+	public Map<String, String> returnMapMutagenicity(){
+		return mapMutagenicity;
+	}
+
+	public Map<String, String> returnMapCarcinogenic(){
+		return mapCarcinogenic;
+	}
+	public Map<String, String> returnMapReproductiveToxicity(){
+		return mapReproductiveToxicity;
+	}
+	public Map<String, String> returnMapMilk(){
+		return mapMilk;
+	}
+
+
 
 	public Map<String, List<String>> getMapMutagenicityCas(){
 		return mutagenicity.getMapMutagenicityCas();
 	}
 
-	public Map<String, String> getMapMutagenicity(){
+	private Map<String, String> getMapMutagenicity(){
 		return mutagenicity.getMapMutagenicity();
 	}
 
@@ -38,7 +67,7 @@ public class HandOverReproduction {
 		return carcinogenic.getMapCarcinogenicCas();
 	}
 
-	public Map<String, String> getMapCarcinogenic(){
+	private Map<String, String> getMapCarcinogenic(){
 		return carcinogenic.getMapCarcinogenic();
 	}
 
@@ -46,7 +75,7 @@ public class HandOverReproduction {
 		return reproductiveToxicity.getMapReproductiveToxicityCas();
 	}
 
-	public Map<String, String> getMapReproductiveToxicity() {
+	private Map<String, String> getMapReproductiveToxicity() {
 		return reproductiveToxicity.getMapReproductiveToxicity();
 	}
 
@@ -54,7 +83,42 @@ public class HandOverReproduction {
 		return milk.getMapMilkCas();
 	}
 
-	public Map<String, String> getMapMilk() {
+	private Map<String, String> getMapMilk() {
 		return milk.getMapMilk();
+	}
+
+	public Map<String, List<String>> getMapPictReproduction(){
+		Map<String, List<String>> mapPictReproduction = new HashMap<>();
+		List<String> picts = new ArrayList<>();
+		String allPict[] = {  mapMutagenicity.get("pictogram"),
+						      mapCarcinogenic.get("pictogram"),
+						      mapReproductiveToxicity.get("pictogram"),
+						      mapMilk.get("pictogram")
+						   };
+
+		for(String pict : allPict) {
+			if((!pict.equals("-")) && (!picts.contains(pict))) {
+				picts.add(pict);
+			}
+		}
+		mapPictReproduction.put("pict", picts);
+
+		return mapPictReproduction;
+	}
+
+	public List<String> getListSignalReproduction(){
+		List<String> listSignalReproduction = new ArrayList<>();
+
+		String allSignal[] = {  mapMutagenicity.get("signalWord"),
+						        mapCarcinogenic.get("signalWord"),
+						        mapReproductiveToxicity.get("signalWord"),
+						        mapMilk.get("signalWord")
+						     };
+		for(String signal : allSignal) {
+			if((!signal.equals("-")) && (!listSignalReproduction.contains(signal))) {
+				listSignalReproduction.add(signal);
+			}
+		}
+		return listSignalReproduction;
 	}
 }

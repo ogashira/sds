@@ -28,13 +28,17 @@ public class Carcinogenic {
 
 	Map<String, List<String>> getMapCarcinogenicCas() {
 
-		return calcSensitization.getMapSensitizationCas();
+		Map<String, List<String>> mapCarcinogenicCas = calcSensitization.getMapSensitizationCas();
+
+//		return calcSensitization.getMapSensitizationCas();
+		return mapCarcinogenicCas;
 	}
 
 
 	Map<String, String> getMapCarcinogenic() {
-
-		return calcSensitization.getMapSensitization(nonListRatio);
+		Map<String, String> mapCarcinogenic = calcSensitization.getMapSensitization(nonListRatio);
+		//return calcSensitization.getMapSensitization(nonListRatio);
+		return mapCarcinogenic;
 	}
 
 }

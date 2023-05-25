@@ -1,5 +1,7 @@
 package ghs.hazardToHealth;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -20,6 +22,7 @@ public class HandOverHealth {
 	private HandOverSensitization handOverSensitization;
 	private HandOverReproduction handOverReproduction;
 	private HandOverExposure handOverExposure;
+	private HandOverAspiration handOverAspiration;
 
 	public HandOverHealth(List<StructSolDb> listStructSol) {
 
@@ -39,6 +42,7 @@ public class HandOverHealth {
 		handOverExposure = new HandOverExposure(
 				                              listFilterdGmiccs, nonListRatio);
 
+		handOverAspiration = new HandOverAspiration();
 	}
 
 	public List<String[]> getListFilterdGmiccs() {
@@ -51,27 +55,27 @@ public class HandOverHealth {
 	}
 
 	public Map<String, String> getMapOral() {
-		return handOverToxicity.getMapOral();
+		return handOverToxicity.returnMapOral();
 	}
 
 	public Map<String, String> getMapTransdermal() {
-		return handOverToxicity.getMapTransdermal();
+		return handOverToxicity.returnMapTransdermal();
 	}
 
 	public Map<String, String> getMapInhalationGas() {
-		return handOverToxicity.getMapInhalationGas();
+		return handOverToxicity.returnMapInhalationGas();
 	}
 
 	public Map<String, String> getMapInhalationSteam() {
-		return handOverToxicity.getMapInhalationSteam();
+		return handOverToxicity.returnMapInhalationSteam();
 	}
 
 	public Map<String, String> getMapInhalationDust() {
-		return handOverToxicity.getMapInhalationDust();
+		return handOverToxicity.returnMapInhalationDust();
 	}
 
 	public Map<String, String> getMapSkinIrritation() {
-		return handOverSkinEye.getMapSkinIrritation();
+		return handOverSkinEye.returnMapSkinIrritation();
 	}
 
 	public List<String> getSkinCas() {
@@ -79,7 +83,7 @@ public class HandOverHealth {
 	}
 
 	public Map<String, String> getMapEyeIrritation() {
-		return handOverSkinEye.getMapEyeIrritation();
+		return handOverSkinEye.returnMapEyeIrritation();
 	}
 
 	public List<String> getEyeCas() {
@@ -92,21 +96,21 @@ public class HandOverHealth {
 	}
 
 	public Map<String, String> getMapLiquidSensitization() {
-		return handOverSensitization.getMapLiquidSensitization();
+		return handOverSensitization.returnMapLiquidSensitization();
 	}
 
 	public Map<String, List<String>> getMapGasSensitizationCas() {
 		return handOverSensitization.getMapGasSensitizationCas();
 	}
 	public Map<String, String> getMapGasSensitization() {
-		return handOverSensitization.getMapGasSensitization();
+		return handOverSensitization.returnMapGasSensitization();
 	}
 
 	public Map<String, List<String>> getMapSkinSensitizationCas() {
 		return handOverSensitization.getMapSkinSensitizationCas();
 	}
 	public Map<String, String> getMapSkinSensitization() {
-		return handOverSensitization.getMapSkinSensitization();
+		return handOverSensitization.returnMapSkinSensitization();
 	}
 
 
@@ -114,25 +118,25 @@ public class HandOverHealth {
 		return handOverReproduction.getMapMutagenicityCas();
 	}
 	public Map<String, String> getMapMutagenicity() {
-		return handOverReproduction.getMapMutagenicity();
+		return handOverReproduction.returnMapMutagenicity();
 	}
 	public Map<String, List<String>> getMapCarcinogenicCas() {
 		return handOverReproduction.getMapCarcinogenicCas();
 	}
 	public Map<String, String> getMapCarcinogenic() {
-		return handOverReproduction.getMapCarcinogenic();
+		return handOverReproduction.returnMapCarcinogenic();
 	}
 	public Map<String, List<String>> getMapReproductiveToxicityCas() {
 		return handOverReproduction.getMapReproductiveToxicityCas();
 	}
 	public Map<String, String> getMapReproductiveToxicity() {
-		return handOverReproduction.getMapReproductiveToxicity();
+		return handOverReproduction.returnMapReproductiveToxicity();
 	}
 	public Map<String, List<String>> getMapMilkCas() {
 		return handOverReproduction.getMapMilkCas();
 	}
 	public Map<String, String> getMapMilk() {
-		return handOverReproduction.getMapMilk();
+		return handOverReproduction.returnMapMilk();
 	}
 
 
@@ -141,13 +145,13 @@ public class HandOverHealth {
 	}
 
 	public Map<String, String> getMapSingle1(){
-		return handOverExposure.getMapSingle1();
+		return handOverExposure.returnMapSingle1();
 	}
 	public Map<String, String> getMapSingle2(){
-		return handOverExposure.getMapSingle2();
+		return handOverExposure.returnMapSingle2();
 	}
 	public Map<String, String> getMapSingle3(){
-		return handOverExposure.getMapSingle3();
+		return handOverExposure.returnMapSingle3();
 	}
 
 	public List<String> getListOrganSingle1(){
@@ -171,10 +175,10 @@ public class HandOverHealth {
 
 
 	public Map<String, String> getMapRepeat1(){
-		return handOverExposure.getMapRepeat1();
+		return handOverExposure.returnMapRepeat1();
 	}
 	public Map<String, String> getMapRepeat2(){
-		return handOverExposure.getMapRepeat2();
+		return handOverExposure.returnMapRepeat2();
 	}
 	public List<String> getListOrganRepeat1(){
 		return handOverExposure.getListOrganRepeat1();
@@ -191,8 +195,123 @@ public class HandOverHealth {
 
 
 	public Map<String, String> getMapAspiration(){
-		HandOverAspiration handOverAspiration = new HandOverAspiration();
-		return handOverAspiration.getMapAspiration();
+		return handOverAspiration.returnMapAspiration();
 	}
 
+	public Map<String, List<String>> getMapDocro(){
+		return handOverToxicity.getMapDocro();
+	}
+
+
+	public Map<String, List<String>> getMapCorrosion(){
+		/*
+		 * mapCorrosionを作るときに、handOverSkinEyeで作ったmapCorrosion
+		 * のほかに、mapPictSensitizationも必要になる。
+		 * 呼吸器感さ性にhealthがあったら、皮膚刺激、眼刺激のexclamationは不要となっているので
+		 */
+		Map<String, List<String>> tempMapCorrosion =
+				                      handOverSkinEye.getMapCorrosion();
+		List<String> listTempCorrosion = tempMapCorrosion.get("corrosion");
+		Map<String, List<String>> mapPictSensitization =
+							handOverSensitization.getMapPictSensitization();
+		List<String> listPictSensitization = mapPictSensitization.get("pict");
+		Map<String, List<String>> mapCorrosion = new HashMap<>();
+
+		//呼吸器感さ性にhealthがあったら、皮膚刺激、眼刺激のexclamationは不要
+		if(listTempCorrosion.contains("exclamation") &&
+				                    listPictSensitization.contains("health")) {
+			listTempCorrosion.remove(listTempCorrosion.indexOf("exclamation"));
+		}
+		mapCorrosion.put("corrosion", listTempCorrosion);
+
+		return mapCorrosion;
+	}
+
+
+	public Map<String, List<String>> getMapHealth (){
+		//pictogramのまとめ
+
+		Map<String, List<String>> mapPictSensitization =
+							handOverSensitization.getMapPictSensitization();
+
+		Map<String, List<String>> mapPictReproduction =
+							handOverReproduction.getMapPictReproduction();
+
+		Map<String, List<String>> mapPictExposure =
+							         handOverExposure.getMapPictExposure();
+
+		Map<String, List<String>> mapPictAspiration =
+							     handOverAspiration.getMapPictAspiration();
+
+		Map<String, List<String>> mapHealth = new HashMap<>();
+
+		List<String> picts = new ArrayList<>();
+
+		for(String pict : mapPictSensitization.get("pict")) {
+			if((!pict.equals("-")) && (!picts.contains(pict))) {
+				picts.add(pict);
+			}
+		}
+		for(String pict : mapPictReproduction.get("pict")) {
+			if((!pict.equals("-")) && (!picts.contains(pict))) {
+				picts.add(pict);
+			}
+		}
+		for(String pict : mapPictExposure.get("pict")) {
+			if((!pict.equals("-")) && (!picts.contains(pict))) {
+				picts.add(pict);
+			}
+		}
+		for(String pict : mapPictAspiration.get("pict")) {
+			if((!pict.equals("-")) && (!picts.contains(pict))) {
+				picts.add(pict);
+			}
+		}
+
+		mapHealth.put("health", picts);
+
+		return mapHealth;
+	}
+
+	public List<String> getListSignalHealth() {
+		List<String> listSignalToxicity =
+				                handOverToxicity.getListSignalToxicity();
+		List<String> listSignalIrritation =
+				                handOverSkinEye.getListSignalIrritation();
+		List<String> listSignalSensitization =
+				       handOverSensitization.getListSignalSensitization();
+		List<String> listSignalReproduction =
+				         handOverReproduction.getListSignalReproduction();
+		List<String> listSignalExposure =
+				                 handOverExposure.getListSignalExposure();
+		List<String> listSignalAspiration =
+				             handOverAspiration.getListSignalAspiration();
+
+		List<String> listSignalHealth = new ArrayList<>();
+
+		List<List<String>> allList = new ArrayList<>();
+		allList.add(listSignalToxicity);
+		allList.add(listSignalIrritation);
+		allList.add(listSignalSensitization);
+		allList.add(listSignalReproduction);
+		allList.add(listSignalExposure);
+		allList.add(listSignalAspiration);
+
+
+		for(List<String> list : allList) {
+			for(String signal : list) {
+				if((!signal.equals("-")) && (!listSignalHealth.contains(signal))) {
+					listSignalHealth.add(signal);
+				}
+			}
+		}
+		return listSignalHealth;
+	}
+
+
+	/*
+	public Map<String, List<String>> getMapHealth(){
+		return handOverToxicity.getMapHealth();
+	}
+	*/
 }

@@ -91,6 +91,12 @@ class ExcelWorkGhs {
 		this.insertSingle();
 		this.insertRepeat();
 		this.insertAspiration();
+		this.insertShort();
+		this.insertLong();
+		this.insertOzone();
+
+		this.insertPict();
+		this.insertSignal();
 
 		//sec3地域情報、sec15消防法を挿入する
 		this.insertSyoubouhou();
@@ -464,12 +470,17 @@ class ExcelWorkGhs {
 		Map<String, String> mapSingle3 = handOverGhsHealth.getMapSingle3();
 
 		// section2 区分1>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-		String valueKubun = mapSingle1.get("hazardInfo") + "(";
-		for(int i=0; i<listOrganSingle1.size() -1; i++) {
-			valueKubun = valueKubun + listOrganSingle1.get(i) + "、";
+		String valueKubun;
+		if(listOrganSingle1.size()>0) {
+			valueKubun = mapSingle1.get("hazardInfo") + "(";
+			for(int i=0; i<listOrganSingle1.size() -1; i++) {
+				valueKubun = valueKubun + listOrganSingle1.get(i) + "、";
+			}
+			valueKubun = valueKubun
+						  + listOrganSingle1.get(listOrganSingle1.size()-1) + ")";
+		} else {
+			valueKubun = mapSingle1.get("hazardInfo");
 		}
-		valueKubun = valueKubun
-				      + listOrganSingle1.get(listOrganSingle1.size()-1) + ")";
 
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
 		if(this.kubunToInt(mapSingle1.get("kubun")) > 0){
@@ -491,14 +502,17 @@ class ExcelWorkGhs {
 		}
 		sdsFormat.insertSection11(valueKubun, "s11単回ばく露1");
 
-
 		// section2 区分2>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-		valueKubun = mapSingle2.get("hazardInfo") + "(";
-		for(int i=0; i<listOrganSingle2.size() -1; i++) {
-			valueKubun = valueKubun + listOrganSingle2.get(i) + "、";
+		if(listOrganSingle2.size()>0) {
+			valueKubun = mapSingle2.get("hazardInfo") + "(";
+			for(int i=0; i<listOrganSingle2.size() -1; i++) {
+				valueKubun = valueKubun + listOrganSingle2.get(i) + "、";
+			}
+			valueKubun = valueKubun
+						  + listOrganSingle2.get(listOrganSingle2.size()-1) + ")";
+		} else {
+			valueKubun = mapSingle2.get("hazardInfo");
 		}
-		valueKubun = valueKubun
-				      + listOrganSingle2.get(listOrganSingle2.size()-1) + ")";
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
 		if(this.kubunToInt(mapSingle2.get("kubun")) > 0){
 			valueKubun = "区分2" + "  " + valueKubun;
@@ -541,6 +555,7 @@ class ExcelWorkGhs {
 		}else {
 			valueKubun = "区分3" + "  " + mapSingle3.get("kubun");
 		}
+
 		sdsFormat.insertSection11(valueKubun, "s11単回ばく露3");
 	}
 
@@ -555,12 +570,17 @@ class ExcelWorkGhs {
 		Map<String, String> mapRepeat2 = handOverGhsHealth.getMapRepeat2();
 
 		// section2 区分1>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-		String valueKubun = mapRepeat1.get("hazardInfo") + "(";
-		for(int i=0; i<listOrganRepeat1.size() -1; i++) {
-			valueKubun = valueKubun + listOrganRepeat1.get(i) + "、";
+		String valueKubun;
+		if(listOrganRepeat1.size()>0) {
+			valueKubun = mapRepeat1.get("hazardInfo") + "(";
+			for(int i=0; i<listOrganRepeat1.size() -1; i++) {
+				valueKubun = valueKubun + listOrganRepeat1.get(i) + "、";
+			}
+			valueKubun = valueKubun
+						  + listOrganRepeat1.get(listOrganRepeat1.size()-1) + ")";
+		} else {
+			valueKubun = mapRepeat1.get("hazardInfo");
 		}
-		valueKubun = valueKubun
-				      + listOrganRepeat1.get(listOrganRepeat1.size()-1) + ")";
 
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
 		if(this.kubunToInt(mapRepeat1.get("kubun")) > 0){
@@ -584,12 +604,16 @@ class ExcelWorkGhs {
 
 
 		// section2 区分2>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-		valueKubun = mapRepeat2.get("hazardInfo") + "(";
-		for(int i=0; i<listOrganRepeat2.size() -1; i++) {
-			valueKubun = valueKubun + listOrganRepeat2.get(i) + "、";
+		if(listOrganRepeat2.size()>0) {
+			valueKubun = mapRepeat2.get("hazardInfo") + "(";
+			for(int i=0; i<listOrganRepeat2.size() -1; i++) {
+				valueKubun = valueKubun + listOrganRepeat2.get(i) + "、";
+			}
+			valueKubun = valueKubun
+						  + listOrganRepeat2.get(listOrganRepeat2.size()-1) + ")";
+		} else {
+			valueKubun = mapRepeat2.get("hazardInfo");
 		}
-		valueKubun = valueKubun
-				      + listOrganRepeat2.get(listOrganRepeat2.size()-1) + ")";
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
 		if(this.kubunToInt(mapRepeat2.get("kubun")) > 0){
 			valueKubun = "区分2" + "  " + valueKubun;
@@ -620,6 +644,72 @@ class ExcelWorkGhs {
 		sdsFormat.insertSection11(valueKubun, "s11誤えん有害性");
 	}
 
+	private void insertShort() {
+		Map<String, String> mapShort = handOverGhsEnv.getMapShort();
+		// section2
+		String valueKubun = mapShort.get("kubun");
+		sdsFormat.insertSection2(valueKubun, "水生環境急性");
+		System.out.println(valueKubun);
+
+		//section12
+		List<String> listShortCas = handOverGhsEnv.getListShortCas();
+		String hinmeis = "";
+		if (listShortCas != null) {
+			hinmeis = this.getHinmeis(listShortCas);
+		}
+
+		//区分が１以上だったら、区分の後に品名を付ける。
+		String valueKubunHinmei = valueKubun;
+		if (this.kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei + "  " + hinmeis;
+		}
+
+		sdsFormat.insertSection12(valueKubunHinmei, "s12水生環境急性");
+	}
+
+	private void insertLong() {
+		Map<String, String> mapLong = handOverGhsEnv.getMapLong();
+		// section2
+		String valueKubun = mapLong.get("kubun");
+		sdsFormat.insertSection2(valueKubun, "水生環境慢性");
+
+		//section12
+		List<String> listLongCas = handOverGhsEnv.getListLongCas();
+		String hinmeis = "";
+		if (listLongCas != null) {
+			hinmeis = this.getHinmeis(listLongCas);
+		}
+
+		//区分が１以上だったら、区分の後に品名を付ける。
+		String valueKubunHinmei = valueKubun;
+		if (this.kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei + "  " + hinmeis;
+		}
+
+		sdsFormat.insertSection12(valueKubunHinmei, "s12水生環境慢性");
+	}
+
+	private void insertOzone() {
+		Map<String, String> mapOzone = handOverGhsEnv.getMapOzone();
+		//section2
+		String valueKubun = mapOzone.get("kubun");
+		sdsFormat.insertSection2(valueKubun, "オゾン層有害性");
+
+		//section12
+		List<String> listOzoneCas = handOverGhsEnv.getListOzoneCas();
+		String hinmeis = "";
+		if (listOzoneCas != null) {
+			hinmeis = this.getHinmeis(listOzoneCas);
+		}
+
+		//区分が１以上だったら、区分の後に品名を付ける。
+		String valueKubunHinmei = valueKubun;
+		if (this.kubunToInt(valueKubun) > 0) {
+			valueKubunHinmei = valueKubunHinmei + "  " + hinmeis;
+		}
+
+		sdsFormat.insertSection12(valueKubunHinmei, "s12オゾン層有害性");
+	}
 
 	private String casToHinmei(String strCas) {
 
@@ -654,5 +744,82 @@ class ExcelWorkGhs {
 		}
 		hinmeis = hinmeis + ")";
 		return hinmeis;
+	}
+
+	private void insertPict() {
+
+		//同じ、handOverGhsのメソッドを呼び出すが、それぞれインスタンスが違う
+		Map<String,List<String>> mapFire = handOverGhsPhysical.getMapFire();
+		Map<String,List<String>> mapDocro = handOverGhsHealth.getMapDocro();
+		Map<String,List<String>> mapCorrosion = handOverGhsHealth.getMapCorrosion();
+		Map<String,List<String>> mapHealth = handOverGhsHealth.getMapHealth();
+		Map<String,List<String>> mapFish = handOverGhsEnv.getMapFish();
+
+		List<List<String>> lists = new ArrayList<>();
+		lists.add(mapFire.get("fire"));
+		lists.add(mapDocro.get("docro"));
+		lists.add(mapCorrosion.get("corrosion"));
+		lists.add(mapHealth.get("health"));
+		lists.add(mapFish.get("fish"));
+
+
+		List<String> listPict = new ArrayList<>();
+		//ﾄﾞｸﾛがあれば、全ての分野のexclamationは不要
+		//キーdocroのバリューListに"docro"があるか？
+		if(mapDocro.get("docro").contains("docro")) {
+			for(List<String> list : lists) {
+				for(String pict : list) {
+					if(  !pict.equals("-")           &&
+					     !pict.equals("exclamation") &&
+					     !listPict.contains(pict)
+                       ) {
+						listPict.add(pict);
+					}
+				}
+			}
+		}else{
+			for(List<String> list : lists) {
+				for(String pict : list) {
+					if(!pict.equals("-") && !listPict.contains(pict)) {
+						listPict.add(pict);
+					}
+				}
+			}
+		}
+
+		for(String pict : listPict) {
+			System.out.println(pict);
+		}
+
+		sdsFormat.insertPictogram(listPict);
+	}
+
+	private void insertSignal() {
+		String signalWord = "";
+		List<String> listSignalPhysical = handOverGhsPhysical.getListSignalPhysical();
+		List<String> listSignalHealth = handOverGhsHealth.getListSignalHealth();
+		List<String> listSignalEnv = handOverGhsEnv.getListSignalEnv();
+		List<String> signals = new ArrayList<>();
+
+		for(String signal:listSignalPhysical) {
+			signals.add(signal);
+		}
+		for(String signal:listSignalHealth) {
+			signals.add(signal);
+		}
+		for(String signal:listSignalEnv) {
+			signals.add(signal);
+		}
+
+		if(signals.contains("危険")) {
+			signalWord = "危険";
+		}else {
+			if(signals.contains("警告")) {
+				signalWord = "警告";
+			}
+		}
+
+		sdsFormat.insertSection2(signalWord, "SIGNAL_WORD");
+
 	}
 }

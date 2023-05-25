@@ -1,14 +1,19 @@
 package ghs.hazardToHealth.exposure;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import print.DataPrint;
 
 public class HandOverExposure {
 
 	private Single single;
 	private Repeat repeat;
+	private Map<String, String> mapSingle1;
+	private Map<String, String> mapSingle2;
+	private Map<String, String> mapSingle3;
+	private Map<String, String> mapRepeat1;
+	private Map<String, String> mapRepeat2;
 
 
 	public HandOverExposure(List<String[]> listFilterdGmiccs,
@@ -17,22 +22,52 @@ public class HandOverExposure {
 		single = new Single(listFilterdGmiccs, nonListRatio);
 		repeat = new Repeat(listFilterdGmiccs, nonListRatio);
 
+		mapSingle1 = this.getMapSingle1();
+		mapSingle2 = this.getMapSingle2();
+		mapSingle3 = this.getMapSingle3();
+		mapRepeat1 = this.getMapRepeat1();
+		mapRepeat2 = this.getMapRepeat2();
 	}
+
+
+	public Map<String, String> returnMapSingle1(){
+		return mapSingle1;
+	}
+	public Map<String, String> returnMapSingle2(){
+		return mapSingle2;
+	}
+	public Map<String, String> returnMapSingle3(){
+		return mapSingle3;
+	}
+	public Map<String, String> returnMapRepeat1(){
+		return mapRepeat1;
+	}
+	public Map<String, String> returnMapRepeat2(){
+		return mapRepeat2;
+	}
+
+
 
 	public Map<String,List<String[]>> getMapKubunOrganCasSingle(){
 		return single.returnMapKubunOrganCas();
 	}
 
-	public Map<String, String> getMapSingle1(){
-		return single.getMapSingle1();
+	private Map<String, String> getMapSingle1(){
+		 Map<String, String> mapSingle1 = single.getMapSingle1();
+		//return single.getMapSingle1();
+		 return mapSingle1;
 	}
 
-	public Map<String, String> getMapSingle2(){
-		return single.getMapSingle2();
+	private Map<String, String> getMapSingle2(){
+		 Map<String, String> mapSingle2 = single.getMapSingle2();
+		//return single.getMapSingle2();
+		 return mapSingle2;
 	}
 
-	public Map<String, String> getMapSingle3(){
-		return single.getMapSingle2();
+	private Map<String, String> getMapSingle3(){
+		 Map<String, String> mapSingle3 = single.getMapSingle3();
+		//return single.getMapSingle2();
+		 return mapSingle3;
 	}
 
 	public List<String> getListOrganSingle1(){
@@ -40,7 +75,10 @@ public class HandOverExposure {
 	}
 
 	public List<String> getListOrganSingle2(){
-		return single.getListOrganSingle2();
+		List<String> listOrganSingle2 = single.getListOrganSingle2();
+
+		//return single.getListOrganSingle2();
+		return listOrganSingle2;
 	}
 
 	public List<String> getListOrganSingle3(){
@@ -60,52 +98,66 @@ public class HandOverExposure {
 
 
 
-	public Map<String, String> getMapRepeat1(){
-		Map<String, String> mapRepeat1 = repeat.getMapRepeat1();
-		DataPrint print = new DataPrint();
-		print.printMapStringString(mapRepeat1);
-		return mapRepeat1;
-		//return repeat.getMapRepeat1();
+	private Map<String, String> getMapRepeat1(){
+		return repeat.getMapRepeat1();
 	}
 
-	public Map<String, String> getMapRepeat2(){
-		Map<String, String> mapRepeat2 = repeat.getMapRepeat2();
-		DataPrint print = new DataPrint();
-		print.printMapStringString(mapRepeat2);
-		return mapRepeat2;
-//		return repeat.getMapRepeat2();
+	private Map<String, String> getMapRepeat2(){
+		return repeat.getMapRepeat2();
 	}
 
 	public List<String> getListOrganRepeat1(){
-		List<String> listOrganRepeat1 = repeat.getListOrganRepeat1();
-		DataPrint print = new DataPrint();
-		print.printList(listOrganRepeat1);
-		return listOrganRepeat1;
-//		return repeat.getListOrganRepeat1();
+		return repeat.getListOrganRepeat1();
 	}
 
 	public List<String> getListOrganRepeat2(){
-		List<String> listOrganRepeat2 = repeat.getListOrganRepeat2();
-		DataPrint print = new DataPrint();
-		print.printList(listOrganRepeat2);
-		return listOrganRepeat2;
-		//return repeat.getListOrganRepeat2();
+		return repeat.getListOrganRepeat2();
 	}
 
 	public List<String> getListCasRepeat1(){
-		List<String> listCasRepeat1 = repeat.getListCasRepeat1();
-		DataPrint print = new DataPrint();
-		print.printList(listCasRepeat1);
-		return listCasRepeat1;
-		//return repeat.getListCasRepeat1();
+		return repeat.getListCasRepeat1();
 	}
 	public List<String> getListCasRepeat2(){
-		List<String> listCasRepeat2 = repeat.getListCasRepeat2();
-		DataPrint print = new DataPrint();
-		print.printList(listCasRepeat2);
-		return listCasRepeat2;
-		//return repeat.getListCasRepeat1();
+		return repeat.getListCasRepeat1();
 	}
 
 
+	public Map<String, List<String>> getMapPictExposure(){
+
+		Map<String, List<String>> mapPictExposure = new HashMap<>();
+		List<String> picts = new ArrayList<>();
+		String allPict[] = {  mapSingle1.get("pictogram"),
+						      mapSingle2.get("pictogram"),
+						      mapSingle3.get("pictogram"),
+						      mapRepeat1.get("pictogram"),
+						      mapRepeat2.get("pictogram")
+						   };
+
+		for(String pict : allPict) {
+			if((!pict.equals("-")) && (!picts.contains(pict))) {
+				picts.add(pict);
+			}
+		}
+		mapPictExposure.put("pict", picts);
+
+		return mapPictExposure;
+	}
+
+
+	public List<String> getListSignalExposure(){
+		List<String> listSignalExposure = new ArrayList<>();
+
+		String allSignal[] = {  mapSingle1.get("signalWord"),
+						        mapSingle2.get("signalWord"),
+						        mapSingle3.get("signalWord"),
+						        mapRepeat1.get("signalWord"),
+						        mapRepeat2.get("signalWord")
+						     };
+		for(String signal : allSignal) {
+			if((!signal.equals("-")) && (!listSignalExposure.contains(signal))) {
+				listSignalExposure.add(signal);
+			}
+		}
+		return listSignalExposure;
+	}
 }

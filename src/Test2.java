@@ -1,4 +1,7 @@
-import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Test2 {
 
@@ -6,11 +9,19 @@ public class Test2 {
 		/*
 
 		*/
+		Map<String, List<String>> maptest = new HashMap<>();
+		List<String> list = new ArrayList<>();
+
+		//list.add("a");
+
+		maptest.put("pict", list);
 
 
-		String mystr = "授乳に対するまたは授乳を介した影響に関する追加区分１３A";
-		String chng = Normalizer.normalize(mystr, Normalizer.Form.NFKC);
-		System.out.println(chng);
+
+
+		for(String pict : maptest.get("pict")) {
+			System.out.println(pict);
+		}
 	}
 
 }

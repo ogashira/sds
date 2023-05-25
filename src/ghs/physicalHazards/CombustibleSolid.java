@@ -34,10 +34,11 @@ class CombustibleSolid extends ABSPhysicalHazards {
 		Map<String, String> mapPhysical = new HashMap<>();
 
 		mapPhysical.put("ateMix", "0");
-		mapPhysical.put("kubun", combustibleSolid.get(index)[0]);
-		mapPhysical.put("pictogram", combustibleSolid.get(index)[1]);
-		mapPhysical.put("signalWord", combustibleSolid.get(index)[2]);
-		mapPhysical.put("hazardInfo", combustibleSolid.get(index)[3]);
+		mapPhysical.put("al", combustibleSolid.get(index)[0]);
+		mapPhysical.put("kubun", combustibleSolid.get(index)[1]);
+		mapPhysical.put("pictogram", combustibleSolid.get(index)[2]);
+		mapPhysical.put("signalWord", combustibleSolid.get(index)[3]);
+		mapPhysical.put("hazardInfo", combustibleSolid.get(index)[4]);
 
 		return mapPhysical;
 

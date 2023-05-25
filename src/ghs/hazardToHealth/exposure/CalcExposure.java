@@ -33,11 +33,12 @@ class CalcExposure {
 		mapKubunOrganCas = this.getMapKubunOrganCas();
 		listOrgan1 = this.getListOrgan("区分1");
 		listOrgan2 = this.getListOrgan("区分2");
+		//区分2が区分1に重複しないようにする 2023/5/23 仕様変更
+		this.duplicates();
 		listOrganSingle3 = this.getListOrganSingle3();
 		listCas1 = this.getListCas("区分1");
 		listCas2 = this.getListCas("区分2");
 		listCasSingle3 = this.getListCasSingle3();
-
 	}
 
 	Map<String,List<String[]>> returnMapKubunOrganCas(){
@@ -62,6 +63,17 @@ class CalcExposure {
 		return listCasSingle3;
 	}
 
+
+
+	private void duplicates() {
+		for(String organ1 : listOrgan1) {
+			if(listOrgan2.contains(organ1)) {
+				listOrgan2.remove(listOrgan2.indexOf(organ1));
+			}
+		}
+	}
+
+
 	Map<String,String> getMapExposure(String kubun, Float unknownRatio){
 		Map<String,String> mapExposure = new HashMap<>();
 		//- kubun: 区分1 or 区分2.  - 区分3はSingleで作る
@@ -72,6 +84,8 @@ class CalcExposure {
 		if(mapKubunOrganCas.get(kubun) == null) {
 			if(unknownRatio >= 0.01) {
 				mapExposure.put("kubun", "分類できない");
+				System.out.println("はいってる？");
+				System.out.println(kubun);
 			}else {
 				mapExposure.put("kubun", "区分に該当しない");
 			}
