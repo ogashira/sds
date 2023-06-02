@@ -14,7 +14,7 @@ public interface IFSdsFormat {
 
 	void insertPictogram(List<String> listPict);
 
-	void insertHazardsInfo();
+	void insertHazardInfo(List<String> listHazardInfo);
 
 	void insertSection3(String str, String item);
 

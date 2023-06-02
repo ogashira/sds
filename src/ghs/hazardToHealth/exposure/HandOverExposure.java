@@ -118,7 +118,7 @@ public class HandOverExposure {
 		return repeat.getListCasRepeat1();
 	}
 	public List<String> getListCasRepeat2(){
-		return repeat.getListCasRepeat1();
+		return repeat.getListCasRepeat2();
 	}
 
 
@@ -160,4 +160,27 @@ public class HandOverExposure {
 		}
 		return listSignalExposure;
 	}
+
+
+	/*
+	 * 単回暴露と反復暴露のhazardInfoは作らない。
+	 * ExcelWorkGhsで臓器を追加して作成するため
+	public List<String> getListHazardExposure(){
+		List<String> listHazardExposure = new ArrayList<>();
+
+		String allHazard[] = {   mapSingle1.get("hazardInfo"),
+				                 mapSingle2.get("hazardInfo"),
+				                 mapSingle3.get("hazardInfo"),
+				                 mapRepeat1.get("hazardInfo"),
+				                 mapRepeat2.get("hazardInfo")
+						   };
+		for(String hazard : allHazard) {
+			if(!hazard.equals("-") && !hazard.equals("") && hazard != null) {
+				listHazardExposure.add(hazard);
+			}
+		}
+		return listHazardExposure;
+
+	}
+	*/
 }

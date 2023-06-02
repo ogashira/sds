@@ -2,14 +2,17 @@ package excels;
 
 import java.text.Normalizer;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import csves.UpdateCsv;
 import excels.formats.IFSdsFormat;
 import ghs.HandOverGhs;
 import structures.StructInputForm;
 import structures.StructPhysicalData;
 import structures.StructSolDb;
+import structures.StructTableForLabel;
 
 class ExcelWorkGhs {
 
@@ -88,8 +91,11 @@ class ExcelWorkGhs {
 		this.insertCarcinogenic();
 		this.insertReproductiveToxicity();
 		this.insertMilk();
-		this.insertSingle();
-		this.insertRepeat();
+		this.insertSingle1();
+		this.insertSingle2();
+		this.insertSingle3();
+		this.insertRepeat1();
+		this.insertRepeat2();
 		this.insertAspiration();
 		this.insertShort();
 		this.insertLong();
@@ -97,6 +103,10 @@ class ExcelWorkGhs {
 
 		this.insertPict();
 		this.insertSignal();
+
+		//危険有害性情報insertHazardInfoは最後の最後(physicalData)の
+		//最後、成分表の後に入力して不要行を削除するので、
+		//ExcelWorkComponentのinsertComponentの後に実行する。
 
 		//sec3地域情報、sec15消防法を挿入する
 		this.insertSyoubouhou();
@@ -458,180 +468,222 @@ class ExcelWorkGhs {
 		sdsFormat.insertSection11(valueKubunHinmei, "s11生殖毒性授乳");
 	}
 
-	private void insertSingle() {
+	private void insertSingle1() {
 		List<String> listOrganSingle1 = handOverGhsHealth.getListOrganSingle1();
-		List<String> listOrganSingle2 = handOverGhsHealth.getListOrganSingle2();
-		List<String> listOrganSingle3 = handOverGhsHealth.getListOrganSingle3();
 		List<String> listCasSingle1 = handOverGhsHealth.getListCasSingle1();
-		List<String> listCasSingle2 = handOverGhsHealth.getListCasSingle2();
-		List<String> listCasSingle3 = handOverGhsHealth.getListCasSingle3();
 		Map<String, String> mapSingle1 = handOverGhsHealth.getMapSingle1();
-		Map<String, String> mapSingle2 = handOverGhsHealth.getMapSingle2();
-		Map<String, String> mapSingle3 = handOverGhsHealth.getMapSingle3();
 
 		// section2 区分1>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-		String valueKubun;
+		String organKubun;
 		if(listOrganSingle1.size()>0) {
-			valueKubun = mapSingle1.get("hazardInfo") + "(";
+			organKubun = mapSingle1.get("hazardInfo") + "(";
 			for(int i=0; i<listOrganSingle1.size() -1; i++) {
-				valueKubun = valueKubun + listOrganSingle1.get(i) + "、";
+				organKubun = organKubun + listOrganSingle1.get(i) + "、";
 			}
-			valueKubun = valueKubun
+			organKubun = organKubun
 						  + listOrganSingle1.get(listOrganSingle1.size()-1) + ")";
 		} else {
-			valueKubun = mapSingle1.get("hazardInfo");
+			organKubun = mapSingle1.get("hazardInfo");
 		}
 
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		String organKubunPlus;
 		if(this.kubunToInt(mapSingle1.get("kubun")) > 0){
-			valueKubun = "区分1" + "  " + valueKubun;
+			organKubunPlus = "区分1" + "  " + organKubun;
 		}else {
-			valueKubun = "区分1" + "  " + mapSingle1.get("kubun");
+			organKubunPlus = "区分1" + "  " + mapSingle1.get("kubun");
 		}
 
-		sdsFormat.insertSection2(valueKubun, "単回ばく露1");
+		sdsFormat.insertSection2(organKubunPlus, "単回ばく露1");
 
 		//section11 区分1
-		valueKubun = this.getHinmeis(listCasSingle1);
+		String casKubun;
+		casKubun = this.getHinmeis(listCasSingle1);
 
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		String casKubunPlus;
 		if(this.kubunToInt(mapSingle1.get("kubun")) > 0){
-			valueKubun = "区分1" + "  " + valueKubun;
+			casKubunPlus = "区分1" + "  " + casKubun;
 		}else {
-			valueKubun = "区分1" + "  " + mapSingle1.get("kubun");
+			casKubunPlus = "区分1" + "  " + mapSingle1.get("kubun");
 		}
-		sdsFormat.insertSection11(valueKubun, "s11単回ばく露1");
+		sdsFormat.insertSection11(casKubunPlus, "s11単回ばく露1");
+	}
 
-		// section2 区分2>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+	private void insertSingle2() {
+		List<String> listOrganSingle2 = handOverGhsHealth.getListOrganSingle2();
+		List<String> listCasSingle2 = handOverGhsHealth.getListCasSingle2();
+		Map<String, String> mapSingle2 = handOverGhsHealth.getMapSingle2();
+
+		// section2 区分2>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+		String organKubun;
 		if(listOrganSingle2.size()>0) {
-			valueKubun = mapSingle2.get("hazardInfo") + "(";
+			organKubun = mapSingle2.get("hazardInfo") + "(";
 			for(int i=0; i<listOrganSingle2.size() -1; i++) {
-				valueKubun = valueKubun + listOrganSingle2.get(i) + "、";
+				organKubun = organKubun + listOrganSingle2.get(i) + "、";
 			}
-			valueKubun = valueKubun
+			organKubun = organKubun
 						  + listOrganSingle2.get(listOrganSingle2.size()-1) + ")";
 		} else {
-			valueKubun = mapSingle2.get("hazardInfo");
+			organKubun = mapSingle2.get("hazardInfo");
 		}
+
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		String organKubunPlus;
 		if(this.kubunToInt(mapSingle2.get("kubun")) > 0){
-			valueKubun = "区分2" + "  " + valueKubun;
+			organKubunPlus = "区分2" + "  " + organKubun;
 		}else {
-			valueKubun = "区分2" + "  " + mapSingle2.get("kubun");
+			organKubunPlus = "区分2" + "  " + mapSingle2.get("kubun");
 		}
-		sdsFormat.insertSection2(valueKubun, "単回ばく露2");
+
+		sdsFormat.insertSection2(organKubunPlus, "単回ばく露2");
 
 		//section11 区分2
-		valueKubun = this.getHinmeis(listCasSingle2);
+		String casKubun;
+		casKubun = this.getHinmeis(listCasSingle2);
+
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		String casKubunPlus;
 		if(this.kubunToInt(mapSingle2.get("kubun")) > 0){
-			valueKubun = "区分2" + "  " + valueKubun;
+			casKubunPlus = "区分2" + "  " + casKubun;
 		}else {
-			valueKubun = "区分2" + "  " + mapSingle2.get("kubun");
+			casKubunPlus = "区分2" + "  " + mapSingle2.get("kubun");
 		}
-		sdsFormat.insertSection11(valueKubun, "s11単回ばく露2");
+		sdsFormat.insertSection11(casKubunPlus, "s11単回ばく露2");
+	}
 
+	private void insertSingle3() {
+		List<String> listOrganSingle3 = handOverGhsHealth.getListOrganSingle3();
+		List<String> listCasSingle3 = handOverGhsHealth.getListCasSingle3();
+		Map<String, String> mapSingle3 = handOverGhsHealth.getMapSingle3();
 
-		// section2 区分3>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-		valueKubun = mapSingle3.get("hazardInfo") + "(";
-		for(int i=0; i<listOrganSingle3.size() -1; i++) {
-			valueKubun = valueKubun + listOrganSingle3.get(i) + "、";
+		// section2 区分3>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+		String organKubun;
+		if(listOrganSingle3.size()>0) {
+			organKubun = mapSingle3.get("hazardInfo") + "(";
+			for(int i=0; i<listOrganSingle3.size() -1; i++) {
+				organKubun = organKubun + listOrganSingle3.get(i) + "、";
+			}
+			organKubun = organKubun
+						  + listOrganSingle3.get(listOrganSingle3.size()-1) + ")";
+		} else {
+			organKubun = mapSingle3.get("hazardInfo");
 		}
-		valueKubun = valueKubun
-				      + listOrganSingle3.get(listOrganSingle3.size()-1) + ")";
+
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		String organKubunPlus;
 		if(this.kubunToInt(mapSingle3.get("kubun")) > 0){
-			valueKubun = "区分3" + "  " + valueKubun;
+			organKubunPlus = "区分3" + "  " + organKubun;
 		}else {
-			valueKubun = "区分3" + "  " + mapSingle3.get("kubun");
+			organKubunPlus = "区分3" + "  " + mapSingle3.get("kubun");
 		}
-		sdsFormat.insertSection2(valueKubun, "単回ばく露3");
+
+		sdsFormat.insertSection2(organKubunPlus, "単回ばく露3");
 
 		//section11 区分3
-		valueKubun = this.getHinmeis(listCasSingle3);
-		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
-		if(this.kubunToInt(mapSingle3.get("kubun")) > 0){
-			valueKubun = "区分3" + "  " + valueKubun;
-		}else {
-			valueKubun = "区分3" + "  " + mapSingle3.get("kubun");
-		}
+		String casKubun;
+		casKubun = this.getHinmeis(listCasSingle3);
 
-		sdsFormat.insertSection11(valueKubun, "s11単回ばく露3");
+		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		String casKubunPlus;
+		if(this.kubunToInt(mapSingle3.get("kubun")) > 0){
+			casKubunPlus = "区分3" + "  " + casKubun;
+		}else {
+			casKubunPlus = "区分3" + "  " + mapSingle3.get("kubun");
+		}
+		sdsFormat.insertSection11(casKubunPlus, "s11単回ばく露3");
 	}
 
 
-	private void insertRepeat() {
+	private void insertRepeat1() {
 
 		List<String> listOrganRepeat1 = handOverGhsHealth.getListOrganRepeat1();
-		List<String> listOrganRepeat2 = handOverGhsHealth.getListOrganRepeat2();
 		List<String> listCasRepeat1 = handOverGhsHealth.getListCasRepeat1();
-		List<String> listCasRepeat2 = handOverGhsHealth.getListCasRepeat2();
 		Map<String, String> mapRepeat1 = handOverGhsHealth.getMapRepeat1();
-		Map<String, String> mapRepeat2 = handOverGhsHealth.getMapRepeat2();
 
 		// section2 区分1>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-		String valueKubun;
+		String organKubun;
 		if(listOrganRepeat1.size()>0) {
-			valueKubun = mapRepeat1.get("hazardInfo") + "(";
+			organKubun = mapRepeat1.get("hazardInfo") + "(";
 			for(int i=0; i<listOrganRepeat1.size() -1; i++) {
-				valueKubun = valueKubun + listOrganRepeat1.get(i) + "、";
+				organKubun = organKubun + listOrganRepeat1.get(i) + "、";
 			}
-			valueKubun = valueKubun
+			organKubun = organKubun
 						  + listOrganRepeat1.get(listOrganRepeat1.size()-1) + ")";
 		} else {
-			valueKubun = mapRepeat1.get("hazardInfo");
+			organKubun = mapRepeat1.get("hazardInfo");
 		}
 
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		String organKubunPlus;
 		if(this.kubunToInt(mapRepeat1.get("kubun")) > 0){
-			valueKubun = "区分1" + "  " + valueKubun;
+			organKubunPlus = "区分1" + "  " + organKubun;
 		}else {
-			valueKubun = "区分1" + "  " + mapRepeat1.get("kubun");
+			organKubunPlus = "区分1" + "  " + mapRepeat1.get("kubun");
 		}
 
-		sdsFormat.insertSection2(valueKubun, "反復ばく露1");
+		sdsFormat.insertSection2(organKubunPlus, "反復ばく露1");
 
 		//section11 区分1
-		valueKubun = this.getHinmeis(listCasRepeat1);
+		String casKubun;
+		casKubun = this.getHinmeis(listCasRepeat1);
 
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		String casKubunPlus;
 		if(this.kubunToInt(mapRepeat1.get("kubun")) > 0){
-			valueKubun = "区分1" + "  " + valueKubun;
+			casKubunPlus = "区分1" + "  " + casKubun;
 		}else {
-			valueKubun = "区分1" + "  " + mapRepeat1.get("kubun");
+			casKubunPlus = "区分1" + "  " + mapRepeat1.get("kubun");
 		}
-		sdsFormat.insertSection11(valueKubun, "s11反復ばく露1");
+		sdsFormat.insertSection11(casKubunPlus, "s11反復ばく露1");
+	}
 
 
-		// section2 区分2>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+	private void insertRepeat2() {
+
+		List<String> listOrganRepeat2 = handOverGhsHealth.getListOrganRepeat2();
+		List<String> listCasRepeat2 = handOverGhsHealth.getListCasRepeat2();
+		Map<String, String> mapRepeat2 = handOverGhsHealth.getMapRepeat2();
+
+		// section2 区分2>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+		String organKubun;
 		if(listOrganRepeat2.size()>0) {
-			valueKubun = mapRepeat2.get("hazardInfo") + "(";
+			organKubun = mapRepeat2.get("hazardInfo") + "(";
 			for(int i=0; i<listOrganRepeat2.size() -1; i++) {
-				valueKubun = valueKubun + listOrganRepeat2.get(i) + "、";
+				organKubun = organKubun + listOrganRepeat2.get(i) + "、";
 			}
-			valueKubun = valueKubun
+			organKubun = organKubun
 						  + listOrganRepeat2.get(listOrganRepeat2.size()-1) + ")";
 		} else {
-			valueKubun = mapRepeat2.get("hazardInfo");
+			organKubun = mapRepeat2.get("hazardInfo");
 		}
+
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		String organKubunPlus;
 		if(this.kubunToInt(mapRepeat2.get("kubun")) > 0){
-			valueKubun = "区分2" + "  " + valueKubun;
+			organKubunPlus = "区分2" + "  " + organKubun;
 		}else {
-			valueKubun = "区分2" + "  " + mapRepeat2.get("kubun");
+			organKubunPlus = "区分2" + "  " + mapRepeat2.get("kubun");
 		}
-		sdsFormat.insertSection2(valueKubun, "反復ばく露2");
+
+		sdsFormat.insertSection2(organKubunPlus, "反復ばく露2");
 
 		//section11 区分2
-		valueKubun = this.getHinmeis(listCasRepeat2);
+		String casKubun;
+		casKubun = this.getHinmeis(listCasRepeat2);
+
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
+		String casKubunPlus;
 		if(this.kubunToInt(mapRepeat2.get("kubun")) > 0){
-			valueKubun = "区分2" + "  " + valueKubun;
+			casKubunPlus = "区分2" + "  " + casKubun;
 		}else {
-			valueKubun = "区分2" + "  " + mapRepeat2.get("kubun");
+			casKubunPlus = "区分2" + "  " + mapRepeat2.get("kubun");
 		}
-		sdsFormat.insertSection11(valueKubun, "s11反復ばく露2");
+		sdsFormat.insertSection11(casKubunPlus, "s11反復ばく露2");
 	}
+
 
 	private void insertAspiration() {
 		Map<String, String> mapAspiration = handOverGhsHealth.getMapAspiration();
@@ -649,7 +701,6 @@ class ExcelWorkGhs {
 		// section2
 		String valueKubun = mapShort.get("kubun");
 		sdsFormat.insertSection2(valueKubun, "水生環境急性");
-		System.out.println(valueKubun);
 
 		//section12
 		List<String> listShortCas = handOverGhsEnv.getListShortCas();
@@ -728,21 +779,35 @@ class ExcelWorkGhs {
 
 		sdsFormat.insertSection15(syoubouhou, "syoubouhou");
 		sdsFormat.insertSection3(tiiki, "tiikiInfo");
-
 	}
+
+
+	private String getSyoubouhou() {
+		String syoubouhou = handOverGhsPhysical.getSyoubouhou();
+		return syoubouhou;
+	}
+
 
 	private String getHinmeis(List<String> listCas) {
 		String hinmeis = null;
 		String hinmei = null;
+		if(listCas.size() == 0) {
+			return "";
+		}
+
 		for (String cas : listCas) {
 			hinmei = this.casToHinmei(cas);
-			if (hinmeis == null) {
-				hinmeis = " (" + hinmei;
-			} else {
-				hinmeis = hinmeis + "、" + hinmei;
+			if(hinmei != null) {
+				if (hinmeis == null) {
+					hinmeis = " (" + hinmei;
+				} else {
+					hinmeis = hinmeis + "、" + hinmei;
+				}
 			}
 		}
-		hinmeis = hinmeis + ")";
+		if(hinmeis != null) {
+			hinmeis = hinmeis + ")";
+		}
 		return hinmeis;
 	}
 
@@ -787,12 +852,52 @@ class ExcelWorkGhs {
 			}
 		}
 
-		for(String pict : listPict) {
-			System.out.println(pict);
-		}
-
 		sdsFormat.insertPictogram(listPict);
 	}
+
+	private List<String> getListPict() {
+
+		//同じ、handOverGhsのメソッドを呼び出すが、それぞれインスタンスが違う
+		Map<String,List<String>> mapFire = handOverGhsPhysical.getMapFire();
+		Map<String,List<String>> mapDocro = handOverGhsHealth.getMapDocro();
+		Map<String,List<String>> mapCorrosion = handOverGhsHealth.getMapCorrosion();
+		Map<String,List<String>> mapHealth = handOverGhsHealth.getMapHealth();
+		Map<String,List<String>> mapFish = handOverGhsEnv.getMapFish();
+
+		List<List<String>> lists = new ArrayList<>();
+		lists.add(mapFire.get("fire"));
+		lists.add(mapDocro.get("docro"));
+		lists.add(mapCorrosion.get("corrosion"));
+		lists.add(mapHealth.get("health"));
+		lists.add(mapFish.get("fish"));
+
+
+		List<String> listPict = new ArrayList<>();
+		//ﾄﾞｸﾛがあれば、全ての分野のexclamationは不要
+		//キーdocroのバリューListに"docro"があるか？
+		if(mapDocro.get("docro").contains("docro")) {
+			for(List<String> list : lists) {
+				for(String pict : list) {
+					if(  !pict.equals("-")           &&
+					     !pict.equals("exclamation") &&
+					     !listPict.contains(pict)
+                       ) {
+						listPict.add(pict);
+					}
+				}
+			}
+		}else{
+			for(List<String> list : lists) {
+				for(String pict : list) {
+					if(!pict.equals("-") && !listPict.contains(pict)) {
+						listPict.add(pict);
+					}
+				}
+			}
+		}
+		return listPict;
+	}
+
 
 	private void insertSignal() {
 		String signalWord = "";
@@ -820,6 +925,206 @@ class ExcelWorkGhs {
 		}
 
 		sdsFormat.insertSection2(signalWord, "SIGNAL_WORD");
+
+	}
+
+	private String getOrganKubun(List<String> listOrgan,
+			                                  Map<String,String> mapExposure) {
+
+		// listOrganとmapExposure から臓器の障害(中枢神経,肝臓...)を作る
+		String organKubun;
+		if(listOrgan.size()>0) {
+			organKubun = mapExposure.get("hazardInfo") + "(";
+			for(int i=0; i<listOrgan.size() -1; i++) {
+				organKubun = organKubun + listOrgan.get(i) + "、";
+			}
+			organKubun = organKubun
+						  + listOrgan.get(listOrgan.size()-1) + ")";
+		} else {
+			organKubun = mapExposure.get("hazardInfo");
+		}
+		return organKubun;
+	}
+
+	public void insertHazardInfo() {
+		List<String> listOrganSingle1 = handOverGhsHealth.getListOrganSingle1();
+		Map<String, String> mapSingle1 = handOverGhsHealth.getMapSingle1();
+		List<String> listOrganSingle2 = handOverGhsHealth.getListOrganSingle2();
+		Map<String, String> mapSingle2 = handOverGhsHealth.getMapSingle2();
+		List<String> listOrganSingle3 = handOverGhsHealth.getListOrganSingle3();
+		Map<String, String> mapSingle3 = handOverGhsHealth.getMapSingle3();
+		List<String> listOrganRepeat1 = handOverGhsHealth.getListOrganRepeat1();
+		Map<String, String> mapRepeat1 = handOverGhsHealth.getMapRepeat1();
+		List<String> listOrganRepeat2 = handOverGhsHealth.getListOrganRepeat2();
+		Map<String, String> mapRepeat2 = handOverGhsHealth.getMapRepeat2();
+
+		String strHazardPhysical = handOverGhsPhysical.getStrHazardPhysical();
+		//listHazardHealthには単回暴露と反復暴露、誤嚥性は含まれていない
+		List<String> listHazardHealth = handOverGhsHealth.getListHazardHealth();
+		String strHazardSingle1 = this.getOrganKubun(listOrganSingle1, mapSingle1);
+		String strHazardSingle2 = this.getOrganKubun(listOrganSingle2, mapSingle2);
+		String strHazardSingle3 = this.getOrganKubun(listOrganSingle3, mapSingle3);
+		String strHazardRepeat1 = this.getOrganKubun(listOrganRepeat1, mapRepeat1);
+		String strHazardRepeat2 = this.getOrganKubun(listOrganRepeat2, mapRepeat2);
+		String strHazardAspiration = handOverGhsHealth.getStrHazardAspiration();
+		List<String> listHazardEnv = handOverGhsEnv.getListHazardEnv();
+
+		List<String> listHazardInfo = new ArrayList<>();
+
+		//まず、hazardPhysicalをaddする
+		this.addStr(listHazardInfo, strHazardPhysical);
+
+		//リストが空で無ければ、中身をaddする(中身は"-",""ではない事がわかってる)
+		this.addList(listHazardInfo, listHazardHealth);
+
+		this.addStr(listHazardInfo, strHazardSingle1);
+		this.addStr(listHazardInfo, strHazardSingle2);
+		this.addStr(listHazardInfo, strHazardSingle3);
+		this.addStr(listHazardInfo, strHazardRepeat1);
+		this.addStr(listHazardInfo, strHazardRepeat2);
+		this.addStr(listHazardInfo, strHazardAspiration);
+
+		this.addList(listHazardInfo, listHazardEnv);
+
+		sdsFormat.insertHazardInfo(listHazardInfo);
+	}
+
+	private Map<String,String> getMapHazardInfoExposure(){
+		/*
+		 * ghs_db_2のupdate用に危険有害性情報＋臓器のmapをわざわざ作る
+		 * めんどくせー
+		 */
+		List<String> listOrganSingle1 = handOverGhsHealth.getListOrganSingle1();
+		Map<String, String> mapSingle1 = handOverGhsHealth.getMapSingle1();
+		List<String> listOrganSingle2 = handOverGhsHealth.getListOrganSingle2();
+		Map<String, String> mapSingle2 = handOverGhsHealth.getMapSingle2();
+		List<String> listOrganSingle3 = handOverGhsHealth.getListOrganSingle3();
+		Map<String, String> mapSingle3 = handOverGhsHealth.getMapSingle3();
+		List<String> listOrganRepeat1 = handOverGhsHealth.getListOrganRepeat1();
+		Map<String, String> mapRepeat1 = handOverGhsHealth.getMapRepeat1();
+		List<String> listOrganRepeat2 = handOverGhsHealth.getListOrganRepeat2();
+		Map<String, String> mapRepeat2 = handOverGhsHealth.getMapRepeat2();
+
+		//臓器が無い場合は"-(-)" が返ってくる
+		String strHazardSingle1 = this.getOrganKubun(listOrganSingle1, mapSingle1);
+		String strHazardSingle2 = this.getOrganKubun(listOrganSingle2, mapSingle2);
+		String strHazardSingle3 = this.getOrganKubun(listOrganSingle3, mapSingle3);
+		String strHazardRepeat1 = this.getOrganKubun(listOrganRepeat1, mapRepeat1);
+		String strHazardRepeat2 = this.getOrganKubun(listOrganRepeat2, mapRepeat2);
+
+		Map<String, String> mapHazardInfoExposure = new HashMap<>();
+		//注意！{"organSingle1": "-(-)"}というmapが存在する
+		mapHazardInfoExposure.put("organSingle1", strHazardSingle1);
+		mapHazardInfoExposure.put("organSingle2", strHazardSingle2);
+		mapHazardInfoExposure.put("organSingle3", strHazardSingle3);
+		mapHazardInfoExposure.put("organRepeat1", strHazardRepeat1);
+		mapHazardInfoExposure.put("organRepeat2", strHazardRepeat2);
+
+		return mapHazardInfoExposure;
+	}
+
+	private List<String> addList(List<String> moto, List<String> add){
+		if(add.size() ==0 ) {
+			return moto;
+		}
+		for(String str : add) {
+			moto.add(str);
+		}
+		return moto;
+	}
+
+	private List<String> addStr(List<String> moto, String add){
+		if(add.equals("-") || add.equals("")
+				               || add == null || add.equals("-(-)")) {
+			return moto;
+		}
+		moto.add(add);
+		return moto;
+	}
+
+	void updateGhsDb() {
+		float flashPoint = 9999f;
+		float boilingPoint = 9999f;
+		for(StructPhysicalData line : listPhysicalData) {
+			if(line.item == "引火点") {
+				flashPoint = line.value;
+			}
+			if(line.item == "沸点") {
+				boilingPoint = line.value;
+			}
+		}
+
+		List<String> listPict = this.getListPict();
+		Map<String,Map<String,String>> allMap = this.getAllMap();
+
+
+		Map<String,String> mapHazardInfoExposure = this.getMapHazardInfoExposure();
+
+
+
+		UpdateCsv.updateGhsDb(inputForm, flashPoint, boilingPoint, listPict, allMap, mapHazardInfoExposure);
+
+	}
+
+	private Map<String, Map<String, String>> getAllMap() {
+	Map<String, String> mapPhysical = handOverGhsPhysical.getMapPhysical();
+	Map<String, String> mapOral = handOverGhsHealth.getMapOral();
+	Map<String, String> mapTransdermal = handOverGhsHealth.getMapTransdermal();
+	Map<String, String> mapInhalationGas = handOverGhsHealth.getMapInhalationGas();
+	Map<String, String> mapInhalationSteam = handOverGhsHealth.getMapInhalationSteam();
+	Map<String, String> mapInhalationDust = handOverGhsHealth.getMapInhalationDust();
+	Map<String, String> mapSkinIrritation = handOverGhsHealth.getMapSkinIrritation();
+	Map<String, String> mapEyeIrritation = handOverGhsHealth.getMapEyeIrritation();
+	Map<String, String> mapLiquidSensitization = handOverGhsHealth.getMapLiquidSensitization();
+	Map<String, String> mapGasSensitization = handOverGhsHealth.getMapGasSensitization();
+	Map<String, String> mapSkinSensitization = handOverGhsHealth.getMapSkinSensitization();
+	Map<String, String> mapMutagenicity = handOverGhsHealth.getMapMutagenicity();
+	Map<String, String> mapCarcinogenic = handOverGhsHealth.getMapCarcinogenic();
+	Map<String, String> mapReproductiveToxicity = handOverGhsHealth.getMapReproductiveToxicity();
+	Map<String, String> mapMilk = handOverGhsHealth.getMapMilk();
+	Map<String, String> mapSingle1 = handOverGhsHealth.getMapSingle1();
+	Map<String, String> mapSingle2 = handOverGhsHealth.getMapSingle2();
+	Map<String, String> mapSingle3 = handOverGhsHealth.getMapSingle3();
+	Map<String, String> mapRepeat1 = handOverGhsHealth.getMapRepeat1();
+	Map<String, String> mapRepeat2 = handOverGhsHealth.getMapRepeat2();
+	Map<String, String> mapAspiration = handOverGhsHealth.getMapAspiration();
+	Map<String, String> mapShort = handOverGhsEnv.getMapShort();
+	Map<String, String> mapLong = handOverGhsEnv.getMapLong();
+	Map<String, String> mapOzone = handOverGhsEnv.getMapOzone();
+
+	Map<String, Map<String,String>> allMap = new HashMap<>();
+	allMap.put("mapPhysical", mapPhysical);
+	allMap.put("mapOral", mapOral);
+	allMap.put("mapTransdermal", mapTransdermal);
+	allMap.put("mapInhalationGas", mapInhalationGas);
+	allMap.put("mapInhalationSteam", mapInhalationSteam);
+	allMap.put("mapInhalationDust", mapInhalationDust);
+	allMap.put("mapSkinIrritation", mapSkinIrritation);
+	allMap.put("mapEyeIrritation", mapEyeIrritation);
+	allMap.put("mapLiquidSensitization", mapLiquidSensitization);
+	allMap.put("mapGasSensitization", mapGasSensitization);
+	allMap.put("mapSkinSensitization", mapSkinSensitization);
+	allMap.put("mapMutagenicity", mapMutagenicity);
+	allMap.put("mapCarcinogenic", mapCarcinogenic);
+	allMap.put("mapReproductiveToxicity", mapReproductiveToxicity);
+	allMap.put("mapMilk", mapMilk);
+	allMap.put("mapSingle1", mapSingle1);
+	allMap.put("mapSingle2", mapSingle2);
+	allMap.put("mapSingle3", mapSingle3);
+	allMap.put("mapRepeat1", mapRepeat1);
+	allMap.put("mapRepeat2", mapRepeat2);
+	allMap.put("mapAspiration", mapAspiration);
+	allMap.put("mapShort", mapShort);
+	allMap.put("mapLong", mapLong);
+	allMap.put("mapOzone", mapOzone);
+
+	return allMap;
+	}
+
+
+	void updateDb(List<StructTableForLabel> tableForLabel) {
+		String syoubouhou = this.getSyoubouhou();
+		UpdateCsv.updateDb(inputForm, tableForLabel, syoubouhou);
 
 	}
 }

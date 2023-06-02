@@ -108,4 +108,21 @@ public class HandOverSensitization {
 		}
 		return listSignalSensitization;
 	}
+
+
+	public List<String> getListHazardSensitization(){
+		List<String> listHazardSensitization = new ArrayList<>();
+
+		String allHazard[] = { mapLiquidSensitization.get("hazardInfo"),
+				               mapGasSensitization.get("hazardInfo"),
+				               mapSkinSensitization.get("hazardInfo")
+						   };
+		for(String hazard : allHazard) {
+			if(!hazard.equals("-") && !hazard.equals("") && hazard != null) {
+				listHazardSensitization.add(hazard);
+			}
+		}
+		return listHazardSensitization;
+
+	}
 }

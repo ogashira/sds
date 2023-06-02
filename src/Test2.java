@@ -1,7 +1,4 @@
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import com.spire.xls.Workbook;
 
 public class Test2 {
 
@@ -9,19 +6,10 @@ public class Test2 {
 		/*
 
 		*/
-		Map<String, List<String>> maptest = new HashMap<>();
-		List<String> list = new ArrayList<>();
+		Workbook wb = new Workbook();
+		wb.loadFromFile("test.xlsx");
+		wb.saveToFile("ToPdf.pdf");
 
-		//list.add("a");
-
-		maptest.put("pict", list);
-
-
-
-
-		for(String pict : maptest.get("pict")) {
-			System.out.println(pict);
-		}
 	}
 
 }

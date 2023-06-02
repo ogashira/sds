@@ -84,8 +84,6 @@ class CalcExposure {
 		if(mapKubunOrganCas.get(kubun) == null) {
 			if(unknownRatio >= 0.01) {
 				mapExposure.put("kubun", "分類できない");
-				System.out.println("はいってる？");
-				System.out.println(kubun);
 			}else {
 				mapExposure.put("kubun", "区分に該当しない");
 			}

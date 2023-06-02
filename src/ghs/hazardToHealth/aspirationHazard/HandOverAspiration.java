@@ -53,4 +53,10 @@ public class HandOverAspiration {
 		}
 		return listSignalAspiration;
 	}
+
+
+	public String getStrHazardAspiration(){
+		return mapAspiration.get("hazardInfo");
+
+	}
 }

@@ -70,15 +70,23 @@ public class InsertExcel {
 		//単体ならinputFormの情報、単体でなければ計算する。
 		excelWorkComponent.insertUnInfo();
 
-		//GHSの情報を挿入する
+		//GHSの情報を挿入する(危険有害性情報は除く 一番最後)
 		excelWorkComponent.insertGhs();
 
 		//成分表を挿入して余分な行を削除する
 		excelWorkComponent.insertComponent();
 
+		//危険有害性情報を挿入して、余分な行を削除する
+		excelWorkComponent.insertHazardInfo();
+
 		//excelファイルに出力する。
 		excelWorkComponent.outputExcel();
 
+		//ghs_db_2を更新する
+		excelWorkComponent.updateGhsDb();
+
+		//db_2を更新する
+		excelWorkComponent.updateDb();
 
 	}
 

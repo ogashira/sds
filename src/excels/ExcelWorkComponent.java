@@ -10,6 +10,7 @@ import csves.DownLoadCsv;
 import csves.GetPath;
 import excels.formats.FormatObjFactory;
 import excels.formats.IFSdsFormat;
+import print.DataPrint;
 import structures.StructInputForm;
 import structures.StructPhysicalData;
 import structures.StructSolDb;
@@ -28,6 +29,7 @@ class ExcelWorkComponent {
 	private List<StructPhysicalData> listPhysicalData;
 	private StructUnInfo unInfo;
 	private CreateComponent createComponent;
+	private ExcelWorkGhs excelWorkGhs;
 
 	ExcelWorkComponent(StructInputForm inputForm) {
 
@@ -42,6 +44,9 @@ class ExcelWorkComponent {
 		unInfo = new StructUnInfo();
 
 		sdsFormat = FormatObjFactory.create(inputForm);
+
+		excelWorkGhs = new ExcelWorkGhs(inputForm, listStructSol,
+				resultDb, listPhysicalData, sdsFormat);
 	}
 
 
@@ -443,6 +448,10 @@ class ExcelWorkComponent {
 		//名称を表示する物質 tableForLabelのStructTableForLabel.isDisplay
 		//がtrueのものを挿入する。
 
+		DataPrint print = new DataPrint();
+		print.printTableForLabel(tableForLabel);
+
+
 		String labelDisplay = "該当なし";
 
 		for (StructTableForLabel line : tableForLabel) {
@@ -541,8 +550,6 @@ class ExcelWorkComponent {
 	}
 
 	void insertGhs() {
-		ExcelWorkGhs excelWorkGhs = new ExcelWorkGhs(inputForm, listStructSol,
-				resultDb, listPhysicalData, sdsFormat);
 		excelWorkGhs.insertGhs();
 	}
 
@@ -551,12 +558,24 @@ class ExcelWorkComponent {
 
 		//最後に成分表を挿入して不要な行を削除する。、ファイルに出力
 		sdsFormat.insertTableOfComponent(tableForNotice);
-
 	}
+
+
+	void insertHazardInfo() {
+		//最最後に危険有害性情報を挿入して、不要な行を削除する。
+		excelWorkGhs.insertHazardInfo();
+	}
+
 
 	void outputExcel() {
 		sdsFormat.outputExcel();
-
 	}
 
+	void updateGhsDb() {
+		excelWorkGhs.updateGhsDb();
+	}
+
+	void updateDb() {
+		excelWorkGhs.updateDb(tableForLabel);
+	}
 }

@@ -59,10 +59,6 @@ public class Ozone {
 		calcEnv = new CalcEnv(listOzone);
 
 		rowCol = this.getRowCol();
-		// TODO 後で消す
-		System.out.println(rowCol[0] + ", " + rowCol[1]);
-
-
 	}
 
 
