@@ -121,4 +121,23 @@ public class HandOverReproduction {
 		}
 		return listSignalReproduction;
 	}
+
+
+	public List<String> getListHazardReproduction(){
+		List<String> listHazardReproduction = new ArrayList<>();
+
+		String allHazard[] = {   mapMutagenicity.get("hazardInfo"),
+				                 mapCarcinogenic.get("hazardInfo"),
+				                 mapReproductiveToxicity.get("hazardInfo"),
+						         mapMilk.get("hazardInfo")
+						   };
+		for(String hazard : allHazard) {
+			if(!hazard.equals("-") && !hazard.equals("") && hazard != null) {
+				listHazardReproduction.add(hazard);
+			}
+		}
+
+		return listHazardReproduction;
+
+	}
 }

@@ -31,6 +31,8 @@ public class HandOverPhysical {
 	public HandOverPhysical(List<StructSolDb> resultDb) {
 
 		hazardsObj = Factory.create(resultDb);
+		mapPhysical = hazardsObj.getMapPhysical();
+
 	}
 
 	public Map<String, String> getPhysicalHazardsMap() {
@@ -62,6 +64,11 @@ public class HandOverPhysical {
 		List<String> listSignalPhysical = new ArrayList<>();
 		listSignalPhysical.add(mapPhysical.get("signalWord"));
 		return listSignalPhysical;
+	}
+
+
+	public String getStrHazardPhysical() {
+		return mapPhysical.get("hazardInfo");
 	}
 
 }

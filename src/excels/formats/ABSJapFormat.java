@@ -274,7 +274,8 @@ abstract class ABSJapFormat implements IFSdsFormat {
 	}
 
 	@Override
-	public void insertHazardsInfo() {
+	public void insertHazardInfo(List<String> listHazardInfo) {
+		insertJapFormat.insertHazardInfo(listHazardInfo);
 
 	}
 

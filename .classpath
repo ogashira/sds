@@ -28,5 +28,6 @@
 	<classpathentry kind="lib" path="jar/poi-5.0.0/auxiliary/xmlgraphics-commons-2.4.jar"/>
 	<classpathentry kind="lib" path="jar/poi-5.0.0/auxiliary/xmlsec-2.2.1.jar"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/8"/>
+	<classpathentry kind="lib" path="jar/Spire.Xls.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

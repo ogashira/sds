@@ -1,12 +1,12 @@
 package ghs;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import ghs.hazardToEnv.HandOverEnv;
 import ghs.hazardToHealth.HandOverHealth;
 import ghs.physicalHazards.HandOverPhysical;
-import print.DataPrint;
 import structures.StructSolDb;
 
 public class HandOverGhs {
@@ -59,8 +59,6 @@ public class HandOverGhs {
 		float nonListRatio = handOverHealth.getNonListRatio();
 		handOverEnv = new HandOverEnv(listFilterdGmiccs, nonListRatio);
 
-		DataPrint print = new DataPrint();
-		print.printListString(listFilterdGmiccs);
 	}
 
 
@@ -245,6 +243,65 @@ public class HandOverGhs {
 		return handOverEnv.getListOzoneCas();
 	}
 
+	//ghsDb2更新に必要な全てのmapを得る
+	public Map<String, Map<String,String>> getAllMap(){
+
+	Map<String, String> mapPhysical = this.getMapPhysical();
+	Map<String, String> mapOral = this.getMapOral();
+	Map<String, String> mapTransdermal = this.getMapTransdermal();
+	Map<String, String> mapInhalationGas = this.getMapInhalationGas();
+	Map<String, String> mapInhalationSteam = this.getMapInhalationSteam();
+	Map<String, String> mapInhalationDust = this.getMapInhalationDust();
+	Map<String, String> mapSkinIrritation = this.getMapSkinIrritation();
+	Map<String, String> mapEyeIrritation = this.getMapEyeIrritation();
+	Map<String, String> mapLiquidSensitization = this.getMapLiquidSensitization();
+	Map<String, String> mapGasSensitization = this.getMapGasSensitization();
+	Map<String, String> mapSkinSensitization = this.getMapSkinSensitization();
+	Map<String, String> mapMutagenicity = this.getMapMutagenicity();
+	Map<String, String> mapCarcinogenic = this.getMapCarcinogenic();
+	Map<String, String> mapReproductiveToxicity = this.getMapReproductiveToxicity();
+	Map<String, String> mapMilk = this.getMapMilk();
+	Map<String, String> mapSingle1 = this.getMapSingle1();
+	Map<String, String> mapSingle2 = this.getMapSingle2();
+	Map<String, String> mapSingle3 = this.getMapSingle3();
+	Map<String, String> mapRepeat1 = this.getMapRepeat1();
+	Map<String, String> mapRepeat2 = this.getMapRepeat2();
+	Map<String, String> mapAspiration = this.getMapAspiration();
+	Map<String, String> mapShort = this.getMapShort();
+	Map<String, String> mapLong = this.getMapLong();
+	Map<String, String> mapOzone = this.getMapOzone();
+
+	Map<String, Map<String,String>> allMap = new HashMap<>();
+	allMap.put("mapPhysical", mapPhysical);
+	allMap.put("mapOral", mapOral);
+	allMap.put("mapTransdermal", mapTransdermal);
+	allMap.put("mapInhalationGas", mapInhalationGas);
+	allMap.put("mapInhalationSteam", mapInhalationSteam);
+	allMap.put("mapInhalationDust", mapInhalationDust);
+	allMap.put("mapSkinIrritation", mapSkinIrritation);
+	allMap.put("mapEyeIrritation", mapEyeIrritation);
+	allMap.put("mapLiquidSensitization", mapLiquidSensitization);
+	allMap.put("mapGasSensitization", mapGasSensitization);
+	allMap.put("mapSkinSensitization", mapSkinSensitization);
+	allMap.put("mapMutagenicity", mapMutagenicity);
+	allMap.put("mapCarcinogenic", mapCarcinogenic);
+	allMap.put("mapReproductiveToxicity", mapReproductiveToxicity);
+	allMap.put("mapMilk", mapMilk);
+	allMap.put("mapSingle1", mapSingle1);
+	allMap.put("mapSingle2", mapSingle2);
+	allMap.put("mapSingle3", mapSingle3);
+	allMap.put("mapRepeat1", mapRepeat1);
+	allMap.put("mapRepeat2", mapRepeat2);
+	allMap.put("mapAspiration", mapAspiration);
+	allMap.put("mapShort", mapShort);
+	allMap.put("mapLong", mapLong);
+	allMap.put("mapOzone", mapOzone);
+
+	return allMap;
+}
+
+
+
 	//pictogram>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 	//ExcelWorkGhsから呼び出される
 	public Map<String, List<String>> getMapFire(){
@@ -280,6 +337,21 @@ public class HandOverGhs {
 		return handOverEnv.getListSignalEnv();
 	}
 	//signalWord>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+	//hazardInfo>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+	public String getStrHazardPhysical(){
+		return handOverPhysical.getStrHazardPhysical();
+	}
+	public List<String> getListHazardHealth(){
+		return handOverHealth.getListHazardHealth();
+	}
+	public String getStrHazardAspiration(){
+		return handOverHealth.getStrHazardAspiration();
+	}
+	public List<String> getListHazardEnv(){
+		return handOverEnv.getListHazardEnv();
+	}
+	//hazardInfo>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
 
 }

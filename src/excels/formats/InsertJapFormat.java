@@ -8,8 +8,10 @@ import java.io.UnsupportedEncodingException;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.commons.compress.utils.IOUtils;
 import org.apache.poi.hssf.usermodel.HSSFFooter;
 import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.ClientAnchor;
 import org.apache.poi.ss.usermodel.Header;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -17,8 +19,10 @@ import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.ss.util.CellReference;
+import org.apache.poi.util.Units;
 
 import csves.GetPath;
+import print.DataPrint;
 import structures.StructInputForm;
 import structures.StructTableForNotice;
 
@@ -34,11 +38,6 @@ class InsertJapFormat {
 	private Sheet sh;
 	private FileInputStream in;
 
-	/*
-	public InsertJapFormat(){
-	    System.out.println("引数なし");
-	}
-	*/
 
 	InsertJapFormat(StructInputForm inputForm, String sdsType) {
 		// sdsType = ippanJap, yuseiJap, bpoJap, metalJap...
@@ -108,15 +107,40 @@ class InsertJapFormat {
 		return syou;
 	}
 
-	//TODO まだ仮のメソッド
 	void insertPict(List<String> listPict) {
-		String picts = "";
-		for(String pict : listPict) {
-			picts = picts + ", " + pict;
+
+		for(int i = 0; i < listPict.size(); i++ ) {
+
+			String fileName = listPict.get(i);
+			String pictPath = GetPath.getPath(fileName);
+
+
+			try {
+				//画像を読み込む
+				in = new FileInputStream(pictPath);
+				byte[] b = IOUtils.toByteArray(in);
+				in.close();
+				int pidx = wb.addPicture(b, Workbook.PICTURE_TYPE_JPEG);
+
+				//画像表示位置を設定する
+				ClientAnchor ca = wb.getCreationHelper().createClientAnchor();
+				ca.setCol1(i * 2 + 5);    //表示位置(開始列)
+				ca.setRow1(62);           //表示位置(開始行)
+				ca.setCol2(i * 2 + 7);    //表示位置(終了列)
+				ca.setRow2(65);           //表示位置(終了行)
+
+				ca.setDx1(Units.EMU_PER_PIXEL * 5);    //余白(左)
+				ca.setDy1(Units.EMU_PER_PIXEL * 0);    //余白(上)
+				ca.setDx2(Units.EMU_PER_PIXEL * -5);   //余白(右)
+				ca.setDy2(Units.EMU_PER_PIXEL * 0);   //余白(下)
+
+				//画像を挿入する
+				sh.createDrawingPatriarch().createPicture(ca, pidx);
+			} catch(Exception ex) {
+				System.out.println("ﾋﾟｸﾄｸﾞﾗﾑ貼り付け失敗です");
+				ex.printStackTrace();
+			}
 		}
-		Row row = sh.getRow(65);
-		Cell cell = row.getCell(5);
-		cell.setCellValue(picts);
 	}
 
 	void insertTableOfComponent(
@@ -263,6 +287,96 @@ class InsertJapFormat {
 
 	}
 
+
+	void insertHazardInfo(List<String> listHazardInfo) {
+
+		//int rowMaxA = sh.getLastRowNum();
+		//int columnMax1 = sh.getLastColumnNum();
+
+		/*
+		//罫線ｽﾀｲﾙの設定
+		CellStyle styleLeft = wb.createCellStyle();
+		styleLeft.setBorderLeft(BorderStyle.THIN);
+		styleLeft.setBorderBottom(BorderStyle.THIN);
+
+		CellStyle styleBottom = wb.createCellStyle();
+		styleBottom.setBorderBottom(BorderStyle.THIN);
+
+		CellStyle styleRight = wb.createCellStyle();
+		styleRight.setBorderRight(BorderStyle.THIN);
+		styleRight.setBorderBottom(BorderStyle.THIN);
+		*/
+
+		DataPrint print = new DataPrint();
+		print.printList(listHazardInfo);
+
+		final int HAZARD_INFO_STT_ROW = 68;
+		final int HAZARD_INFO_END_ROW = 92;
+		final int MAX_COL = 84; //21列×4=84 文字入力できるバイト数
+
+		int rowCnt = HAZARD_INFO_STT_ROW - 1; //119行目
+		for (String line : listHazardInfo) {
+			Row row = sh.getRow(rowCnt); //行を作成
+			Cell cellHazard = row.getCell(5); //A列のｾﾙ作成
+			//ｾﾙに値を代入
+			cellHazard.setCellValue(line);
+
+			//行の高さを調整する
+			//行と最大ﾊﾞｲﾄ数とﾊﾞｲﾄ数をgetRowMultiに渡して、
+			//行の高さを何倍にするかを求めて、行高さを調整する。
+			//getRowMultiはinterfaces.SdsFormat.javaにdefaultﾒｿｯﾄﾞとして
+			//定義されている。
+			int hazardMulti = 0;
+			try {
+				hazardMulti = this.getRowMulti(MAX_COL,
+						line.getBytes("Shift_JIS").length);
+			} catch (UnsupportedEncodingException e) {
+				System.out.println("エンコードをサポートしてませんてば");
+			}
+
+
+			//行高さをﾃﾞﾌｫﾙﾄのmaxMulti倍にする
+			row.setHeightInPoints(hazardMulti * sh.getDefaultRowHeightInPoints());
+
+
+			rowCnt++;
+		}
+
+		//余分な行を削除する
+		/*
+		 * 行の削除のﾒｿｯﾄﾞが無い。代わりに、shiftRowsを使って、行をｼﾌﾄさせて
+		 * 削除したように見せる。
+		 * ただし、shiftRowsは行中のｾﾙがmergeされているとうまく動いてくれない。
+		 * ので、mergeを解除してからshiftRowsを行った。
+		 * getNumMergedRegionsでsheet中のmergeされているセルの総数を求める
+		 * forで回してgetMergedRegion(int)でﾏｰｼﾞｾﾙを1個1個見ていって、
+		 * 該当するｾﾙにA119, H119, J119.....が含まれていたらmergeを解除する。
+		 * はっきり言って使いづらい。めんどくせえ！ でもできた!☺
+		//listHazardInfoにデータが無かったら、最初の一行目は削除しない
+		 */
+		int delRow;
+		if(listHazardInfo.size()==0) {
+			delRow = HAZARD_INFO_STT_ROW;
+		}else {
+			delRow = HAZARD_INFO_STT_ROW + listHazardInfo.size() - 1;
+		}
+		int delLastRow = HAZARD_INFO_END_ROW - 1;
+		for (int i = delLastRow; i >= delRow; i--) {
+			//Row row = sh.getRow(delRow);
+			int size = sh.getNumMergedRegions() - 1;
+
+			for (int j = size; j >= 0; j--) {
+				CellRangeAddress range = sh.getMergedRegion(j);
+				if (range.isInRange(i, CellReference.convertColStringToIndex("F"))){
+					sh.removeMergedRegion(j);
+				}
+			}
+			sh.shiftRows(i + 1, sh.getLastRowNum(), -1);
+		}
+
+	}
+
+
 	void outputExcel() {
 		String outPath = null;
 		String hinban = inputForm.hinban;
@@ -282,7 +396,13 @@ class InsertJapFormat {
 		} catch (IOException e) {
 			System.out.println("ファイル出力失敗だってば");
 		}
+
+
+		//ToPdf.createPdf();
 	}
+
+
+
 
 	/*
 	//これは使っていない

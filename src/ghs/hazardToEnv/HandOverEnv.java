@@ -101,4 +101,19 @@ public class HandOverEnv {
 		}
 		return listSignalEnv;
 	}
+
+
+	public List<String> getListHazardEnv(){
+		List<String> listHazardEnv = new ArrayList<>();
+		String allHazard[] = {  mapShort.get("hazardInfo"),
+						        mapLong.get("hazardInfo"),
+						        mapOzone.get("hazardInfo")
+						     };
+		for(String hazard : allHazard) {
+			if(!hazard.equals("-") && !hazard.equals("") && hazard != null) {
+				listHazardEnv.add(hazard);
+			}
+		}
+		return listHazardEnv;
+	}
 }

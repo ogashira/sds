@@ -299,6 +299,9 @@ public class HandOverHealth {
 
 
 		for(List<String> list : allList) {
+			if(list.size()==0) {
+				continue;
+			}
 			for(String signal : list) {
 				if((!signal.equals("-")) && (!listSignalHealth.contains(signal))) {
 					listSignalHealth.add(signal);
@@ -309,9 +312,48 @@ public class HandOverHealth {
 	}
 
 
-	/*
-	public Map<String, List<String>> getMapHealth(){
-		return handOverToxicity.getMapHealth();
+	public List<String> getListHazardHealth() {
+		//単回暴露と反復暴露はlistに入れない。
+		//ExcelWorkGhsで臓器を追加して文を作るため
+		List<String> listHazardToxicity =
+				                handOverToxicity.getListHazardToxicity();
+		List<String> listHazardIrritation =
+				                handOverSkinEye.getListHazardIrritation();
+		List<String> listHazardSensitization =
+				       handOverSensitization.getListHazardSensitization();
+		List<String> listHazardReproduction =
+				         handOverReproduction.getListHazardReproduction();
+//		List<String> listHazardExposure =
+//				                 handOverExposure.getListHazardExposure();
+
+
+		List<String> listHazardHealth = new ArrayList<>();
+
+		List<List<String>> allList = new ArrayList<>();
+		allList.add(listHazardToxicity);
+		allList.add(listHazardIrritation);
+		allList.add(listHazardSensitization);
+		allList.add(listHazardReproduction);
+//		allList.add(listHazardExposure);
+
+
+		for(List<String> list : allList) {
+			if(list.size() == 0) {
+				continue;
+			}
+			for(String hazard : list) {
+				//"-"や""は絶対に無いから(このlistを作るときに排除ずみ)
+				listHazardHealth.add(hazard);
+			}
+		}
+
+
+
+		return listHazardHealth;
 	}
-	*/
+
+
+	public String getStrHazardAspiration() {
+		return handOverAspiration.getStrHazardAspiration();
+	}
 }

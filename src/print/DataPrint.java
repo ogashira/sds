@@ -389,7 +389,23 @@ public class DataPrint {
 				System.out.println();
 			}
 		}
+	}
 
 
+	public void printMapStringMapStringString(Map<String, Map<String, String>> allMap) {
+		System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+		System.out.println("allMap");
+		System.out.println();
+		for (Map.Entry<String, Map<String,String>> entry :
+			                                    allMap.entrySet()) {
+			String K = entry.getKey();
+			Map<String,String> VMap = entry.getValue();
+			for (Map.Entry<String,String> entry2 : VMap.entrySet() ) {
+					String K2 = entry2.getKey();
+					String V = entry2.getValue();
+					System.out.println(K + "::" + K2 + ":" + V );
+			}
+				System.out.println();
+		}
 	}
 }

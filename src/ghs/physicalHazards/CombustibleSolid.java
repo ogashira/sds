@@ -21,7 +21,7 @@ class CombustibleSolid extends ABSPhysicalHazards {
 		super();
 		//ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
 		file = GetPath.getPath("combustibleSolid");
-		encode = "shift-JIS";
+		encode = "shift-jis";
 		DownLoadCsv dlCsv = new DownLoadCsv(file, encode);
 		combustibleSolid = dlCsv.getCsvData();
 		this.resultDb = resultDb;
@@ -62,7 +62,7 @@ class CombustibleSolid extends ABSPhysicalHazards {
 			//１行目の項目は抜くのでi=1から
 
 		}
-		String physicalKubun = combustibleSolid.get(index)[0];
+		String physicalKubun = combustibleSolid.get(index)[1];
 		physicalHazardsMap.put("可燃性固体", physicalKubun);
 
 		return physicalHazardsMap;

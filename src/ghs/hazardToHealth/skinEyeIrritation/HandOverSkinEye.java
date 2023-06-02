@@ -94,4 +94,19 @@ public class HandOverSkinEye {
 		}
 		return listSignalIrritation;
 	}
+
+	public List<String> getListHazardIrritation(){
+		List<String> listHazardIrritation = new ArrayList<>();
+
+		String allHazard[] = { mapSkinIrritation.get("hazardInfo"),
+				               mapEyeIrritation.get("hazardInfo"),
+						   };
+		for(String hazard : allHazard) {
+			if(!hazard.equals("-") && !hazard.equals("") && hazard != null) {
+				listHazardIrritation.add(hazard);
+			}
+		}
+		return listHazardIrritation;
+
+	}
 }

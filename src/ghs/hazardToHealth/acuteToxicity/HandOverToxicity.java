@@ -135,4 +135,22 @@ public class HandOverToxicity {
 		}
 		return listSignalToxicity;
 	}
+
+	public List<String> getListHazardToxicity(){
+		List<String> listHazardToxicity = new ArrayList<>();
+
+		String allHazard[] = {  mapOral.get("hazardInfo"),
+						      mapTransdermal.get("hazardInfo"),
+						      mapInhalationGas.get("hazardInfo"),
+						      mapInhalationSteam.get("hazardInfo"),
+						      mapInhalationDust.get("hazardInfo")
+						   };
+		for(String hazard : allHazard) {
+			if(!hazard.equals("-") && !hazard.equals("") && hazard != null) {
+				listHazardToxicity.add(hazard);
+			}
+		}
+		return listHazardToxicity;
+
+	}
 }
