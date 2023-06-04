@@ -657,9 +657,12 @@ public class UpdateCsv {
 		}else if(syoubouhou.contains("引火性固体")) {
 			line[12] = "引火性固体";
 			line[13] = "3";
-		}else {
+		}else if(syoubouhou.contains("可燃性固体類")){
 			line[12] = "可燃性固体類";
 			line[13] = "";
+		} else {
+			line[12] ="No data";
+			line[13] ="No data";
 		}
 
 		if(inputForm.hinban.contains("-EX")) {
@@ -684,16 +687,93 @@ public class UpdateCsv {
 			line[21] = "1263";
 		}
 
-		line[22] = "作成日";
-		line[23] = "労安表示中国%";
+		//計算日>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+		Calendar cal = Calendar.getInstance();
+		SimpleDateFormat dtf = new SimpleDateFormat("yyyyMMdd");
+		String update = dtf.format(cal.getTime());
+		line[22] = update;
+
+		// 労安表示中国% >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+		line[23] = getRouan(listTableForLabel, "chn", true);
+
 		if(line[24] == null) {line[20] = "";}
 		if(line[25] == null) {line[20] = "";}
 		if(line[26] == null) {line[20] = "";}
 		if(line[27] == null) {line[20] = "";}
 		if(line[28] == null) {line[20] = "";}
-		line[29] = "労安表示% 輸出の場合は英語";
-		line[30] = "労安表示 輸出の場合は英語";
-		line[31] = "労安表示中国";
+
+		if(inputForm.hinban.contains("-EX")) {
+			line[29] = getRouan(listTableForLabel, "eng", true);
+			line[30] = getRouan(listTableForLabel, "eng", false);
+		}else {
+			line[29] = getRouan(listTableForLabel, "jap", true);
+			line[30] = getRouan(listTableForLabel, "jap", false);
+		}
+		line[31] = getRouan(listTableForLabel, "chn", false);
 	}
 
+
+
+	private static String getRouan(List<StructTableForLabel> listTableForLabel,
+			                                 String country, boolean isPercent) {
+		/*
+		 * listTableForLabelが空なら""を返す。
+		 * からでなければfor文にはいり、isDisplayがfalseだったら即continue
+		 * rouanPercentに文字列を作っていく country(chn, eng, jap)によって
+		 * label.chn, label.eng, label.componentに振り分ける
+		 */
+		String rouan = "";
+		if(listTableForLabel.size() > 0) {
+			for(StructTableForLabel label : listTableForLabel) {
+
+				if(!label.isDisplay) {
+					continue;
+				}
+				rouan = addRouan(rouan, label, country, isPercent);
+				}
+			}
+		//listTableForLabel が空の場合、isDisplayが全てfalseの場合は""が返る
+		return rouan;
+	}
+
+	private static String addRouan(String rouan, StructTableForLabel label,
+			                                 String country, Boolean isPercent) {
+		String lang = "";
+		if(country.equals("eng")) {lang = label.eng;}
+		if(country.equals("jap")) {lang = label.component;}
+		if(country.equals("chn")) {lang = label.chn;}
+
+		if(country.equals("chn") && isPercent) {
+			if(rouan.equals("")) {
+				rouan = lang + "(" + label.component + ")" + label.contentRate;
+			}else {
+				rouan = rouan + "、" + lang + "(" + label.component + ")"
+			                                                    + label.contentRate;
+			}
+		}
+		if(country.equals("chn") && !isPercent) {
+			if(rouan.equals("")) {
+				rouan = lang + "(" + label.component + ")";
+			}else {
+				rouan = rouan + "、" + lang + "(" + label.component + ")" ;
+			}
+		}
+		//countryがengまたはjapの場合は、変数 langに代入して実行する
+
+		if((country.equals("eng") || country.equals("jap")) && isPercent) {
+			if(rouan.equals("")) {
+				rouan = lang + label.contentRate;
+			}else {
+				rouan = rouan + "、" + lang + label.contentRate;
+			}
+		}
+		if((country.equals("eng") || country.equals("jap")) && !isPercent) {
+			if(rouan.equals("")) {
+				rouan = lang;
+			}else {
+				rouan = rouan + "、" + lang;
+			}
+		}
+		return rouan;
+	}
 }
