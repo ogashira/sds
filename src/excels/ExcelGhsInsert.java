@@ -8,66 +8,33 @@ import java.util.Map;
 
 import csves.UpdateCsv;
 import excels.formats.IFSdsFormat;
-import ghs.HandOverGhs;
 import structures.StructInputForm;
 import structures.StructPhysicalData;
 import structures.StructSolDb;
 import structures.StructTableForLabel;
 
-class ExcelWorkGhs {
+public class ExcelGhsInsert {
 
+	private GhsGetter ghsGetter;
 	private IFSdsFormat sdsFormat;
-	private HandOverGhs handOverGhsPhysical;
-	private HandOverGhs handOverGhsHealth;
-	private HandOverGhs handOverGhsEnv;
-	private StructInputForm inputForm;
-	private List<StructSolDb> resultDb;
 	private List<StructSolDb> listStructSol;
+	private StructInputForm inputForm;
 	private List<StructPhysicalData> listPhysicalData;
 
-	ExcelWorkGhs(StructInputForm inputForm,
+	ExcelGhsInsert(StructInputForm inputForm,
 			List<StructSolDb> listStructSol,
 			List<StructSolDb> resultDb,
 			List<StructPhysicalData> listPhysicalData,
 			IFSdsFormat sdsFormat) {
 
-		this.inputForm = inputForm;
-		this.listStructSol = listStructSol;
-		this.resultDb = resultDb;
-		this.listPhysicalData = listPhysicalData;
+		ghsGetter = new GhsGetter(inputForm,
+									    listStructSol,
+									    resultDb,
+									    listPhysicalData);
 		this.sdsFormat = sdsFormat;
-
-		float flashPoint = 9999;
-		float boilingPoint = 9999;
-		float ignitionPoint = 9999;
-
-		for (StructPhysicalData line : this.listPhysicalData) {
-			if (line.item.equals("引火点")) {
-				flashPoint = line.value;
-			}
-			if (line.item.equals("沸点")) {
-				boilingPoint = line.value;
-			}
-			if (line.item.equals("発火点")) {
-				ignitionPoint = line.value;
-			}
-		}
-
-		/*
-		 * Single, -MT- ならば、resultDbを与えて、固体をインスタンス化する
-		 * そうでなければ、flashPoint, boilingPoint を与えて液体を
-		 * インスタンス化する。
-		 */
-		if (this.inputForm.singleMixture.equals("Single") &&
-				inputForm.hinban.contains("-MT-")) {
-			handOverGhsPhysical = new HandOverGhs(this.resultDb, "physical");
-		} else {
-			handOverGhsPhysical = new HandOverGhs(flashPoint, boilingPoint, ignitionPoint);
-		}
-
-		handOverGhsHealth = new HandOverGhs(listStructSol, "health"); //overLoad
-		handOverGhsEnv = new HandOverGhs(listStructSol); //overLoad
-
+		this.listPhysicalData = listPhysicalData;
+		this.listStructSol = listStructSol;
+		this.inputForm = inputForm;
 	}
 
 	void insertGhs() {
@@ -113,24 +80,20 @@ class ExcelWorkGhs {
 	}
 
 	private void insertPhysicalHazards() {
-
-		Map<String, String> physicalHazardsMap;
-		physicalHazardsMap = handOverGhsPhysical.getPhysicalHazardsMap();
-
+		Map<String, String> physicalHazardsMap = ghsGetter.getPhysicalHazards();
 		for (Map.Entry<String, String> entry : physicalHazardsMap.entrySet()) {
 			sdsFormat.insertSection2(entry.getValue(), entry.getKey());
 		}
 	}
 
 	private void insertAcuteToxicity() {
-
 		//Section2
 
-		Map<String, String> mapOral = handOverGhsHealth.getMapOral();
-		Map<String, String> mapTransdermal = handOverGhsHealth.getMapTransdermal();
-		Map<String, String> mapInhalationGas = handOverGhsHealth.getMapInhalationGas();
-		Map<String, String> mapInhalationSteam = handOverGhsHealth.getMapInhalationSteam();
-		Map<String, String> mapInhalationDust = handOverGhsHealth.getMapInhalationDust();
+		Map<String, String> mapOral = ghsGetter.getMapOral();
+		Map<String, String> mapTransdermal = ghsGetter.getMapTransdermal();
+		Map<String, String> mapInhalationGas = ghsGetter.getMapInhalationGas();
+		Map<String, String> mapInhalationSteam = ghsGetter.getMapInhalationSteam();
+		Map<String, String> mapInhalationDust = ghsGetter.getMapInhalationDust();
 
 		sdsFormat.insertSection2(mapOral.get("kubun"), "急毒経口");
 		sdsFormat.insertSection2(mapTransdermal.get("kubun"), "急毒経皮");
@@ -207,15 +170,14 @@ class ExcelWorkGhs {
 	}
 
 	private void insertSkinIrritation() {
-
 		// section2
-		Map<String, String> mapSkinIrritation = handOverGhsHealth.getMapSkinIrritation();
+		Map<String, String> mapSkinIrritation = ghsGetter.getMapSkinIrritation();
 		sdsFormat.insertSection2(mapSkinIrritation.get("kubun"), "皮膚刺激");
 
 		// section11
 
 		//物質名を、で繋げて一つの文字にする。
-		List<String> skinCas = handOverGhsHealth.getSkinCas();
+		List<String> skinCas = ghsGetter.getSkinCas();
 		String hinmeis = this.getHinmeis(skinCas);
 
 		//区分が１以上だったら、区分の後に品名を付ける。
@@ -230,13 +192,13 @@ class ExcelWorkGhs {
 	private void insertEyeIrritation() {
 
 		// section2
-		Map<String, String> mapEyeIrritation = handOverGhsHealth.getMapEyeIrritation();
+		Map<String, String> mapEyeIrritation = ghsGetter.getMapEyeIrritation();
 		sdsFormat.insertSection2(mapEyeIrritation.get("kubun"), "眼刺激性");
 
 		// section11
 
 		//物質名を、で繋げて一つの文字にする。
-		List<String> eyeCas = handOverGhsHealth.getEyeCas();
+		List<String> eyeCas = ghsGetter.getEyeCas();
 		String hinmeis = this.getHinmeis(eyeCas);
 
 		//区分が１以上だったら、区分の後に品名を付ける。
@@ -248,18 +210,16 @@ class ExcelWorkGhs {
 		sdsFormat.insertSection11(strEyeIrritation, "s11眼刺激性");
 	}
 
-
 	private void insertLiquidSensitization() {
-
 		// section2
-		Map<String, String> mapLiquidSensitization = handOverGhsHealth.
+		Map<String, String> mapLiquidSensitization = ghsGetter.
 				                                    getMapLiquidSensitization();
 		String valueKubun = mapLiquidSensitization.get("kubun");
 		sdsFormat.insertSection2(valueKubun, "呼吸器感作固液体");
 
 		// section11
 		Map<String,List<String>> mapLiquidSensitizationCas =
-				              handOverGhsHealth .getMapLiquidSensitizationCas();
+				              ghsGetter.getMapLiquidSensitizationCas();
 		//myKeysにキーを入れる。キーは一つしかないはず。
 		List<String> myKeys = new ArrayList<>();
 		for(String myKey : mapLiquidSensitizationCas.keySet()) {
@@ -282,15 +242,16 @@ class ExcelWorkGhs {
 
 
 	private void insertGasSensitization() {
+
 		// section2
-		Map<String, String> mapGasSensitization = handOverGhsHealth.
+		Map<String, String> mapGasSensitization = ghsGetter.
 				                                    getMapGasSensitization();
 		String valueKubun = mapGasSensitization.get("kubun");
 		sdsFormat.insertSection2(valueKubun, "呼吸器感作気体");
 
 		// section11
 		Map<String,List<String>> mapGasSensitizationCas =
-				              handOverGhsHealth .getMapGasSensitizationCas();
+				              ghsGetter.getMapGasSensitizationCas();
 		//myKeysにキーを入れる。キーは一つしかないはず。
 		List<String> myKeys = new ArrayList<>();
 		for(String myKey : mapGasSensitizationCas.keySet()) {
@@ -309,20 +270,18 @@ class ExcelWorkGhs {
 		}
 
 		sdsFormat.insertSection11(valueKubunHinmei, "s11呼吸器感作気体");
-
 	}
-
 
 	private void insertSkinSensitization() {
 		// section2
-		Map<String, String> mapSkinSensitization = handOverGhsHealth.
+		Map<String, String> mapSkinSensitization = ghsGetter.
 				                                    getMapSkinSensitization();
 		String valueKubun = mapSkinSensitization.get("kubun");
 		sdsFormat.insertSection2(valueKubun, "皮膚感作性");
 
 		// section11
 		Map<String,List<String>> mapSkinSensitizationCas =
-				              handOverGhsHealth .getMapSkinSensitizationCas();
+				              ghsGetter .getMapSkinSensitizationCas();
 		//myKeysにキーを入れる。キーは一つしかないはず。
 		List<String> myKeys = new ArrayList<>();
 		for(String myKey : mapSkinSensitizationCas.keySet()) {
@@ -341,19 +300,19 @@ class ExcelWorkGhs {
 		}
 
 		sdsFormat.insertSection11(valueKubunHinmei, "s11皮膚感作性");
-	}
 
+	}
 
 	private void insertMutagenicity() {
 		// section2
-		Map<String, String> mapMutagenicity = handOverGhsHealth.
+		Map<String, String> mapMutagenicity = ghsGetter.
 				                                    getMapMutagenicity();
 		String valueKubun = mapMutagenicity.get("kubun");
 		sdsFormat.insertSection2(valueKubun, "変異原性");
 
 		// section11
 		Map<String,List<String>> mapMutagenicityCas =
-				              handOverGhsHealth .getMapMutagenicityCas();
+				              ghsGetter .getMapMutagenicityCas();
 		//myKeysにキーを入れる。キーは一つしかないはず。
 		List<String> myKeys = new ArrayList<>();
 		for(String myKey : mapMutagenicityCas.keySet()) {
@@ -376,14 +335,14 @@ class ExcelWorkGhs {
 
 	private void insertCarcinogenic() {
 		// section2
-		Map<String, String> mapCarcinogenic = handOverGhsHealth.
+		Map<String, String> mapCarcinogenic = ghsGetter.
 				                                    getMapCarcinogenic();
 		String valueKubun = mapCarcinogenic.get("kubun");
 		sdsFormat.insertSection2(valueKubun, "発がん性");
 
 		// section11
 		Map<String,List<String>> mapCarcinogenicCas =
-				              handOverGhsHealth .getMapCarcinogenicCas();
+				              ghsGetter .getMapCarcinogenicCas();
 		//myKeysにキーを入れる。キーは一つしかないはず。
 		List<String> myKeys = new ArrayList<>();
 		for(String myKey : mapCarcinogenicCas.keySet()) {
@@ -406,14 +365,14 @@ class ExcelWorkGhs {
 
 	private void insertReproductiveToxicity() {
 		// section2
-		Map<String, String> mapReproductiveToxicity = handOverGhsHealth.
+		Map<String, String> mapReproductiveToxicity = ghsGetter.
 				                                   getMapReproductiveToxicity();
 		String valueKubun = mapReproductiveToxicity.get("kubun");
 		sdsFormat.insertSection2(valueKubun, "生殖毒性");
 
 		// section11
 		Map<String,List<String>> mapReproductiveToxicityCas =
-				             handOverGhsHealth .getMapReproductiveToxicityCas();
+				             ghsGetter .getMapReproductiveToxicityCas();
 		//myKeysにキーを入れる。キーは一つしかないはず。
 		List<String> myKeys = new ArrayList<>();
 		for(String myKey : mapReproductiveToxicityCas.keySet()) {
@@ -439,13 +398,13 @@ class ExcelWorkGhs {
 		final String KUBUN = "授乳に対するまたは授乳を介した影響に関する追加区分";
 
 		// section2
-		Map<String, String> mapMilk = handOverGhsHealth. getMapMilk();
+		Map<String, String> mapMilk = ghsGetter. getMapMilk();
 		String valueKubun = mapMilk.get("kubun");
 		sdsFormat.insertSection2(valueKubun, "生殖毒性授乳");
 
 		// section11
 		Map<String,List<String>> mapMilkCas =
-				                   handOverGhsHealth .getMapMilkCas();
+				                   ghsGetter .getMapMilkCas();
 		//myKeysにキーを入れる。キーは一つしかないはず。
 		List<String> myKeys = new ArrayList<>();
 		for(String myKey : mapMilkCas.keySet()) {
@@ -469,9 +428,9 @@ class ExcelWorkGhs {
 	}
 
 	private void insertSingle1() {
-		List<String> listOrganSingle1 = handOverGhsHealth.getListOrganSingle1();
-		List<String> listCasSingle1 = handOverGhsHealth.getListCasSingle1();
-		Map<String, String> mapSingle1 = handOverGhsHealth.getMapSingle1();
+		List<String> listOrganSingle1 = ghsGetter.getListOrganSingle1();
+		List<String> listCasSingle1 = ghsGetter.getListCasSingle1();
+		Map<String, String> mapSingle1 = ghsGetter.getMapSingle1();
 
 		// section2 区分1>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 		String organKubun;
@@ -513,9 +472,9 @@ class ExcelWorkGhs {
 
 
 	private void insertSingle2() {
-		List<String> listOrganSingle2 = handOverGhsHealth.getListOrganSingle2();
-		List<String> listCasSingle2 = handOverGhsHealth.getListCasSingle2();
-		Map<String, String> mapSingle2 = handOverGhsHealth.getMapSingle2();
+		List<String> listOrganSingle2 = ghsGetter.getListOrganSingle2();
+		List<String> listCasSingle2 = ghsGetter.getListCasSingle2();
+		Map<String, String> mapSingle2 = ghsGetter.getMapSingle2();
 
 		// section2 区分2>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 		String organKubun;
@@ -555,9 +514,9 @@ class ExcelWorkGhs {
 	}
 
 	private void insertSingle3() {
-		List<String> listOrganSingle3 = handOverGhsHealth.getListOrganSingle3();
-		List<String> listCasSingle3 = handOverGhsHealth.getListCasSingle3();
-		Map<String, String> mapSingle3 = handOverGhsHealth.getMapSingle3();
+		List<String> listOrganSingle3 = ghsGetter.getListOrganSingle3();
+		List<String> listCasSingle3 = ghsGetter.getListCasSingle3();
+		Map<String, String> mapSingle3 = ghsGetter.getMapSingle3();
 
 		// section2 区分3>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 		String organKubun;
@@ -599,9 +558,9 @@ class ExcelWorkGhs {
 
 	private void insertRepeat1() {
 
-		List<String> listOrganRepeat1 = handOverGhsHealth.getListOrganRepeat1();
-		List<String> listCasRepeat1 = handOverGhsHealth.getListCasRepeat1();
-		Map<String, String> mapRepeat1 = handOverGhsHealth.getMapRepeat1();
+		List<String> listOrganRepeat1 = ghsGetter.getListOrganRepeat1();
+		List<String> listCasRepeat1 = ghsGetter.getListCasRepeat1();
+		Map<String, String> mapRepeat1 = ghsGetter.getMapRepeat1();
 
 		// section2 区分1>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 		String organKubun;
@@ -643,9 +602,9 @@ class ExcelWorkGhs {
 
 	private void insertRepeat2() {
 
-		List<String> listOrganRepeat2 = handOverGhsHealth.getListOrganRepeat2();
-		List<String> listCasRepeat2 = handOverGhsHealth.getListCasRepeat2();
-		Map<String, String> mapRepeat2 = handOverGhsHealth.getMapRepeat2();
+		List<String> listOrganRepeat2 = ghsGetter.getListOrganRepeat2();
+		List<String> listCasRepeat2 = ghsGetter.getListCasRepeat2();
+		Map<String, String> mapRepeat2 = ghsGetter.getMapRepeat2();
 
 		// section2 区分2>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 		String organKubun;
@@ -686,7 +645,7 @@ class ExcelWorkGhs {
 
 
 	private void insertAspiration() {
-		Map<String, String> mapAspiration = handOverGhsHealth.getMapAspiration();
+		Map<String, String> mapAspiration = ghsGetter.getMapAspiration();
 		// section2
 		String valueKubun = mapAspiration.get("kubun");
 
@@ -697,13 +656,13 @@ class ExcelWorkGhs {
 	}
 
 	private void insertShort() {
-		Map<String, String> mapShort = handOverGhsEnv.getMapShort();
+		Map<String, String> mapShort = ghsGetter.getMapShort();
 		// section2
 		String valueKubun = mapShort.get("kubun");
 		sdsFormat.insertSection2(valueKubun, "水生環境急性");
 
 		//section12
-		List<String> listShortCas = handOverGhsEnv.getListShortCas();
+		List<String> listShortCas = ghsGetter.getListShortCas();
 		String hinmeis = "";
 		if (listShortCas != null) {
 			hinmeis = this.getHinmeis(listShortCas);
@@ -719,13 +678,13 @@ class ExcelWorkGhs {
 	}
 
 	private void insertLong() {
-		Map<String, String> mapLong = handOverGhsEnv.getMapLong();
+		Map<String, String> mapLong = ghsGetter.getMapLong();
 		// section2
 		String valueKubun = mapLong.get("kubun");
 		sdsFormat.insertSection2(valueKubun, "水生環境慢性");
 
 		//section12
-		List<String> listLongCas = handOverGhsEnv.getListLongCas();
+		List<String> listLongCas = ghsGetter.getListLongCas();
 		String hinmeis = "";
 		if (listLongCas != null) {
 			hinmeis = this.getHinmeis(listLongCas);
@@ -741,13 +700,13 @@ class ExcelWorkGhs {
 	}
 
 	private void insertOzone() {
-		Map<String, String> mapOzone = handOverGhsEnv.getMapOzone();
+		Map<String, String> mapOzone = ghsGetter.getMapOzone();
 		//section2
 		String valueKubun = mapOzone.get("kubun");
 		sdsFormat.insertSection2(valueKubun, "オゾン層有害性");
 
 		//section12
-		List<String> listOzoneCas = handOverGhsEnv.getListOzoneCas();
+		List<String> listOzoneCas = ghsGetter.getListOzoneCas();
 		String hinmeis = "";
 		if (listOzoneCas != null) {
 			hinmeis = this.getHinmeis(listOzoneCas);
@@ -762,148 +721,17 @@ class ExcelWorkGhs {
 		sdsFormat.insertSection12(valueKubunHinmei, "s12オゾン層有害性");
 	}
 
-	private String casToHinmei(String strCas) {
-
-		String hinmei = null;
-		for (StructSolDb line : listStructSol) {
-			if (line.casNo.equals(strCas)) {
-				return line.hinmei;
-			}
-		}
-		return hinmei;
-	}
-
-	private void insertSyoubouhou() {
-		String syoubouhou = handOverGhsPhysical.getSyoubouhou();
-		String tiiki = "消防法" + "  " + syoubouhou;
-
-		sdsFormat.insertSection15(syoubouhou, "syoubouhou");
-		sdsFormat.insertSection3(tiiki, "tiikiInfo");
-	}
-
-
-	private String getSyoubouhou() {
-		String syoubouhou = handOverGhsPhysical.getSyoubouhou();
-		return syoubouhou;
-	}
-
-
-	private String getHinmeis(List<String> listCas) {
-		String hinmeis = null;
-		String hinmei = null;
-		if(listCas.size() == 0) {
-			return "";
-		}
-
-		for (String cas : listCas) {
-			hinmei = this.casToHinmei(cas);
-			if(hinmei != null) {
-				if (hinmeis == null) {
-					hinmeis = " (" + hinmei;
-				} else {
-					hinmeis = hinmeis + "、" + hinmei;
-				}
-			}
-		}
-		if(hinmeis != null) {
-			hinmeis = hinmeis + ")";
-		}
-		return hinmeis;
-	}
-
 	private void insertPict() {
-
-		//同じ、handOverGhsのメソッドを呼び出すが、それぞれインスタンスが違う
-		Map<String,List<String>> mapFire = handOverGhsPhysical.getMapFire();
-		Map<String,List<String>> mapDocro = handOverGhsHealth.getMapDocro();
-		Map<String,List<String>> mapCorrosion = handOverGhsHealth.getMapCorrosion();
-		Map<String,List<String>> mapHealth = handOverGhsHealth.getMapHealth();
-		Map<String,List<String>> mapFish = handOverGhsEnv.getMapFish();
-
-		List<List<String>> lists = new ArrayList<>();
-		lists.add(mapFire.get("fire"));
-		lists.add(mapDocro.get("docro"));
-		lists.add(mapCorrosion.get("corrosion"));
-		lists.add(mapHealth.get("health"));
-		lists.add(mapFish.get("fish"));
-
-
-		List<String> listPict = new ArrayList<>();
-		//ﾄﾞｸﾛがあれば、全ての分野のexclamationは不要
-		//キーdocroのバリューListに"docro"があるか？
-		if(mapDocro.get("docro").contains("docro")) {
-			for(List<String> list : lists) {
-				for(String pict : list) {
-					if(  !pict.equals("-")           &&
-					     !pict.equals("exclamation") &&
-					     !listPict.contains(pict)
-                       ) {
-						listPict.add(pict);
-					}
-				}
-			}
-		}else{
-			for(List<String> list : lists) {
-				for(String pict : list) {
-					if(!pict.equals("-") && !listPict.contains(pict)) {
-						listPict.add(pict);
-					}
-				}
-			}
-		}
-
+		List<String> listPict = ghsGetter.getListPict();
 		sdsFormat.insertPictogram(listPict);
-	}
-
-	private List<String> getListPict() {
-
-		//同じ、handOverGhsのメソッドを呼び出すが、それぞれインスタンスが違う
-		Map<String,List<String>> mapFire = handOverGhsPhysical.getMapFire();
-		Map<String,List<String>> mapDocro = handOverGhsHealth.getMapDocro();
-		Map<String,List<String>> mapCorrosion = handOverGhsHealth.getMapCorrosion();
-		Map<String,List<String>> mapHealth = handOverGhsHealth.getMapHealth();
-		Map<String,List<String>> mapFish = handOverGhsEnv.getMapFish();
-
-		List<List<String>> lists = new ArrayList<>();
-		lists.add(mapFire.get("fire"));
-		lists.add(mapDocro.get("docro"));
-		lists.add(mapCorrosion.get("corrosion"));
-		lists.add(mapHealth.get("health"));
-		lists.add(mapFish.get("fish"));
-
-
-		List<String> listPict = new ArrayList<>();
-		//ﾄﾞｸﾛがあれば、全ての分野のexclamationは不要
-		//キーdocroのバリューListに"docro"があるか？
-		if(mapDocro.get("docro").contains("docro")) {
-			for(List<String> list : lists) {
-				for(String pict : list) {
-					if(  !pict.equals("-")           &&
-					     !pict.equals("exclamation") &&
-					     !listPict.contains(pict)
-                       ) {
-						listPict.add(pict);
-					}
-				}
-			}
-		}else{
-			for(List<String> list : lists) {
-				for(String pict : list) {
-					if(!pict.equals("-") && !listPict.contains(pict)) {
-						listPict.add(pict);
-					}
-				}
-			}
-		}
-		return listPict;
 	}
 
 
 	private void insertSignal() {
 		String signalWord = "";
-		List<String> listSignalPhysical = handOverGhsPhysical.getListSignalPhysical();
-		List<String> listSignalHealth = handOverGhsHealth.getListSignalHealth();
-		List<String> listSignalEnv = handOverGhsEnv.getListSignalEnv();
+		List<String> listSignalPhysical = ghsGetter.getListSignalPhysical();
+		List<String> listSignalHealth = ghsGetter.getListSignalHealth();
+		List<String> listSignalEnv = ghsGetter.getListSignalEnv();
 		List<String> signals = new ArrayList<>();
 
 		for(String signal:listSignalPhysical) {
@@ -928,46 +756,42 @@ class ExcelWorkGhs {
 
 	}
 
-	private String getOrganKubun(List<String> listOrgan,
-			                                  Map<String,String> mapExposure) {
+		//危険有害性情報insertHazardInfoは最後の最後(physicalData)の
+		//最後、成分表の後に入力して不要行を削除するので、
+		//ExcelWorkComponentのinsertComponentの後に実行する。
 
-		// listOrganとmapExposure から臓器の障害(中枢神経,肝臓...)を作る
-		String organKubun;
-		if(listOrgan.size()>0) {
-			organKubun = mapExposure.get("hazardInfo") + "(";
-			for(int i=0; i<listOrgan.size() -1; i++) {
-				organKubun = organKubun + listOrgan.get(i) + "、";
-			}
-			organKubun = organKubun
-						  + listOrgan.get(listOrgan.size()-1) + ")";
-		} else {
-			organKubun = mapExposure.get("hazardInfo");
-		}
-		return organKubun;
+		//sec3地域情報、sec15消防法を挿入する
+	private void insertSyoubouhou() {
+		String syoubouhou = ghsGetter.getSyoubouhou();
+		String tiiki = "消防法" + "  " + syoubouhou;
+
+		sdsFormat.insertSection15(syoubouhou, "syoubouhou");
+		sdsFormat.insertSection3(tiiki, "tiikiInfo");
 	}
 
-	public void insertHazardInfo() {
-		List<String> listOrganSingle1 = handOverGhsHealth.getListOrganSingle1();
-		Map<String, String> mapSingle1 = handOverGhsHealth.getMapSingle1();
-		List<String> listOrganSingle2 = handOverGhsHealth.getListOrganSingle2();
-		Map<String, String> mapSingle2 = handOverGhsHealth.getMapSingle2();
-		List<String> listOrganSingle3 = handOverGhsHealth.getListOrganSingle3();
-		Map<String, String> mapSingle3 = handOverGhsHealth.getMapSingle3();
-		List<String> listOrganRepeat1 = handOverGhsHealth.getListOrganRepeat1();
-		Map<String, String> mapRepeat1 = handOverGhsHealth.getMapRepeat1();
-		List<String> listOrganRepeat2 = handOverGhsHealth.getListOrganRepeat2();
-		Map<String, String> mapRepeat2 = handOverGhsHealth.getMapRepeat2();
 
-		String strHazardPhysical = handOverGhsPhysical.getStrHazardPhysical();
+	void insertHazardInfo() {
+		List<String> listOrganSingle1 = ghsGetter.getListOrganSingle1();
+		Map<String, String> mapSingle1 = ghsGetter.getMapSingle1();
+		List<String> listOrganSingle2 = ghsGetter.getListOrganSingle2();
+		Map<String, String> mapSingle2 = ghsGetter.getMapSingle2();
+		List<String> listOrganSingle3 = ghsGetter.getListOrganSingle3();
+		Map<String, String> mapSingle3 = ghsGetter.getMapSingle3();
+		List<String> listOrganRepeat1 = ghsGetter.getListOrganRepeat1();
+		Map<String, String> mapRepeat1 = ghsGetter.getMapRepeat1();
+		List<String> listOrganRepeat2 = ghsGetter.getListOrganRepeat2();
+		Map<String, String> mapRepeat2 = ghsGetter.getMapRepeat2();
+
+		String strHazardPhysical = ghsGetter.getStrHazardPhysical();
 		//listHazardHealthには単回暴露と反復暴露、誤嚥性は含まれていない
-		List<String> listHazardHealth = handOverGhsHealth.getListHazardHealth();
+		List<String> listHazardHealth = ghsGetter.getListHazardHealth();
 		String strHazardSingle1 = this.getOrganKubun(listOrganSingle1, mapSingle1);
 		String strHazardSingle2 = this.getOrganKubun(listOrganSingle2, mapSingle2);
 		String strHazardSingle3 = this.getOrganKubun(listOrganSingle3, mapSingle3);
 		String strHazardRepeat1 = this.getOrganKubun(listOrganRepeat1, mapRepeat1);
 		String strHazardRepeat2 = this.getOrganKubun(listOrganRepeat2, mapRepeat2);
-		String strHazardAspiration = handOverGhsHealth.getStrHazardAspiration();
-		List<String> listHazardEnv = handOverGhsEnv.getListHazardEnv();
+		String strHazardAspiration = ghsGetter.getStrHazardAspiration();
+		List<String> listHazardEnv = ghsGetter.getListHazardEnv();
 
 		List<String> listHazardInfo = new ArrayList<>();
 
@@ -987,40 +811,66 @@ class ExcelWorkGhs {
 		this.addList(listHazardInfo, listHazardEnv);
 
 		sdsFormat.insertHazardInfo(listHazardInfo);
+
 	}
 
-	private Map<String,String> getMapHazardInfoExposure(){
-		/*
-		 * ghs_db_2のupdate用に危険有害性情報＋臓器のmapをわざわざ作る
-		 * めんどくせー
-		 */
-		List<String> listOrganSingle1 = handOverGhsHealth.getListOrganSingle1();
-		Map<String, String> mapSingle1 = handOverGhsHealth.getMapSingle1();
-		List<String> listOrganSingle2 = handOverGhsHealth.getListOrganSingle2();
-		Map<String, String> mapSingle2 = handOverGhsHealth.getMapSingle2();
-		List<String> listOrganSingle3 = handOverGhsHealth.getListOrganSingle3();
-		Map<String, String> mapSingle3 = handOverGhsHealth.getMapSingle3();
-		List<String> listOrganRepeat1 = handOverGhsHealth.getListOrganRepeat1();
-		Map<String, String> mapRepeat1 = handOverGhsHealth.getMapRepeat1();
-		List<String> listOrganRepeat2 = handOverGhsHealth.getListOrganRepeat2();
-		Map<String, String> mapRepeat2 = handOverGhsHealth.getMapRepeat2();
+	void updateGhsDb() {
+		float flashPoint = 9999f;
+		float boilingPoint = 9999f;
+		for(StructPhysicalData line : listPhysicalData) {
+			if(line.item == "引火点") {
+				flashPoint = line.value;
+			}
+			if(line.item == "沸点") {
+				boilingPoint = line.value;
+			}
+		}
 
-		//臓器が無い場合は"-(-)" が返ってくる
-		String strHazardSingle1 = this.getOrganKubun(listOrganSingle1, mapSingle1);
-		String strHazardSingle2 = this.getOrganKubun(listOrganSingle2, mapSingle2);
-		String strHazardSingle3 = this.getOrganKubun(listOrganSingle3, mapSingle3);
-		String strHazardRepeat1 = this.getOrganKubun(listOrganRepeat1, mapRepeat1);
-		String strHazardRepeat2 = this.getOrganKubun(listOrganRepeat2, mapRepeat2);
+		List<String> listPict = ghsGetter.getListPict();
+		Map<String,Map<String,String>> allMap = this.getAllMap();
 
-		Map<String, String> mapHazardInfoExposure = new HashMap<>();
-		//注意！{"organSingle1": "-(-)"}というmapが存在する
-		mapHazardInfoExposure.put("organSingle1", strHazardSingle1);
-		mapHazardInfoExposure.put("organSingle2", strHazardSingle2);
-		mapHazardInfoExposure.put("organSingle3", strHazardSingle3);
-		mapHazardInfoExposure.put("organRepeat1", strHazardRepeat1);
-		mapHazardInfoExposure.put("organRepeat2", strHazardRepeat2);
+		Map<String,String> mapHazardInfoExposure = this.getMapHazardInfoExposure();
 
-		return mapHazardInfoExposure;
+		UpdateCsv.updateGhsDb(inputForm, flashPoint, boilingPoint, listPict, allMap, mapHazardInfoExposure);
+	}
+
+	void updateDb(List<StructTableForLabel> tableForLabel) {
+		String syoubouhou = ghsGetter.getSyoubouhou();
+		UpdateCsv.updateDb(inputForm, tableForLabel, syoubouhou);
+	}
+
+	private String getHinmeis(List<String> listCas) {
+		String hinmeis = null;
+		String hinmei = null;
+		if(listCas.size() == 0) {
+			return "";
+		}
+
+		for (String cas : listCas) {
+			hinmei = this.casToHinmei(cas);
+			if(hinmei != null) {
+				if (hinmeis == null) {
+					hinmeis = " (" + hinmei;
+				} else {
+					hinmeis = hinmeis + "、" + hinmei;
+				}
+			}
+		}
+		if(hinmeis != null) {
+			hinmeis = hinmeis + ")";
+		}
+		return hinmeis;
+	}
+
+	private String casToHinmei(String strCas) {
+
+		String hinmei = null;
+		for (StructSolDb line : listStructSol) {
+			if (line.casNo.equals(strCas)) {
+				return line.hinmei;
+			}
+		}
+		return hinmei;
 	}
 
 	private List<String> addList(List<String> moto, List<String> add){
@@ -1042,89 +892,112 @@ class ExcelWorkGhs {
 		return moto;
 	}
 
-	void updateGhsDb() {
-		float flashPoint = 9999f;
-		float boilingPoint = 9999f;
-		for(StructPhysicalData line : listPhysicalData) {
-			if(line.item == "引火点") {
-				flashPoint = line.value;
+
+	private String getOrganKubun(List<String> listOrgan,
+			                                  Map<String,String> mapExposure) {
+
+		// listOrganとmapExposure から臓器の障害(中枢神経,肝臓...)を作る
+		String organKubun;
+		if(listOrgan.size()>0) {
+			organKubun = mapExposure.get("hazardInfo") + "(";
+			for(int i=0; i<listOrgan.size() -1; i++) {
+				organKubun = organKubun + listOrgan.get(i) + "、";
 			}
-			if(line.item == "沸点") {
-				boilingPoint = line.value;
-			}
+			organKubun = organKubun
+						  + listOrgan.get(listOrgan.size()-1) + ")";
+		} else {
+			organKubun = mapExposure.get("hazardInfo");
 		}
-
-		List<String> listPict = this.getListPict();
-		Map<String,Map<String,String>> allMap = this.getAllMap();
-
-
-		Map<String,String> mapHazardInfoExposure = this.getMapHazardInfoExposure();
-
-
-
-		UpdateCsv.updateGhsDb(inputForm, flashPoint, boilingPoint, listPict, allMap, mapHazardInfoExposure);
-
+		return organKubun;
 	}
+
+	private Map<String,String> getMapHazardInfoExposure(){
+		/*
+		 * ghs_db_2のupdate用に危険有害性情報＋臓器のmapをわざわざ作る
+		 * めんどくせー
+		 */
+		List<String> listOrganSingle1 = ghsGetter.getListOrganSingle1();
+		Map<String, String> mapSingle1 = ghsGetter.getMapSingle1();
+		List<String> listOrganSingle2 = ghsGetter.getListOrganSingle2();
+		Map<String, String> mapSingle2 = ghsGetter.getMapSingle2();
+		List<String> listOrganSingle3 = ghsGetter.getListOrganSingle3();
+		Map<String, String> mapSingle3 = ghsGetter.getMapSingle3();
+		List<String> listOrganRepeat1 = ghsGetter.getListOrganRepeat1();
+		Map<String, String> mapRepeat1 = ghsGetter.getMapRepeat1();
+		List<String> listOrganRepeat2 = ghsGetter.getListOrganRepeat2();
+		Map<String, String> mapRepeat2 = ghsGetter.getMapRepeat2();
+
+		//臓器が無い場合は"-(-)" が返ってくる
+		String strHazardSingle1 = this.getOrganKubun(listOrganSingle1, mapSingle1);
+		String strHazardSingle2 = this.getOrganKubun(listOrganSingle2, mapSingle2);
+		String strHazardSingle3 = this.getOrganKubun(listOrganSingle3, mapSingle3);
+		String strHazardRepeat1 = this.getOrganKubun(listOrganRepeat1, mapRepeat1);
+		String strHazardRepeat2 = this.getOrganKubun(listOrganRepeat2, mapRepeat2);
+
+		Map<String, String> mapHazardInfoExposure = new HashMap<>();
+		//注意！{"organSingle1": "-(-)"}というmapが存在する
+		mapHazardInfoExposure.put("organSingle1", strHazardSingle1);
+		mapHazardInfoExposure.put("organSingle2", strHazardSingle2);
+		mapHazardInfoExposure.put("organSingle3", strHazardSingle3);
+		mapHazardInfoExposure.put("organRepeat1", strHazardRepeat1);
+		mapHazardInfoExposure.put("organRepeat2", strHazardRepeat2);
+
+		return mapHazardInfoExposure;
+	}
+
 
 	private Map<String, Map<String, String>> getAllMap() {
-	Map<String, String> mapPhysical = handOverGhsPhysical.getMapPhysical();
-	Map<String, String> mapOral = handOverGhsHealth.getMapOral();
-	Map<String, String> mapTransdermal = handOverGhsHealth.getMapTransdermal();
-	Map<String, String> mapInhalationGas = handOverGhsHealth.getMapInhalationGas();
-	Map<String, String> mapInhalationSteam = handOverGhsHealth.getMapInhalationSteam();
-	Map<String, String> mapInhalationDust = handOverGhsHealth.getMapInhalationDust();
-	Map<String, String> mapSkinIrritation = handOverGhsHealth.getMapSkinIrritation();
-	Map<String, String> mapEyeIrritation = handOverGhsHealth.getMapEyeIrritation();
-	Map<String, String> mapLiquidSensitization = handOverGhsHealth.getMapLiquidSensitization();
-	Map<String, String> mapGasSensitization = handOverGhsHealth.getMapGasSensitization();
-	Map<String, String> mapSkinSensitization = handOverGhsHealth.getMapSkinSensitization();
-	Map<String, String> mapMutagenicity = handOverGhsHealth.getMapMutagenicity();
-	Map<String, String> mapCarcinogenic = handOverGhsHealth.getMapCarcinogenic();
-	Map<String, String> mapReproductiveToxicity = handOverGhsHealth.getMapReproductiveToxicity();
-	Map<String, String> mapMilk = handOverGhsHealth.getMapMilk();
-	Map<String, String> mapSingle1 = handOverGhsHealth.getMapSingle1();
-	Map<String, String> mapSingle2 = handOverGhsHealth.getMapSingle2();
-	Map<String, String> mapSingle3 = handOverGhsHealth.getMapSingle3();
-	Map<String, String> mapRepeat1 = handOverGhsHealth.getMapRepeat1();
-	Map<String, String> mapRepeat2 = handOverGhsHealth.getMapRepeat2();
-	Map<String, String> mapAspiration = handOverGhsHealth.getMapAspiration();
-	Map<String, String> mapShort = handOverGhsEnv.getMapShort();
-	Map<String, String> mapLong = handOverGhsEnv.getMapLong();
-	Map<String, String> mapOzone = handOverGhsEnv.getMapOzone();
+		Map<String, String> mapPhysical = ghsGetter.getMapPhysical();
+		Map<String, String> mapOral = ghsGetter.getMapOral();
+		Map<String, String> mapTransdermal = ghsGetter.getMapTransdermal();
+		Map<String, String> mapInhalationGas = ghsGetter.getMapInhalationGas();
+		Map<String, String> mapInhalationSteam = ghsGetter.getMapInhalationSteam();
+		Map<String, String> mapInhalationDust = ghsGetter.getMapInhalationDust();
+		Map<String, String> mapSkinIrritation = ghsGetter.getMapSkinIrritation();
+		Map<String, String> mapEyeIrritation = ghsGetter.getMapEyeIrritation();
+		Map<String, String> mapLiquidSensitization = ghsGetter.getMapLiquidSensitization();
+		Map<String, String> mapGasSensitization = ghsGetter.getMapGasSensitization();
+		Map<String, String> mapSkinSensitization = ghsGetter.getMapSkinSensitization();
+		Map<String, String> mapMutagenicity = ghsGetter.getMapMutagenicity();
+		Map<String, String> mapCarcinogenic = ghsGetter.getMapCarcinogenic();
+		Map<String, String> mapReproductiveToxicity = ghsGetter.getMapReproductiveToxicity();
+		Map<String, String> mapMilk = ghsGetter.getMapMilk();
+		Map<String, String> mapSingle1 = ghsGetter.getMapSingle1();
+		Map<String, String> mapSingle2 = ghsGetter.getMapSingle2();
+		Map<String, String> mapSingle3 = ghsGetter.getMapSingle3();
+		Map<String, String> mapRepeat1 = ghsGetter.getMapRepeat1();
+		Map<String, String> mapRepeat2 = ghsGetter.getMapRepeat2();
+		Map<String, String> mapAspiration = ghsGetter.getMapAspiration();
+		Map<String, String> mapShort = ghsGetter.getMapShort();
+		Map<String, String> mapLong = ghsGetter.getMapLong();
+		Map<String, String> mapOzone = ghsGetter.getMapOzone();
 
-	Map<String, Map<String,String>> allMap = new HashMap<>();
-	allMap.put("mapPhysical", mapPhysical);
-	allMap.put("mapOral", mapOral);
-	allMap.put("mapTransdermal", mapTransdermal);
-	allMap.put("mapInhalationGas", mapInhalationGas);
-	allMap.put("mapInhalationSteam", mapInhalationSteam);
-	allMap.put("mapInhalationDust", mapInhalationDust);
-	allMap.put("mapSkinIrritation", mapSkinIrritation);
-	allMap.put("mapEyeIrritation", mapEyeIrritation);
-	allMap.put("mapLiquidSensitization", mapLiquidSensitization);
-	allMap.put("mapGasSensitization", mapGasSensitization);
-	allMap.put("mapSkinSensitization", mapSkinSensitization);
-	allMap.put("mapMutagenicity", mapMutagenicity);
-	allMap.put("mapCarcinogenic", mapCarcinogenic);
-	allMap.put("mapReproductiveToxicity", mapReproductiveToxicity);
-	allMap.put("mapMilk", mapMilk);
-	allMap.put("mapSingle1", mapSingle1);
-	allMap.put("mapSingle2", mapSingle2);
-	allMap.put("mapSingle3", mapSingle3);
-	allMap.put("mapRepeat1", mapRepeat1);
-	allMap.put("mapRepeat2", mapRepeat2);
-	allMap.put("mapAspiration", mapAspiration);
-	allMap.put("mapShort", mapShort);
-	allMap.put("mapLong", mapLong);
-	allMap.put("mapOzone", mapOzone);
+		Map<String, Map<String,String>> allMap = new HashMap<>();
+		allMap.put("mapPhysical", mapPhysical);
+		allMap.put("mapOral", mapOral);
+		allMap.put("mapTransdermal", mapTransdermal);
+		allMap.put("mapInhalationGas", mapInhalationGas);
+		allMap.put("mapInhalationSteam", mapInhalationSteam);
+		allMap.put("mapInhalationDust", mapInhalationDust);
+		allMap.put("mapSkinIrritation", mapSkinIrritation);
+		allMap.put("mapEyeIrritation", mapEyeIrritation);
+		allMap.put("mapLiquidSensitization", mapLiquidSensitization);
+		allMap.put("mapGasSensitization", mapGasSensitization);
+		allMap.put("mapSkinSensitization", mapSkinSensitization);
+		allMap.put("mapMutagenicity", mapMutagenicity);
+		allMap.put("mapCarcinogenic", mapCarcinogenic);
+		allMap.put("mapReproductiveToxicity", mapReproductiveToxicity);
+		allMap.put("mapMilk", mapMilk);
+		allMap.put("mapSingle1", mapSingle1);
+		allMap.put("mapSingle2", mapSingle2);
+		allMap.put("mapSingle3", mapSingle3);
+		allMap.put("mapRepeat1", mapRepeat1);
+		allMap.put("mapRepeat2", mapRepeat2);
+		allMap.put("mapAspiration", mapAspiration);
+		allMap.put("mapShort", mapShort);
+		allMap.put("mapLong", mapLong);
+		allMap.put("mapOzone", mapOzone);
 
-	return allMap;
-	}
-
-
-	void updateDb(List<StructTableForLabel> tableForLabel) {
-		String syoubouhou = this.getSyoubouhou();
-		UpdateCsv.updateDb(inputForm, tableForLabel, syoubouhou);
-
+		return allMap;
 	}
 }

@@ -1,7 +1,10 @@
 package components.calcComponents;
 
-import structures.*;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import structures.StructPhysicalData;
+import structures.StructSolDb;
 
 public class ImpMaxValue implements IFPhysicalValue {
 
@@ -34,23 +37,33 @@ public class ImpMaxValue implements IFPhysicalValue {
 
 	public StructPhysicalData getStructPhysicalData(List<StructSolDb> resultDb) {
 		StructPhysicalData structPhysicalData = new StructPhysicalData();
-		float maxData = -9999f;
+		float maxData = -999f;
 		List<String> maxSolvents = new ArrayList<>();
+		List<String> maxSolventsEng = new ArrayList<>();
+		List<String> maxSolventsChn = new ArrayList<>();
 
 		for (StructSolDb line : resultDb) {
 			float itemValue = this.getItemValue(line);
 
 			if (itemValue == maxData) {
 				maxSolvents.add(line.sdsDisplayName);
+				maxSolventsEng.add(line.sdsNameEng);
+				maxSolventsChn.add(line.chn);
 			} else if (itemValue > maxData) {
 				maxData = itemValue;
 				maxSolvents.clear();
+				maxSolventsEng.clear();
+				maxSolventsChn.clear();
 				maxSolvents.add(line.sdsDisplayName);
+				maxSolventsEng.add(line.sdsNameEng);
+				maxSolventsChn.add(line.chn);
 			}
 		}
 		structPhysicalData.item = this.physicalItem;
 		structPhysicalData.value = maxData;
 		structPhysicalData.applicableSolvent = maxSolvents;
+		structPhysicalData.applicableSolventEng = maxSolventsEng;
+		structPhysicalData.applicableSolventChn = maxSolventsChn;
 
 		return structPhysicalData;
 	}

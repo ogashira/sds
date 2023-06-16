@@ -1,7 +1,10 @@
 package components.calcComponents;
 
-import structures.*;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import structures.StructPhysicalData;
+import structures.StructSolDb;
 
 public class ImpMinValue implements IFPhysicalValue {
 
@@ -46,8 +49,10 @@ public class ImpMinValue implements IFPhysicalValue {
 
 	public StructPhysicalData getStructPhysicalData(List<StructSolDb> listStructSol) {
 		StructPhysicalData structPhysicalData = new StructPhysicalData();
-		float minData = 9999f;
+		float minData = 999f;
 		List<String> minSolvents = new ArrayList<>();
+		List<String> minSolventsEng = new ArrayList<>();
+		List<String> minSolventsChn = new ArrayList<>();
 
 		for (StructSolDb line : listStructSol) {
 			if (!(line.ratio == 0)) {
@@ -55,16 +60,24 @@ public class ImpMinValue implements IFPhysicalValue {
 
 				if (itemValue == minData) {
 					minSolvents.add(line.sdsDisplayName);
+					minSolventsEng.add(line.sdsNameEng);
+					minSolventsChn.add(line.chn);
 				} else if (itemValue < minData) {
 					minData = itemValue;
 					minSolvents.clear();
+					minSolventsEng.clear();
+					minSolventsChn.clear();
 					minSolvents.add(line.sdsDisplayName);
+					minSolventsEng.add(line.sdsNameEng);
+					minSolventsChn.add(line.chn);
 				}
 			}
 		}
 		structPhysicalData.item = this.physicalItem;
 		structPhysicalData.value = minData;
 		structPhysicalData.applicableSolvent = minSolvents;
+		structPhysicalData.applicableSolventEng = minSolventsEng;
+		structPhysicalData.applicableSolventChn = minSolventsChn;
 
 		return structPhysicalData;
 	}
