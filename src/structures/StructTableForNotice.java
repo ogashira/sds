@@ -11,5 +11,7 @@ public class StructTableForNotice {
 	public String prtrNo;
 	public String kasinhouNo;
 	public int zokuNo;
+	public String sdsNameEng;
+	public String chn;
 
 }

@@ -1,6 +1,13 @@
 package excels;
 
+import java.util.List;
+
+import excelsEng.InsertExcelEng;
 import structures.StructInputForm;
+import structures.StructPhysicalData;
+import structures.StructSolDb;
+import structures.StructTableForLabel;
+import structures.StructTableForNotice;
 
 public class InsertExcel {
 
@@ -9,12 +16,16 @@ public class InsertExcel {
 	 * データの取得や詳細な入力はExcelWorkで行う
 	 */
 
-	private ExcelWorkComponent excelWorkComponent;
+	private StructInputForm inputForm;
+	private ExcelComponentInsert excelWorkComponent;
+
 
 	public InsertExcel(StructInputForm inputForm) {
 		//エクセルのformatをｲﾝｽﾀﾝｽ化する。ippan or bpo or metal or yusei
-		excelWorkComponent = new ExcelWorkComponent(inputForm);
+		this.inputForm = inputForm;
+		excelWorkComponent = new ExcelComponentInsert(inputForm);
 	}
+
 
 	public void updateSolbentDb() {
 		//溶剤dbを更新する
@@ -87,6 +98,22 @@ public class InsertExcel {
 
 		//db_2を更新する
 		excelWorkComponent.updateDb();
+	}
+
+	public void insertExcelEng() {
+
+		List<StructSolDb> resultDb = excelWorkComponent.returnResultDb();
+		List<StructSolDb> listStructSol = excelWorkComponent.returnListStructSol();
+		List<StructTableForLabel> tableForLabel = excelWorkComponent.returnTableForLabel();
+		List<StructTableForNotice> tableForNotice = excelWorkComponent.returnTableForNotice();
+		List<StructPhysicalData> listPhysicalData = excelWorkComponent.returnListPhysicalData();
+
+		InsertExcelEng insertExcelEng = new InsertExcelEng(resultDb,
+				                              listStructSol, tableForLabel,
+				                              tableForNotice, listPhysicalData,
+				                                                     inputForm);
+		insertExcelEng.insertExcelEng();
+
 
 	}
 

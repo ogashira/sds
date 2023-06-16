@@ -10,7 +10,6 @@ import csves.DownLoadCsv;
 import csves.GetPath;
 import excels.formats.FormatObjFactory;
 import excels.formats.IFSdsFormat;
-import print.DataPrint;
 import structures.StructInputForm;
 import structures.StructPhysicalData;
 import structures.StructSolDb;
@@ -18,7 +17,7 @@ import structures.StructTableForLabel;
 import structures.StructTableForNotice;
 import structures.StructUnInfo;
 
-class ExcelWorkComponent {
+class ExcelComponentInsert {
 
 	private StructInputForm inputForm;
 	private IFSdsFormat sdsFormat;
@@ -29,9 +28,9 @@ class ExcelWorkComponent {
 	private List<StructPhysicalData> listPhysicalData;
 	private StructUnInfo unInfo;
 	private CreateComponent createComponent;
-	private ExcelWorkGhs excelWorkGhs;
+	private ExcelGhsInsert excelGhsInsert;
 
-	ExcelWorkComponent(StructInputForm inputForm) {
+	ExcelComponentInsert(StructInputForm inputForm) {
 
 		// ↓ これの順番を変えるな！
 		this.inputForm = inputForm;
@@ -45,10 +44,10 @@ class ExcelWorkComponent {
 
 		sdsFormat = FormatObjFactory.create(inputForm);
 
-		excelWorkGhs = new ExcelWorkGhs(inputForm, listStructSol,
+		excelGhsInsert = new ExcelGhsInsert(inputForm, listStructSol,
 				resultDb, listPhysicalData, sdsFormat);
-	}
 
+	}
 
 
 	private List<StructSolDb> getResultDb() {
@@ -70,6 +69,33 @@ class ExcelWorkComponent {
 	private List<StructTableForLabel> getTableForLabel() {
 		return createComponent.createTableForLabel();
 	}
+
+
+	//excelsEngのExcelWorkComponentEngに渡す
+	public List<StructSolDb> returnResultDb(){
+		return resultDb;
+	}
+	public List<StructSolDb> returnListStructSol(){
+		return listStructSol;
+	}
+	public List<StructPhysicalData> returnListPhysicalData(){
+		return listPhysicalData;
+	}
+	public List<StructTableForNotice> returnTableForNotice(){
+		return tableForNotice;
+	}
+	public List<StructTableForLabel> returnTableForLabel() {
+		return tableForLabel;
+	}
+	public StructInputForm returnInputForm() {
+		return inputForm;
+	}
+
+
+
+
+
+
 
 
 	void updateSolbentDb() {
@@ -98,6 +124,13 @@ class ExcelWorkComponent {
 
 	void insertYouto() {
 
+		String strYouto = null;
+		if(inputForm.hinban.contains("S10-E-C") ||
+				          inputForm.hinban.contains("S10-GCL2021")) {
+			strYouto = "剥離剤";
+		}
+		 	strYouto = "塗装用";
+		sdsFormat.insertSection1(strYouto, "youto");
 	}
 
 	void insertIsSingle() {
@@ -448,9 +481,6 @@ class ExcelWorkComponent {
 		//名称を表示する物質 tableForLabelのStructTableForLabel.isDisplay
 		//がtrueのものを挿入する。
 
-		DataPrint print = new DataPrint();
-		print.printTableForLabel(tableForLabel);
-
 
 		String labelDisplay = "該当なし";
 
@@ -550,7 +580,7 @@ class ExcelWorkComponent {
 	}
 
 	void insertGhs() {
-		excelWorkGhs.insertGhs();
+		excelGhsInsert.insertGhs();
 	}
 
 
@@ -563,7 +593,7 @@ class ExcelWorkComponent {
 
 	void insertHazardInfo() {
 		//最最後に危険有害性情報を挿入して、不要な行を削除する。
-		excelWorkGhs.insertHazardInfo();
+		excelGhsInsert.insertHazardInfo();
 	}
 
 
@@ -572,10 +602,10 @@ class ExcelWorkComponent {
 	}
 
 	void updateGhsDb() {
-		excelWorkGhs.updateGhsDb();
+		excelGhsInsert.updateGhsDb();
 	}
 
 	void updateDb() {
-		excelWorkGhs.updateDb(tableForLabel);
+		excelGhsInsert.updateDb(tableForLabel);
 	}
 }

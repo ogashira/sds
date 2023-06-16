@@ -445,17 +445,15 @@ public class UpdateCsv {
 			singleInfo = allMap.get("mapSingle3").get("hazardInfo");
 		}
 		line[62] = singleInfo;
-		System.out.println(singleInfo);
 
 
 		String repeatInfo = "";
 		if(!(allMap.get("mapRepeat1").get("hazardInfo").equals("-"))) {
-			singleInfo = allMap.get("mapRepeat1").get("hazardInfo");
+			repeatInfo = allMap.get("mapRepeat1").get("hazardInfo");
 		}else if(!(allMap.get("mapRepeat2").get("hazardInfo").equals("-"))) {
-			singleInfo = allMap.get("mapRepeat2").get("hazardInfo");
+			repeatInfo = allMap.get("mapRepeat2").get("hazardInfo");
 		}
 		line[63] = repeatInfo;
-		System.out.println(repeatInfo);
 
 
 		if(allMap.get("mapAspiration").get("hazardInfo").equals("-")) {

@@ -240,6 +240,8 @@ public class DataPrint {
 			System.out.print(line.prtrNo + ", ");
 			System.out.print(line.kasinhouNo + ", ");
 			System.out.print(line.zokuNo + ", ");
+			System.out.print(line.sdsNameEng + ", ");
+			System.out.print(line.chn + ", ");
 			System.out.println();
 		}
 	}
@@ -252,6 +254,8 @@ public class DataPrint {
 			System.out.print(physicalData.item + ",");
 			System.out.print(physicalData.value + ",");
 			System.out.print(physicalData.applicableSolvent + ",");
+			System.out.print(physicalData.applicableSolventEng + ",");
+			System.out.print(physicalData.applicableSolventChn + ",");
 			System.out.println();
 		}
 

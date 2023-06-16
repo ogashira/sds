@@ -7,3 +7,4 @@ bin
 masterData/output/
 *.xlsx
 *.pdf
+*.log

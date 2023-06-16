@@ -26,12 +26,37 @@ public class Ps {
 	}
 
 	public List<String[]> getPsPurpose(String sikakariHb) {
+		/*
+		 * 20230613 ps090907に、S6-UVPP3A-Sの配合が２つ入っていたため
+		 * tableForNoticeが正しく作られなかった。データベースps090907
+		 * から重複する仕掛品を全て探すのは困難なため、
+		 * codeを修正して重複する仕掛品があっても正しく抽出できるように
+		 * する。最初に登場した仕掛品を抽出する。
+		 */
 		List<String[]> psPurpose = new ArrayList<>();
-		for (String[] line : psData) {
-			if (line[0].equals(sikakariHb)) {
-				psPurpose.add(line);
+		/*
+		 * psDataの品番列[0]を上から見て行って、sikakariHbと一致したら
+		 * psPurposeにaddする。そして、次の行の品番列がsikakariHbと
+		 * 違っていたらisBreakをtrueにしてforから抜ける。
+		 * 一番最後の行は、isBreakがfalseのままならそのまま追加する。
+		 * 最終行が単独配合でも上からの続きでもうまくいくはず。
+		 */
+
+		boolean isBreak = false;
+		for (int i = 0; i < psData.size() -1; i++ ) {
+			if (psData.get(i)[0].equals(sikakariHb)) {
+				psPurpose.add(psData.get(i));
+				if(!psData.get(i+1)[0].equals(psData.get(i)[0])) {
+					isBreak = true;
+					break;
+				}
 			}
 		}
+		if(!isBreak) {
+			psPurpose.add(psData.get(psData.size()-1));
+		}
+
+
 		return psPurpose;
 	}
 

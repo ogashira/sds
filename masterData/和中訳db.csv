@@ -1,0 +1,884 @@
+﻿日本語,日本語,中国語(簡体字）,英語,台湾（繁体字）,ベトナム語
+火薬類,火薬類,爆炸物,Explosives,爆炸物,thuốc nổ
+爆発物,爆発物,爆炸物,Explosives,爆炸物,thuốc nổ
+不安定爆発物,,不稳定爆炸物,Unstable explosive,不稳定爆炸物,Thuốc nổ không ổn định
+可燃性・引火性ガス,可燃性・引火性ガス,易燃气体,Flammable gases,易燃氣體,Khí dễ cháy
+可燃性ガス,可燃性ガス,易燃气体,Flammable gases,易燃氣體,Khí dễ cháy
+可燃性・引火性エアゾール,可燃性・引火性エアゾール,易燃气溶胶,Flammable aerosols,易燃氣溶膠,Sol khí dễ cháy
+エアゾール,,气雾剂,Flammable aerosols,易燃氣溶膠,Sol khí dễ cháy
+支燃性・酸化性ガス,支燃性・酸化性ガス,氧化性气体,Oxidizing gases,氧化性氣體,Khí oxy hoá
+酸化性ガス,酸化性ガス,氧化性气体,Oxidizing gases,氧化性氣體,Khí oxy hoá
+高圧ガス,高圧ガス,高压气体,Gases under pressure,高压燃气,khí áp suất cao
+引火性液体,引火性液体,易燃液体,Flammable liquids,易燃液體,Chất lỏng dễ cháy
+可燃性固体,可燃性固体,易燃固体,Flammable solids,易燃固體,Chất rắn dễ cháy
+自己反応性化学品,自己反応性化学品,自反应物质和混合物,Self-reactive substances and mixtures,自反應物質和混合物,Các chất và hỗn hợp tự phản ứng
+自然発火性液体,自然発火性液体,发火液体,Pyrophoric liquids,發火液體,chất lỏng tự cháy
+自然発火性固体,自然発火性固体,发火固体,Pyrophoric solids,發火固體,chất rắn tự cháy
+自己発熱性化学品,自己発熱性化学品,自热物质和混合物,Self-heating substances and mixtures,自熱物質和混合物,Các chất và hỗn hợp tự tỏa nhiệt
+水反応可燃性化学品,水反応可燃性化学品,遇水放出易燃气体的物质和混合物,Chemicals combustible upon reaction with water,遇水放出易燃氣體的物質和混合物,Hóa chất dễ cháy khi phản ứng với nước
+酸化性液体,酸化性液体,氧化性液体,Oxidizing liquids,氧化性液體,chất lỏng oxy hóa
+酸化性固体,酸化性固体,氧化性固体,Oxidizing solids,氧化性固體,chất rắn oxy hóa
+有機過酸化物,有機過酸化物,有机过氧化物,Organic preroxides,有機過氧化物,preroxit hữu cơ
+金属腐食性化学品,金属腐食性化学品,金属腐蚀物质,Corrosive to metals,金屬腐蝕物質,Ăn mòn kim loại
+金属腐食性物質,金属腐食性物質,金属腐蚀物质,Corrosive to metals,金屬腐蝕物質,Ăn mòn kim loại
+金属腐食性,,金属腐蚀物质,Corrosive to metals,金屬腐蝕物質,Ăn mòn kim loại
+鈍性化爆発物,鈍性化爆発物,退敏炸药,Desensitized explosives,退敏炸藥,thuốc nổ giải mẫn cảm
+純性化爆発物,鈍性化爆発物,退敏炸药,Desensitized explosives,退敏炸藥,thuốc nổ giải mẫn cảm
+急性毒性－経口,急性毒性－経口,急毒性－口服,Acute toxicity: Oral,急毒性－經口,Độc tính cấp tính: uống
+急性毒性（経口）,,急毒性（口服）,Acute toxicity: Oral,急毒性（經口）,Độc tính cấp tính: uống
+急性毒性－経皮,急性毒性－経皮,急毒性－皮肤,Acute toxicity: Dermal,急毒性－經皮膚,Độc tính cấp tính: qua da
+急性毒性（経皮）,,急毒性（皮肤）,Acute toxicity: Dermal,急毒性（經皮膚）,Độc tính cấp tính: qua da
+急性毒性－吸入（気体、蒸気、粉塵およびミスト）,急性毒性－吸入（気体、蒸気、粉塵およびミスト）,急毒性－吸入（气体、蒸气、粉尘及雾气）,Acute toxicity: Inhalation,急毒性－吸入（氣體、蒸汽、粉塵、混合物）,Độc tính cấp tính: hít
+急性毒性（吸入：気体）,急性毒性（吸入：気体）,急毒性（吸入：气体）,Acute toxicity: Inhalation(gas),急毒性（吸入：氣體）,Độc tính cấp tính: hít_khí ga
+急性毒性（吸入：蒸気）,急性毒性（吸入：蒸気）,急毒性（吸入：蒸气）,Acute toxicity: Inhalation(vapor),急毒性（吸入：蒸汽）,Độc tính cấp tính: hít_hơi nước
+急性毒性（吸入：粉じん、ミスト）,急性毒性（吸入：粉じん、ミスト）,急毒性（吸入：粉尘及雾气）,Acute toxicity: Inhalation(dust_mist),急毒性（吸入：粉塵、薄霧）,Độc tính cấp tính: hít_bụi_sương mù
+皮膚腐食性/刺激性,皮膚腐食性・刺激性,皮肤腐蚀/刺激,Skin corrosion/irritation,皮膚刺激/腐蝕性,Ăn mòn da / kích ứng da
+皮膚腐食性及び皮膚刺激性,,皮肤腐蚀/刺激,Skin corrosion/irritation,皮膚刺激/腐蝕性,Ăn mòn da / kích ứng da
+目に対する重篤な損傷性/刺激性,眼に対する重篤な損傷性・刺激性,严重眼损伤/眼刺激,Serious eye damage/eye irritation,嚴重眼睛損傷/眼睛刺激性,Hư hỏng / kích ứng mắt nghiêm trọng
+眼に対する重篤な損傷性又は眼刺激性,,严重眼损伤/眼刺激,Serious eye damage/eye irritation,嚴重眼睛損傷/眼睛刺激性,Hư hỏng / kích ứng mắt nghiêm trọng
+呼吸器感作性,呼吸器感作性,呼吸致敏物,Respiratory sensitizer,呼吸致敏物,Nhạy cảm đường hô hấp
+皮膚感作性,皮膚感作性,皮肤致敏物,Skin sensitizer,皮膚致敏物,Da nhạy cảm
+生殖細胞変異原性,生殖細胞変異原性,生殖细胞致突变性,Germ cell mutagenicity,生殖細胞致突變性,Đột biến tế bào mầm
+発がん性,発がん性,致癌性,Carcinogenicity,致癌性,Tính gây ung thư
+生殖毒性,生殖毒性,生殖毒性,Toxic to reproduction,生殖毒性,Độc tính sinh sản
+生殖毒性・授乳影響,,生殖毒性/母乳喂养有毒,Toxic to reproduction/Breastfeeding effects,生殖毒性/母乳喂養有毒,Độc tính sinh sản/Tác dụng cho con bú
+授乳に対するまたは授乳を介した影響に関する追加区分,,有关对哺乳或通过哺乳造成影响的附加分类,Additional category for effects on or via lactation,關係哺乳動物兒科產奶量影響添加類別,Các loại tác dụng bổ sung khác khi cho con bú hoặc cho con bú
+特定標的臓器/全身毒性（単回暴露）,特定標的臓器・全身毒性（単回暴露）,特定目标器官毒性(单次接触),Specific target organ toxicity following single exposure,特定標的器官系統毒性（單一暴露）,Cơ quan đích cụ thể · độc tính hệ thống(tiếp xúc đơn)
+特定標的臓器毒性（単回ばく露）,,特定目标器官毒性(单次接触),Specific target organ toxicity following single exposure,特定標的器官系統毒性（單一暴露）,Cơ quan đích cụ thể · độc tính hệ thống(tiếp xúc đơn)
+麻酔作用,,麻醉作用,Anesthetic action,麻醉作用,hành động gây mê
+眠気またはめまいのおそれ,,可引起昏睡或眩晕,May cause drowsiness and dizziness,可引起昏睡或眩暈,Nguy cơ buồn ngủ hoặc chóng mặt
+眠気又はめまいのおそれ,,可引起昏睡或眩晕,May cause drowsiness and dizziness,可引起昏睡或眩暈,Nguy cơ buồn ngủ hoặc chóng mặt
+眠気やめまいのおそれ,,可引起昏睡或眩晕,May cause drowsiness and dizziness,可引起昏睡或眩暈,Nguy cơ buồn ngủ hoặc chóng mặt
+気道刺激性,,呼吸道刺激物,Respiratory irritant,呼吸道刺激物,Kích ứng đường hô hấp
+呼吸器への刺激のおそれ,,可引起呼吸道刺激,May cause respiratory irritation,可引起呼吸道刺激,Có thể gây kích thích đường hô hấp
+特定標的臓器/全身毒性（反復暴露）,特定標的臓器・全身毒性（反復暴露）,特定目标器官毒性(重复接触) ,Specific target organ toxicity following repeated exposure,特定標的器官系統毒性（重複暴露）,Cơ quan đích cụ thể · độc tính hệ thống (tiếp xúc nhiều lần)
+特定標的臓器毒性（反復ばく露）,,重复接触后的特定目标器官毒性,Specific target organ toxicity following repeated exposure,重複接觸後的特定目標器官毒性,Cơ quan đích cụ thể · độc tính hệ thống (tiếp xúc nhiều lần)
+吸引性呼吸器有害性,吸引性呼吸器有害性,吸入危险,Aspiration hazard,吸入性危害物質,KHÁT VỌNG NGUY HIỂM
+誤えん有害性,,吸入危险,Aspiration hazard,吸入危險,KHÁT VỌNG NGUY HIỂM
+水生環境急性有害性,水生環境急性有害性,水生毒性(急性),Hazardous to the aquatic environment_short-term (acute) ,水環境危害(急性),Môi trường thủy sinh Nguy cơ cấp tính
+水生環境慢性有害性,水生環境慢性有害性,水生毒性(慢性) ,Hazardous to the aquatic environment_long-term (chronic),水環境危害(慢性),Môi trường thủy sản nguy hiểm mãn tính
+水生環境有害性(急性）,,水生环境危害性（急性）,Hazardous to the aquatic environment_short-term (acute) ,水生環境危害性（急性）,Nguy hiểm cho môi trường nước (cấp tính)
+水生環境有害性(慢性）,,水生环境危害性（慢性）,Hazardous to the aquatic environment_long-term (chronic),水生環境危害性（慢性）,Nguy hiểm cho môi trường nước (mãn tính)
+水生環境有害性　短期　（急性）,,水生环境危险_短期(急性),Hazardous to the aquatic environment_short-term (acute) ,水生環境危險_短期(急性),Nguy hại cho môi trường nước_ngắn hạn (cấp tính)
+水生環境有害性　長期　（慢性）,,水生环境危险_长期(慢性),Hazardous to the aquatic environment_long-term (chronic),水生環境危險_長期(慢性),Nguy hiểm cho môi trường nước_dài hạn (mãn tính)
+オゾン層への有害性,,危害臭氧层,Hazard to the ozone layer,對臭氧層的危害,Nguy hiểm cho tầng ozone
+爆弾の爆発,爆弾の爆発,炸弹爆炸,bomb explosion,炸彈爆炸,vụ nổ bom
+なし,なし,无,none,無,không có
+炎,炎,火焰,Flame,火焰,Ngọn lửa
+円上の炎,円上の炎,燃烧的火焰,flame on circle,燃燒的火焰,ngọn lửa trên vòng tròn
+ガスボンベ,ガスボンベ,气瓶,gas bottle,氣瓶,bình ga
+爆弾の爆発および炎,爆弾の爆発および炎,炸弹爆炸和火灾,Explosion and Fire of Bomb,爆炸同火 ,Vụ nổ và hỏa hoạn của bom
+腐食性,腐食性,腐蚀性,Corrosivity,腐蝕性,Ăn mòn
+どくろ,どくろ,骷髅,Skull and crossbones,骷髏,Sọ và xương chéo
+感嘆符,感嘆符,感叹号,Exclamation mark,感嘆號,Dấu chấm than
+健康有害性,健康有害性,健康危害性,Health hazard,健康危害性,hại cho sức khỏe
+環境,環境,环境,Environment,環境,Môi trường
+腐食性,腐食性,腐蚀性,Corrosivity,腐蝕性,Ăn mòn
+危険,危険,危 险,Danger,危 險,NGUY HIỂM
+なし,なし,无,No signal word,無,Không
+警告,警告,警告,Warning ,警告,Cảnh báo
+極めて引火性の高い液体および蒸気,極めて引火性の高い液体および蒸気,极端易燃液体和蒸气,Extremely flammable liquid and vapour,極端易燃液體和蒸氣,Chất lỏng và hơi cực dễ cháy
+きわめて引火性の高い液体及び蒸気,,极端易燃液体和蒸气,Extremely flammable liquid and vapour,極端易燃液體和蒸氣,Chất lỏng và hơi cực dễ cháy
+引火性の高い液体及び蒸気,引火性の高い液体および蒸気,高度易燃液体和蒸气 ,Highly flammable liquid and vapour ,高易燃性液體及蒸汽,Hơi và chất lỏng rất dễ cháy
+引火性の高い液体および蒸気,,高易燃性液体及蒸气,Highly flammable liquid and vapour ,高易燃性液體及蒸氣,Lỏng rất dễ cháy
+引火性液体及び蒸気,引火性液体および蒸気,易燃液体和蒸气,Flammable liquid and vapour ,易燃液體和蒸氣,Chất lỏng và hơi có thể cháy
+引火性液体および蒸気,引火性液体および蒸気,易燃液体和蒸气,Flammable liquid and vapour ,易燃液體和蒸氣,Chất lỏng và hơi có thể cháy
+可燃性液体,可燃性液体,可燃液体,Combustible liquid,可燃液體,Chất lỏng dễ cháy
+飲み込むと生命に危険,飲み込むと生命に危険,吞咽致命,Fatal if swallowed,吞嚥致命,Gây tổn thương đến cuộc sống nếu nuốt phải
+飲み込むと有毒,飲み込むと有毒,吞咽会中毒,Toxic if swallowed,吞嚥會中毒,Độc nếu nuốt
+飲み込むと有害,飲み込むと有害,吞咽有害,Harmful if swallowed,吞嚥有害,Có hại nếu nuốt phải
+飲み込むと有害のおそれ,飲み込むと有害のおそれ,吞咽可能有害,May be harmful if swallowed,吞嚥可能有害,Có thể có hại nếu nuốt phải
+皮膚に接触すると生命に危険,皮膚に接触すると生命に危険,皮肤接触会致命,Fatal in contact with skin,皮膚接觸會致命,Fatal tiếp xúc với da
+皮膚に接触すると有毒,皮膚に接触すると有毒,皮肤接触会中毒,Toxic in contact with skin,皮膚接觸會中毒,Ngộ độc khi tiếp xúc với da
+皮膚に接触すると有害,皮膚に接触すると有害,皮肤接触有害,Harmful in Contact with skin,皮膚接觸有害,Có hại khi tiếp xúc với da
+皮膚に接触すると有害のおそれ,皮膚に接触すると有害のおそれ,皮肤接触可能有害,May be harmful in contact with skin,皮膚接觸可能有害,Có thể có hại khi tiếp xúc với da
+吸入すると生命に危険,吸入すると生命に危険,吸入致命,Fatal if inhaled,吸入致命,Nguy hiểm đến tính mạng nếu hít
+吸入すると有毒,吸入すると有毒,吸入会中毒,Toxic if inhaled,吸入會中毒,Ngộ độc nếu hít phải
+吸入すると有害,吸入すると有害,吸入有害,Harmful if inhaled,吸入有害,Có hại nếu hít phải
+吸入すると有害のおそれ,吸入すると有害のおそれ,吸入可能有害,May be harmful if inhaled,吸入可能有害,Có thể có hại nếu hít phải
+重篤な皮膚の薬傷・眼の損傷,重篤な皮膚の薬傷・目の損傷,造成严重皮肤･灼伤和眼损伤 ,Causes severe skin burns and eye damage,造成嚴重皮膚･灼傷和眼損傷,bỏng nặng và tổn thương mắt cho da
+皮膚刺激,皮膚刺激,造成皮肤刺激,Causes skin irritation,造成皮膚刺激,Gây kích ứng da
+軽度の皮膚刺激,軽度の皮膚刺激,造成轻微皮肤刺激,Causes mild skin irritation,造成輕微皮膚刺激,Gây kích ứng da nhẹ
+重篤な眼の損傷,重篤な眼の損傷,造成严重眼损伤,Causes serious eye damage,造成嚴重眼損傷,Tổn thương mắt nghiêm trọng
+重篤な眼への刺激,重篤な眼への刺激,造成严重眼刺激,Causes serious eye irritation,造成嚴重眼刺激,Gây kích ứng mắt nghiêm trọng
+眼刺激,眼刺激,造成眼刺激,Causes eye irritation,造成眼刺激,Kích ứng mắt
+吸入するとアレルギー、喘息または、呼吸困難を起こすおそれ,吸入するとアレルギー、喘息または、呼吸困難を起こすおそれ,吸入可能导致过敏或哮喘病症状或呼吸困难,May cause allergy or asthma symptoms or breathing difficulties if inhale,吸入可能導致過敏或哮喘病症狀或呼吸困難,Có thể gây ra các triệu chứng dị ứng hoặc hen suyễn hoặc khó thở nếu hít phải
+吸入するとアレルギー、ぜん（喘）息又は呼吸困難を起こすおそれ,吸入するとアレルギー、ぜん（喘）息又は呼吸困難を起こすおそれ,吸入可能导致过敏或哮喘病症状或呼吸困难,May cause allergy or asthma symptoms or breathing difficulties if inhale,吸入可能導致過敏或哮喘病症狀或呼吸困難,Có thể gây ra các triệu chứng dị ứng hoặc hen suyễn hoặc khó thở nếu hít phải
+吸入するとアレルギー、ぜん（喘）息又は呼吸困難を起こすおそれ,吸入するとアレルギー、ぜん（喘）息又は呼吸困難を起こすおそれ,吸入可能导致过敏或哮喘病症状或呼吸困难,May cause allergy or asthma symptoms or breathing difficulties if inhale,吸入可能導致過敏或哮喘病症狀或呼吸困難,Có thể gây ra các triệu chứng dị ứng hoặc hen suyễn hoặc khó thở nếu hít phải
+吸入するとアレルギー、喘息または呼吸困難を起こすおそれ,,吸入可能导致过敏或哮喘病症状或呼吸困难,May cause allergy or asthma symptoms or breathing difficulties if inhale,吸入可能導致過敏或哮喘病症狀或呼吸困難,Có thể gây ra các triệu chứng dị ứng hoặc hen suyễn hoặc khó thở nếu hít phải
+アレルギー性皮膚反応を起こすおそれ,アレルギー性皮膚反応を起こすおそれ,可能导致皮肤过敏反应,May cause an allergic skin reaction,可能導致皮膚過敏反應,Có thể gây ra một phảnứng dị ứng da
+遺伝性疾患のおそれ,遺伝子損傷による疾患のおそれ<他の経路からの暴露が有害でないことが決定的に証明されている場合、有害な経路を記載する>,可能导致遗传性缺陷,May cause genetic defects,可能导致遗传性缺陷,Có thể gây dị tật di truyề
+遺伝性疾患のおそれの疑い,遺伝子損傷による疾患のおそれの疑い<他の経路からの暴露が有害でないことが決定的に証明されている場合、有害な経路を記載する>,怀疑会导致遗传性缺陷,Suspected of causing genetic defects,懷疑會導致遺傳性缺陷,Nghi ngờ gây dị tật di truyề
+発がんのおそれ,発がんのおそれ<他の経路からの暴露が有害でないことが決定的に証明されている場合、有害な経路を記載する>,可能导致癌症,May cause cancer,可能導致癌症,Có thể gây ung thư
+発がんのおそれの疑い,発がんのおそれの疑い<他の経路からの暴露が有害でないことが決定的に証明されている場合、有害な経路を記載する>,怀疑会导致癌症,Suspected of causing cancer,懷疑會導致癌症,Nghi ngờ gây ung thư
+生殖能または胎児への悪影響のおそれ,生殖能力または胎児への悪影響のおそれ<もし判れば影響の内容を記載する><<他の経路からの暴露が有害でないことが決定的に証明されている場合、有害な経路を記載する>>,可能对生育能力或胎儿造成伤害,May damage fertility or the unborn child,可能對生殖能力或胎兒產生不良影響,Có thể làm tổn hại đến khả năng sinh sản hoặc thai nhi
+生殖能又は胎児への悪影響のおそれ,生殖能力または胎児への悪影響のおそれ<もし判れば影響の内容を記載する><<他の経路からの暴露が有害でないことが決定的に証明されている場合、有害な経路を記載する>>,可能对生育能力或胎儿造成伤害,May damage fertility or the unborn child,可能對生殖能力或胎兒產生不良影響,Có thể làm tổn hại đến khả năng sinh sản hoặc thai nhi
+生殖能または胎児への悪影響のおそれの疑い,生殖能力または胎児への悪影響のおそれの疑い<もし判れば影響の内容を記載する><<他の経路からの暴露が有害でないことが決定的に証明されている場合、有害な経路を記載する>>,怀疑对生育能力或胎儿造成伤害 ,Suspected of damaging fertility or the unborn child ,懷疑對生育能力或胎兒造成傷害,Nghi ngờ gây làm tổn hại đến khả năng sinh sản hoặc thai nhi
+生殖能又は胎児への悪影響のおそれの疑い,生殖能力または胎児への悪影響のおそれの疑い<もし判れば影響の内容を記載する><<他の経路からの暴露が有害でないことが決定的に証明されている場合、有害な経路を記載する>>,怀疑对生育能力或胎儿造成伤害 ,Suspected of damaging fertility or the unborn child ,懷疑對生育能力或胎兒造成傷害,Nghi ngờ gây làm tổn hại đến khả năng sinh sản hoặc thai nhi
+授乳中の子に害を及ぼすおそれ,授乳中の子に害を及ぼすおそれ,可能对母乳喂养的儿童造成伤害,May cause harm to breast-fed children.,可能對母乳喂養的兒童造成傷害,Sợ thương hại cho trẻ bú sữa
+授乳に対する又は授乳を介した影響の追加区分,,有关对哺乳或通过哺乳造成影响的附加分类,Additional category for effects on or via lactation,關係哺乳動物兒科產奶量影響添加類別,Các loại tác dụng bổ sung khác khi cho con bú hoặc cho con bú
+臓器の障害,<<...>>の場合、<...>の障害。、<もし判れば特定の臓器を挙げる><<他の経路からの暴露が有害でないことが決定的に証明されている場合、有害な経路を記載する>>,对器官造成损害,Causes damage to organs,對器官造成損害,Gây nguy hại đến các cơ quan của cơ th
+臓器の障害のおそれ,<<...>>の場合、<...>の障害のおそれ<---><<--->>、<もし判れば特定の臓器を挙げる><<他の経路からの暴露が有害でないことが決定的に証明されている場合、有害な経路を記載する>>,可能对器官造成损害,May cause damage to organs,可能對器官造成損害,Có thể gây ra thiệt hại cho các cơ quan
+呼吸器への刺激のおそれ　または　眠気およびめまいのおそれ,呼吸刺激を起こすおそれ、または、眠気およびめまいのおそれ,可能引起呼吸刺激、嗜睡及眩晕或可能引起昏昏欲睡或眩晕 ,May cause respiratory irritation or May cause drowsiness and dizziness,可能引起呼吸刺激、嗜睡及眩暈或可能引起昏昏欲睡或眩暈,Có thể gây kích ứng hô hấp hoặc có thể gây buồn ngủ và chóng mặt.
+長期にわたるまたは反復暴露による臓器の障害,長期にわたる、または、反復暴露<<--->>により臓器<--->を損傷くもし判れば特定の臓器を挙げる><<他の経路からの暴露が有害でないことが決定的に証明されている場合、有害な経路を記載する>>,长时间或重复接触对器官造成损害,Causes damage to organs through prolonged or repeated,長期或重複暴露造成臟器功能障礙,Gây tổn hại đến các cơ quan của cơ thể qua việc phơi nhiễm kéo dài và lặp lạ
+長期にわたる又は反復暴露による臓器の障害,,长时间或重复接触对器官造成损害,Causes damage to organs through prolonged or repeated,長期或重複暴露造成臟器功能障礙,Gây tổn hại đến các cơ quan của cơ thể qua việc phơi nhiễm kéo dài và lặp lạ
+長期にわたるまたは反復暴露による臓器の障害のおそれ,長期にわたる、または、反復暴露<<--->>により臓器<--->を損傷のおそれ<もし判れば特定の臓器を挙げる><<他の経路からの暴露が有害でないことが決定的に証明されている場合、有害な経路を記載する>>,长时间或重复接触可能对器官造成损害 ,May cause damage to organs through prolonged or repeated,長時間或重複接觸可能對器官造成損害,Có thể gây hại cho các cơ quan qua thời gian kéo dài hoặc lặp đi lặp lại.
+長期にわたる又は反復暴露による臓器の障害のおそれ,,长时间或重复接触可能对器官造成损害 ,May cause damage to organs through prolonged or repeated,長時間或重複接觸可能對器官造成損害,Có thể gây hại cho các cơ quan qua thời gian kéo dài hoặc lặp đi lặp lại.
+長期ないし反復暴露による臓器の障害,,长时间或重复接触对器官造成损害,Causes damage to organs through prolonged or repeated,長時間或重複接觸對器官造成損害,Thiệt hại đối với các cơ quan thông qua tiếp xúc kéo dài hoặc lặp đi lặp lại
+長期ないし反復暴露による臓器の障害のおそれ,,长时间或重复接触可能对器官造成损害 ,May cause damage to organs through prolonged or repeated,長時間或重複接觸可能對器官造成損害,Nó có thể gây thiệt hại cho các cơ quan thông qua tiếp xúc kéo dài hoặc lặp đi lặp lại.
+飲み込んで気道に侵入すると生命に危険のおそれ,飲み込んで気道に侵入すると生命に危険のおそれ,吞咽并进入呼吸道可能致死,May be fatal if　swallowed and　enters airways,吞嚥並進入呼吸道可能致死,Có thể chết nếu nuốt phải và xâm nhập vào đường thở
+飲み込んで気道に侵入すると有害のおそれ,飲み込んで気道に侵入すると有害のおそれ,吞咽并进入呼吸道可能有害,May be harmful if　swallowed and　enters airways,吞嚥並進入呼吸道可能有害,Có thể có hại nuốt phải và xâm nhập vào đường thở
+水生生物に非常に強い毒性,水生生物に非常に強い毒性,对水生生物毒性极大,Very toxic to aquatic life,對水生生物毒性極大,Rất độc cho sinh vật dưới nước
+水生生物に毒性,水生生物に毒性,对水生生物有毒,Toxic to aquatic life,對水生生物有毒,Độc với thủy sin
+水生生物に有害,水生生物に有害,对水生生物有害 ,Harmful to aquatic life,對水生生物有害,Có hại với với thủy sinh
+急性では、区分に該当しない,,不被归类为急性,Not classified as acute,無袂归類做急性,Không được phân loại là cấp tính
+長期的影響により水生生物に非常に強い毒性,長期的影響により水生生物に非常に強い毒性,对水生生物毒性极大、且具有长期持续影响,Very toxic to aquatic life with long lasting effects,對水生生物毒性極大、且具有長期持續影響,Rất độc cho sinh vật dưới nước với hiệu quả lâu dài
+長期継続的影響によって水生生物に非常に強い毒性,長期的影響により水生生物に非常に強い毒性,对水生生物毒性极大、且具有长期持续影响,Very toxic to aquatic life with long lasting effects,對水生生物毒性極大、且具有長期持續影響,Rất độc cho sinh vật dưới nước với hiệu quả lâu dài
+長期的影響により水生生物に毒性,長期的影響により水生生物に毒性,对水生生物有毒、并具有长期持续 影响,Toxic to aquatic life with long lasting effects,對水生生物有毒、並具有長期持續影響,Độc tính với sinh vật thủy sinh với tác dụng lâu dài
+長期継続的影響によって水生生物に毒性,長期的影響により水生生物に毒性,对水生生物有毒、并具有长期持续 影响,Toxic to aquatic life with long lasting effects,對水生生物有毒、並具有長期持續影響,Độc tính với sinh vật thủy sinh với tác dụng lâu dài
+長期的影響により水生生物に有害,長期的影響により水生生物に有害,对水生生物有害、且具有长期持续影响,Harmful to aquatic life with long lasting effects,對水生生物有害、且具有長期持續影響,Có hại với với thủy và ảnh hưởng lâu dài
+長期継続的影響によって水生生物に有害,長期的影響により水生生物に有害,对水生生物有害、且具有长期持续影响,Harmful to aquatic life with long lasting effects,對水生生物有害、且具有長期持續影響,Có hại với với thủy và ảnh hưởng lâu dài
+長期的影響により水生生物に有害のおそれ,長期的影響により水生生物に有害のおそれ,可对水生生物造成长期持续有害影响,May cause long lasting harmful effects to aquatic life,可對水生生物造成長期持續有害影響,Có thể gây hại cho sinh vật dưới nước do tác động lâu dài
+長期継続的影響によって水生生物に有害のおそれ,長期的影響により水生生物に有害のおそれ,可对水生生物造成长期持续有害影响,May cause long lasting harmful effects to aquatic life,可對水生生物造成長期持續有害影響,Có thể gây hại cho sinh vật dưới nước có tác động lâu dài
+ﾘﾝﾊﾟ系,,淋巴系统,Lymphatic system,淋巴系統,hệ thống bạch huyết
+リンパ系,,淋巴系统,Lymphatic system,淋巴系統,hệ thống bạch huyết
+ﾘﾝﾊﾟ節,,淋巴结,Lymph node,淋巴結,hạch bạch huyết
+リンパ節,,淋巴结,Lymph node,淋巴結,hạch bạch huyết
+胃,,胃,Stomach,胃,dạ dày
+下垂体,,脑下垂体,Pituitary,腦下垂體,tuyến yên
+顎下腺,,颌下腺,Submandibular gland,頜下腺,Tuyến Submandibular
+肝,,肝,Liver,肝,gan
+肝臓,,肝脏,Liver,肝臟,gan
+眼,,眼,Eye,眼,mắt
+眼網膜,,视网膜,Eye retina,視網膜,võng mạc mắt
+器精巣,,睾丸,Testicular vessel,睾丸,tàu tinh hoàn
+気管支,,支气管,Bronchi,支氣管,phế quản
+気道,,气管,Airway,氣管,Đường hàng không
+胸腺,,胸腺,Thymus,胸腺,tuyến ức
+筋肉,,肌肉,Muscle,肌肉,bắp thịt
+血液,,血液,Blood,血液,máu
+血液系,,血液系统,Hematological,血液系統,các hệ thống máu
+血管,,血管,Vessel,血管,huyết quản
+血管系,,血管系统,Vasculature,血管系統,hệ thống mạch máu
+血経,,血经,Blood after,血經,Chikei
+血液凝固系,,凝血系统,blood coagulation system,凝血系統,hệ thống đông máu
+造血器,,造血的,hematopoietic,造血的,tạo máu
+呼吸器,,呼吸器官,Respiratory tract,呼吸器官,đường hô hấp
+呼吸器系,,呼吸器官系统,Respiratory system,呼吸器官系統,hệ hô hấp
+甲状腺,,甲状腺,Thyroid,甲狀腺,tuyến giáp trạng
+骨,,骨,Bone,骨,xương
+骨格,,骨骼,Skeleton,骨骼,bộ xương
+骨格筋,,骨骼肌肉,Skeletal muscle,骨骼肌肉,cơ xương
+骨髄,,骨髓,Marrow,骨髓,tủy xương
+骨組織,,骨组织,Bone tissue,骨組織,mô xương
+骨格系,,骨骼系统,skeletal system,骨骼系統,hệ thống xương
+骨関節,,骨关节,bone joint,骨關節,xương khớp
+細網内皮系,,网状内皮系统,Reticuloendothelial system,網狀內皮系統,Hệ thống lưới nội mô
+子宮,,子宫,Uterus,子宮,tử cung
+視覚器,,视觉器官,Organ of vision,視覺器官,trực quan nội tạng
+視覚系,,视觉系统,visual system,視覺系統,hệ thống thị giác
+筋肉系,,肌肉系统,muscular system,肌肉系統,hệ cơ
+泌尿器系,,泌尿系统,urinary system,泌尿系統,hệ bài tiết
+上気道,,上呼吸道,upper respiratory tract,上呼吸道,đường hô hấp trên
+視神経,,视神经,Optic nerve,視神經,quang thần kinh
+口腔,,口腔,oral cavity,口腔,khoang miệng
+歯,,牙齿,Tooth,牙齒,răng
+歯周組織,,牙周组织,Periodontal tissue,牙周組織,Mô nha chu
+歯肉,,牙龈,Gum,牙齦,nướu
+自律神経系,,自主神经系统,Autonomic nervous system,自主神經系統,Hệ thống thần kinh tự động
+十二指腸,,十二指肠,Duodenum,十二指腸,thập nhị chỉ trường
+循環器,,循环器官,Cardiology,循環器官,cơ quan tuần hoàn
+循環器系,,循环器官系统,Cardiovascular,循環器官系統,hệ tuần hoàn
+腸,,肠,intestine,腸,ruột
+小腸,,小肠,Small intestine,小腸,ruột non
+消化管,,消化道,Gastrointestinal tract,消化道,đường tiêu hóa
+消化器,,消化器官,Digestive,消化器官,cơ quan tiêu hóa
+消化器系,,消化器官系统,Digestive system,消化器官系統,Hệ tiêu hóa
+心筋,,心肌,Myocardium,心肌,Cơ tim
+心血管系,,心血管系统,Cardiovascular,心血管系統,Các hệ thống tim mạch
+心臓,,心脏,Heart,心臟,tim
+心臓血管系,,心脏血管系统,Cardiovascular system,心臟血管系統,hệ tim mạch
+神経,,神经,Nerve,神經,thần kinh
+神経系,,神经系统,Nervous system,神經系統,hệ thần kinh
+神経系系,,神经系统,Nervous system,神經系統,hệ thần kinh
+腎臓,,肾脏,Kidney,腎臟,thận
+腎,,肾,Kidney,腎,Quả thận
+生殖器,,生殖器,genitalia,生殖器,cơ quan sinh dục
+生殖器（男性）,,生殖器（男性）,genitalia (male),生殖器（男性）,cơ quan sinh dục (nam)
+生殖器（女性）,,生殖器（女性）,genitalia (female),生殖器（女性）,bộ phận sinh dục (nữ)
+雄性生殖器,,男性生殖器官,male genitalia,男性生殖器官,cơ quan sinh sản nam
+男性生殖器,,男性生殖器官,male genitalia,男性生殖器官,cơ quan sinh sản nam
+生殖器官（男性）,,生殖器官（男性）,reproductive organs (male),生殖器官（男性）,cơ quan sinh sản (nam)
+前立腺,,前列腺,prostate,前列腺,tuyến tiền liệt
+精巣,,睾丸,Testicle,睾丸,hòn dái
+精巣付属器,,睾丸附属器官,Testicular adnexa,睾丸附屬器官,Phụ tinh hoàn
+全身,,全身,Whole body,全身,Tổng số cơ thể
+全身性,,全身性,Systemic,全身性,hệ thống
+全身毒性,,系统毒性,Systemic toxicity,系統毒性,nhiễm độc toàn thân
+造血系,,造血系统,Hematopoietic system,造血系統,hệ thống tạo máu
+唾液腺,,唾液腺,Salivary gland,唾液腺,tuyến nước bọt
+胆嚢,,胆囊,Gallbladder,膽囊,túi mật
+中枢神経,,中枢神经,Central nerve,中樞神經,thần kinh trung ương
+中枢神経系,,中枢神经系统,Central nervous system,中樞神經系統,Hệ thống thần kinh trung ương
+聴覚,,听觉,Hearing,聽覺,thính giác
+聴覚器,,听觉器官,Organ of hearing,聽覺器官,bộ máy thính giác
+感覚器（聴覚）,,感觉器官（听觉）,sensory organs (hearing),感覺器官（聽覺）,giác quan (thính giác)
+腸管,,肠道,Bowel,腸道,đường ruột
+内分泌系,,内分泌系统,Endocrine system,內分泌系統,hệ thống nội tiết
+脳,,脑部,Brain,腦部,óc
+脳血液,,脑部血液,Cerebral blood,腦部血液,máu não
+脳神経系,,脑神经系统,cranial nervous system,腦神經系統,hệ thống thần kinh sọ
+肺,,肺,Lung,肺,phổi
+肺吸入,,肺部吸入,Lung inhalation,肺部吸入,Lung hít
+肺水腫,,肺水肿,Pulmonary edema,肺水腫,phù phổi
+泌尿器,,泌尿器官,Urology,泌尿器官,cơ quan tiết niệu
+皮膚,,皮肤,Skin,皮膚,da
+皮膚付属器,,皮肤附属器官,Skin appendages,皮膚附屬器官,Phụ Skin
+爪,,指甲,nail,指甲,móng tay
+鼻,,鼻,Nose,鼻,mũi
+鼻腔,,鼻腔,Nasal cavity,鼻腔,khoang mũi
+鼻腔（嗅上皮）,,鼻腔（嗅觉上皮）,Nasal cavity (olfactory epithelium),鼻腔（嗅覺上皮）,Khoang mũi (biểu mô khứu giác)
+鼻粘膜,,鼻粘膜,Nasal mucosa,鼻粘膜,niêm mạc mũi
+副腎,,副肾,Adrenal gland,副腎,tuyến thượng thận
+副生殖器,,副生殖器,Accessory reproductive organ,副生殖器,Cơ quan sinh sản phụ
+末梢神経系,,末梢神经系统,Peripheral nervous system,末梢神經系統,Hệ thần kinh ngoại biên
+免疫系,,免疫系统,Immune system,免疫系統,hệ thống miễn dịch
+毛脱毛症,,脱毛症,Alopecia hair,脫毛症,Rụng tóc
+毛（脱毛症）,,头发（脱发）,Hair (Alopecia),头发(脱发),tóc (rụng tóc)
+毛,,头发,hair,頭髮,tóc
+毛髪,,头发,hair,頭髮,tóc
+卵巣,,卵巢,Ovary,卵巢,noãn sào
+嗅覚器,,嗅觉器官,Olfactory organ,嗅覺器官,cơ quan khứu giác
+脾臓,,脾脏,Spleen,脾臟,tỳ tạng
+膀胱,,膀胱,Bladder,膀胱,bọng đái
+膵,,胰,Pancreas,胰,tuyến tụy
+膵臓,,胰腺,Pancreas,胰腺,tụy tạng
+化学品分類、警告標識及び警告性説明安全規範,,化学品分类、警告标识及警告性说明安全规范,,化學品分類、警告標識及警告性說明安全規範,Hóa chất phân loại_ dấu hiệu cảnh báo và cảnh báo các chỉ tiêu an toàn giải thích
+GHS基づく化学品標識規範,,基于GSH的化学品标识规范,,基於GSH的化學品標識規範,GHS dựa trên các chỉ tiêu hoá chất ghi nhãn
+区分１,,分类1,Category 1,分類1,loại 1
+区分1,,分类1,Category 1,分類1,loại 1
+区分２,,分类2,Category 2,分類2,loại 2
+区分2,,分类2,Category 2,分類2,loại 2
+区分３,,分类3,Category 3,分類3,loại 3
+区分3,,分类3,Category 3,分類3,loại 3
+区分４,,分类4,Category 4,分類4,loại 4
+区分4,,分类4,Category 4,分類4,loại 4
+区分５,,分类5,Category 5,分類5,loại 5
+区分5,,分类5,Category 5,分類5,loại 5
+区分外,,未分类,Not classified,未分類,không phân loại
+分類できない,,无法分类,Classification not possible,無法分類,Điều đó không thể được phân loại
+区分に該当しない（分類対象外）,,非分类对象,Excluded from classification,非分類對象,Không thuộc diện phân loại
+区分に該当しない(分類対象外),,非分类对象,Excluded from classification,非分類對象,Không thuộc diện phân loại
+区分に該当しない,,非分类对象,Excluded from classification,非分類對象,Không thuộc diện phân loại
+分類対象外,,非分类对象,Excluded from classification,非分類對象,Không thuộc diện phân loại
+区分１Ａ,,分类1A,Category 1A,分類1A,Thể loại 1A
+区分1A,,分类1A,Category 1A,分類1A,Thể loại 1A
+区分１Ｂ,,分类1B,Category 1B,分類1B,Thể loại 1B
+区分1B,,分类1B,Category 1B,分類1B,Thể loại 1B
+区分1、B,,分类1_B,Category 1_B,分類1_B,Thể loại 1_B
+区分1C,,分类1C,Category 1C,分類1C,Thể loại 1C
+区分２Ａ,,分类2A,Category 2A,分類2A,Thể loại 2A
+区分2A,,分类2A,Category 2A,分類2A,Thể loại 2A
+区分２Ｂ,,分类2B,Category 2B,分類2B,Thể loại 2B
+区分2B,,分类2B,Category 2B,分類2B,Thể loại 2B
+等級1.1,,第1.1项,Division 1.1,第1.1項,Sư đoàn 1.1
+等級1.2,,第1.2项,Division 1.2,第1.2項,Sư đoàn 1.2
+等級1.3,,第1.3项,Division 1.3,第1.3項,Sư đoàn 1.3
+等級1.4,,第1.4项,Division 1.4,第1.4項,Sư đoàn 1.4
+等級1.5,,第1.5项,Division 1.5,第1.5項,Sư đoàn 1.5
+等級1.6,,第1.6项,Division 1.6,第1.6項,Sư đoàn 1.6
+1、2、4-ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝ,,偏三甲苯 ,1_2_4 - Trimethylbenzene,偏三甲苯,1_2_4-trimetyl benzen
+3-ｲｿｼｱﾅﾄﾒﾁﾙ-3、5、5-ﾄﾘﾒﾁﾙｼｸﾛﾍｷｼﾙ=ｲｿｼｱﾈｰﾄ,,异佛尔酮二异氰酸酯,3 - isocyanatomethyl 5_5 - trimethyl-hexyl isocyanate,異佛爾酮二異氰酸酯,3-isocyanatomethyl-3_5_5-trimethyl xyclohexyl =isocyanate 
+n-ﾌﾞﾀﾉｰﾙ,,n-丁醇,n-butanol,正丁醇,N-butanol
+ﾉﾙﾏﾙﾌﾞﾀﾉｰﾙ,,n-丁醇,N-butanol,正丁醇,N-butanol
+ｱｸﾘﾙ樹脂,,丙烯酸树脂,Acrylic resin,丙烯酸樹脂,nhựa acrylic
+ｱﾙﾐﾆｳﾑ顔料,,铝颜料,Aluminum pigment,鋁顏料,sắc tố nhôm
+ｱﾙﾐ顔料,,铝颜料,Aluminum pigment,鋁顏料,sắc tố nhôm
+ｱﾙﾐﾆｳﾑﾍﾟｰｽﾄ,,铝膏体,Aluminum paste,鋁膏體,dán nhôm
+ｱﾙﾐﾆｳﾑ,,铝,Aluminum,鋁,Nhôm
+ｲｿﾎﾛﾝ,,异佛尔酮,Isophorone,異佛爾酮,Isophorone
+ｲﾝﾃﾞﾝ,,茚,Indene,茚,indene
+ｴﾁﾙﾍﾞﾝｾﾞﾝ,,乙基苯,Ethylbenzene,乙基苯,ethylbenzene
+ｷｼﾚﾝ,,二甲苯,Xylene,二甲苯,xylene
+ｼﾞｲｿﾌﾞﾁﾙｹﾄﾝ,,二异丁基甲酮,Diisobutyl ketone,二異丁基甲酮,Diisobutyl xeton
+Diisobutyl ketone,,二异丁基甲酮,Diisobutyl ketone,二異丁基甲酮,Diisobutyl xeton
+ｼｸﾛﾍｷｻﾉﾝ,,环己酮,Cyclohexanone,環己酮,Cyclohexanone
+石油樹脂,,石油树脂,Petroleum resin,石油樹脂,dầu khí nhựa
+その他添加剤、有機溶剤等,,其他添加剂、有机溶剂等,Other additives_ such as organic solvents,其他添加劑、有機溶劑等,Phụ gia khác_ dung môi hữu cơ_ vv
+ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝ,,三甲基苯,Trimethylbenzene,三甲基苯,TRIMETHYLBENZENE
+ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝ（混合物）,,三甲基苯（混合物）,Trimethylbenzene (mixture),三甲基苯（混合物）,Benzen trimethyl (hỗn hợp)
+ﾄﾘﾚﾝｼﾞｲｿｼｱﾈｰﾄ,,甲苯二异氰酸酯,Tolylene diisocyanate,甲苯二異氰酸酯,Tolylenediisocyanate
+ﾄﾙｴﾝ,,甲苯,Toluene,甲苯,chất hóa học
+ﾅﾌﾀﾚﾝ,,石脑油精,Naphthalene,石腦油精,thạch du linh
+ﾉﾅﾝ,,正壬烷,Nonane,正壬烷,nônan
+ﾌｪﾉｰﾙ樹脂,,酚醛树脂,Phenolic resin,酚醛樹脂,nhựa phenolic
+ﾎﾟﾘｲｿｼｱﾈｰﾄ樹脂,,聚异氰酸盐树脂,Polyisocyanate resin,聚異氰酸鹽樹脂,Nhựa isocyanate Poly
+ﾎﾟﾘｴｽﾃﾙ樹脂,,聚酯树脂,Polyester resin,聚酯樹脂,nhựa polyester
+ﾎﾟﾘﾌﾞﾀｼﾞｴﾝ樹脂,,聚丁二烯树脂,Polybutadiene resin,聚丁二烯樹脂,nhựa polybutadiene
+密着付与樹脂,,粘着树脂,Adhesion imparting resin,粘著樹脂,Nhựa truyền đạt độ bám dính
+ﾐﾈﾗﾙｽﾋﾟﾘｯﾄ,,石油精,Mineral spirits,石油精,tinh thần khoáng sản
+ﾒﾁﾙｲｿﾌﾞﾁﾙｹﾄﾝ,,甲基异丁基甲酮,Methyl isobutyl ketone,甲基異丁基甲酮,Methyl isobutyl ketone
+ﾒﾁﾙｴﾁﾙｹﾄﾝ,,甲乙酮,Methyl ethyl ketone,甲乙酮,methyl ethyl ketone
+高沸点芳香族ナフサ,,高沸点溶剂石脑油,High-boiling aromatic naphtha,高沸點溶劑石腦油,Cao sôi naphtha thơm
+酢酸ﾋﾞﾆﾙ,,醋酸乙烯,Vinyl acetate,乙酸乙烯酯,vinyl acetate
+酢酸ｴﾁﾙ,,乙酸乙酯,Ethyl acetate,乙酸乙酯,ethyl acetate
+酢酸ﾌﾞﾁﾙ,,乙酸丁酯,Butyl acetate,乙酸丁酯,butyl acetate
+酢酸-n-ﾌﾞﾁﾙ,,乙酸丁酯,Butyl acetate,乙酸丁酯,Butyl axit axetic -N
+低沸点芳香族ナフサ,,低沸点溶剂石脑油,Low-boiling aromatic naphtha,低沸點溶劑石腦油,Low-sôi naphtha thơm
+ｷｼﾚﾝ(ｴﾁﾙﾍﾞﾝｾﾞﾝ),,二甲苯(乙基苯),Xylene (ethylbenzene).,二甲苯(乙基苯),Xylen (ethylbenzen)
+銀色液体,,銀色液体,Silver Liquid,銀色液體,Chất lỏng bạc
+n-ﾍｷｻﾝ,,正己烷,n-hexane,正己烷,n-hexane
+ﾍﾌﾟﾀﾝ,,庚烷,Heptane,庚烷,Heptan
+ｵｸﾀﾝ,,辛烷值,Octane,辛烷值,Octan
+ﾌﾞﾀﾝ,,丁烷,Butane,丁烷,Butan
+ﾍﾟﾝﾀﾝ,,戊烷,Pentane,戊烷,Pentane
+ブチルセロソルブ,,丁基溶纤,Butyl cellosolve,丁基溶纖,Butyl cellosolve
+ﾌﾞﾁﾙｾﾛｿﾙﾌﾞ,,丁基溶纤,Butyl cellosolve,丁基溶纖,Butyl cellosolve
+ﾒﾀﾉｰﾙ,,甲醇,Methanol,甲醇,Methanol
+メタノール,,甲醇,Methanol,甲醇,Methanol
+ｴﾀﾉｰﾙ,,乙醇,Ethanol,乙醇,Ethanol
+硝化綿,,硝基纤维素,Soluble nitrocellulose,硝基纖維素,Nitrifying bông
+ｲｿﾌﾟﾛﾊﾟﾉｰﾙ,,异丙醇,Isopropanol,異丙醇,Isopropanol
+ｲｿﾌﾟﾛﾋﾟﾙｱﾙｺｰﾙ,,异丙醇,Isopropyl alcohol,異丙醇,Cồn isopropyl
+ﾌﾟﾛﾋﾟﾙｱﾙｺｰﾙ,,丙醇,Propyl alcohol,丙醇,Rượu propyl
+ｲｿﾌﾞﾁﾙｱﾙｺｰﾙ,,异丁醇,Isobutyl alcohol,異丁醇,Cồn isobutyl
+酢酸ｲｿﾌﾞﾁﾙ,,醋酸异丁酯,Isobutyl acetate,醋酸異丁酯,Isobutyl axetat
+ﾎﾙﾑｱﾙﾃﾞﾋﾄﾞ,,甲醛,Formaldehyde,甲醛,Formaldehyde
+ｾﾛｿﾙﾌﾞｱｾﾃｰﾄ,,乙二醇乙醚醋酸酯,Cellosolve acetate,乙二醇乙醚醋酸酯,Cellosolve acetate
+ﾍﾞﾝｿﾞﾌｪﾉﾝ,,二苯甲酮,Benzophenone,二苯甲酮,Benzophenon
+ｽﾁﾚﾝ,,苯乙烯,Styrene,苯乙烯,Styrene
+ﾒﾀｸﾘﾙ酸ﾒﾁﾙ,,甲基丙烯酸甲酯,Methyl methacrylate,甲基丙烯酸甲酯,Methyl methacrylate
+ｴﾁﾚﾝｸﾞﾘｺｰﾙﾓﾉ-ﾉﾙﾏﾙ-ﾌﾞﾁﾙｴｰﾃﾙ,,丁基溶纤,Butyl cellosolve,丁基溶纖,Etylen butyl etyl mono-butyl etylen glycol
+ｴﾁﾚﾝｸﾞﾘｺｰﾙﾓﾉﾌﾞﾁﾙｴｰﾃﾙ,,丁基溶纤,Butyl cellosolve,丁基溶纖,Ete monobutyl etylen glycol
+ｴﾁﾚﾝｸﾞﾘｺｰﾙﾓﾉｴﾁﾙｴｰﾃﾙｱｾﾃｰﾄ,,乙二醇单乙醚乙酸酯,Ethylene glycol monoethyl ether acetate,乙二醇單乙醚乙酸酯,Ethylen glycol monoetyl ether axetat
+ﾃﾄﾗﾋﾄﾞﾛﾒﾁﾙ無水ﾌﾀﾙ酸,,四氢甲基邻苯二甲酸酐,Tetrahydromethylphthalic anhydride,四氫甲基鄰苯二甲酸酐,Tetrahydro methyl phthalic anhydrit
+3-ﾒﾁﾙ-3-ﾒﾄｷｼﾌﾞﾁﾙｱｾﾃｰﾄ,,3-甲氧基-3-甲基丁基乙酸酯,3-Methoxy-3-Methylbutyl  acetate,3-甲氧基-3-甲基丁基乙酸酯,3-metyl-3-metoxybutyl acetate
+ｲｿﾌﾞﾀﾉｰﾙ,,异丁醇,Isobutyl alcohol,異丁醇,Isobutanol
+ﾒﾗﾐﾝ樹脂,,三聚氰胺树脂,Melamine resin,三聚氰胺樹脂,Nhựa melamine
+ｴﾎﾟｷｼ樹脂,,环氧树脂,Epoxy resin,環氧樹脂,Nhựa epoxy
+ｼﾘｺﾝ樹脂,,硅树脂,Silicon resin,矽樹脂,Nhựa Silicon
+ｸﾒﾝ,,异丙苯,Cumene,異丙苯,Cumene
+ｼﾞｸﾛﾛﾒﾀﾝ,,二氯甲烷,Dichloromethane,二氯甲烷,Dichloromethane
+ﾏﾝｶﾞﾝ及びその化合物,,锰及其化合物,Manganese Naphthenate ,錳及其化合物,Mangan và các hợp chất của nó
+ｺﾊﾞﾙﾄ及びその化合物,,钴及其化合物,Cobalt and its compounds,鈷及其化合物,Cobalt và các hợp chất của nó
+563-78-0,,2_3-二甲基-1-丁烯,2_3-Dimethyl-1-butene,2_3-二甲基-1-丁烯,563-78-0
+ﾏﾝｶﾞﾝ及びその化合物,,锰及其化合物,Manganese Octoate,錳及其化合物,Mangan và các hợp chất của nó
+ﾍｷｻﾝ,,正己烷,n-hexane,正己烷,Hexane
+ﾉﾙﾏﾙﾍｷｻﾝ,,正己烷,n-hexane,正己烷,Hexan bình thường
+ｼｸﾛﾍｷｻﾝ,,环己烷,Cyclohexane,環己烷,Cyclohexane
+ﾒﾁﾙｼｸﾛﾍｷｻﾝ,,甲基环己烷,Methyl cyclohexane,甲基環己烷,Methylcyclohexane
+ｴﾁﾙｼｸﾛﾍｷｻﾝ,,乙基环己烷,Ethylcyclohexane,乙基環己烷,Ethyl Cyclohexane
+ｸﾛﾛﾎﾙﾑ,,氯仿,Chloroform,氯仿,Chloroform
+ｼﾞｸﾒﾙﾊﾟｰｵｷｻｲﾄﾞ,,过氧化二异丙苯,Dicumyl peroxide,過氧化二異丙苯,Dicumyl peroxit
+ｼﾞｱｾﾄﾝｱﾙｺｰﾙ,,二丙酮醇,Diacetone alcohol,二丙酮醇,Rượu diacetone
+その他のﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝ,,其他三甲基苯,Other trimethylbenzene,其他三甲基苯,Các trimethylbenzene khác
+ｱｸﾘﾙ系樹脂,,丙烯酸树脂,Acrylic resin,丙烯酸樹脂,Nhựa acrylic
+ﾎﾟﾘｴｽﾃﾙ系樹脂,,聚酯树脂,Polyester resin,聚酯樹脂,Nhựa Polyester
+油変性ｳﾚﾀﾝ樹脂,,油改性的聚氨酯树脂,Oil-modified urethane resin,油改性的聚氨酯樹脂,Nhựa urethane biến đổi dầu
+カーボンブラック,,炭黑,Carbon black,炭黑,Carbon đen
+ｶｰﾎﾞﾝﾌﾞﾗｯｸ,,炭黑,Carbon black,炭黑,Carbon đen
+銅及びその化合物,,铜及其化合物,Copper and its compounds,銅及其化合物,Đồng và các hợp chất của nó
+C.I.　Pigment White 6,,C.I.颜料白6,C.I. Pigment White 6,C.I.顏料白6,C. I. Bột màu trắng 6
+水酸化ｱﾙﾐﾆｳﾑ,,氢氧化铝,Aluminum hydroxide,氫氧化鋁,Nhôm hydroxit
+第4級ｱﾐﾝ,,季胺,Quaternary amine,季胺,Amoni bậc thiều
+ﾍｸﾄﾗｲﾄ,,水辉石,Hectorite,水輝石,Hectorit
+二酸化ﾁﾀﾝ,,二氧化钛,Titanium dioxide,二氧化鈦,Titanium Dioxide
+ｲﾝﾀﾞｽﾛﾝﾌﾞﾙｰ,,颜料蓝 60,Indanthrone Blue,顏料藍 60,Induslone Blue
+ﾋﾞﾆﾙ樹脂,,乙烯基树脂,Vinyl resin,乙烯基樹脂,Nhựa Vinyl
+ｴﾎﾟｷｼ化大豆油,,环氧化大豆油,Epoxidized soybean oil,環氧化大豆油,Dầu đậu tương epoxyd hoá
+ｱｸﾘﾙ酸ﾉﾙﾏﾙ-ﾌﾞﾁﾙ,,丙烯酸丁酯,Butyl acrylate,丙烯酸丁酯,Bình thường-butyl acrylate
+天然ゴム,,天然橡胶,Natural rubber,天然橡膠,Cao su tự nhiên
+ﾆﾄﾛｾﾙﾛｰｽﾞ,,硝化棉,Nitrocellulose,硝化棉,Nitrocellulose
+ﾆﾄﾛｾﾙﾛｰｽ,,硝化棉,Nitrocellulose,硝化棉,Nitrocellulose
+2、6-ｼﾞ-ﾀｰｼｬﾘ-ﾌﾞﾁﾙ-4- ｸﾚｿﾞｰﾙ,,2_6-对二叔丁基对甲酚,2_6-Di-tert-butyl-4-cresol,2_6-對二叔丁基對甲酚,2_6-di-tert-butyl-4-cresol
+N-ﾒﾁﾙ-2-ﾋﾟﾛﾘﾄﾞﾝ,,N-甲基吡咯烷酮,N-methylpyrrolidone,N-甲基吡咯烷酮,N-metyl-2-pirolidon
+高沸点水素化脱硫ﾅﾌｻ,,石脑油加氢脱硫,Petroleum Ether,,
+1_2_4-ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝ,,1_2_4-三甲基苯,1_2_4-Trimethylbenzene,,
+ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝ,,三甲苯,Trimethylbenzene,,
+1_3_5-ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝ,,均三甲苯,1_3_5-Trimethylbenzene,,
+ｿﾙﾍﾞﾝﾄﾅﾌｻ,,溶剂油,Solvent naphtha,,
+1_4-ｼﾞｴﾁﾙﾍﾞﾝｾﾞﾝ,,1_4-二乙基苯,1_4-Diethylbenzene,,
+ｹﾛｼﾝ,,加氢脱硫煤油(石油),Kerosine (petroleum)_ hydrodesulfurized,,
+ｼﾞｸﾐﾙﾊﾟｰｵｷｻｲﾄﾞ,,过氧化二异丙苯,Dicumyl peroxide,,
+2-ﾌﾞﾀﾉﾝ-ｵｷｼﾑ,,甲乙酮肟,2-Butanone oxime,,
+2_6-ｼﾞ-ﾀｰｼｬﾘｰﾌﾞﾁﾙ-4-ｸﾚｿﾞｰﾙ,,2_6-二-叔丁基-4-甲基苯酚,Butylated Hydroxytoluene,,
+酢酸酪酸ｾﾙﾛｰｽ,,醋酸丁酸纤维素,Cellulose_ acetate butanoate,醋酸丁酸纖維素,Chất cellulose acetate mayrat
+1、3、5-ﾄﾘﾒﾁﾙﾍﾞﾝｾﾞﾝ,,均三甲苯,1_3_5-trimethylbenzene,均三甲苯,1_3_5-TRIMETHYLBENZENE
+添加剤,,添加剂,Additive,添加劑,Phụ gia
+硬化剤,,硬化剂,,硬化劑,chất đóng rắn
+硬化助剤,,硬化助剂,,硬化助劑,Viện trợ
+分散剤,,分散剂,Dispersant,分散劑,Phân tán
+溶剤,,溶　剂,Solvent,溶劑,Dung môi
+XYLENES,,二甲苯,XYLENES,二甲苯,XYLENES
+水,,水,Water,水,Nước
+黄褐色透明液体,,黄棕色透明液体,Tan transparent liquid,黃棕色透明液體,Chất lỏng trong suốt màu vàng
+黒色液体,,黑色液体,Black liquid,黑色液體,Chất lỏng đen
+青色透明液体,,蓝色透明液体,Blue transparent liquid,藍色透明液體,Chất lỏng trong suốt màu xanh
+青色液体,,蓝色液体,Blue liquid,藍色液體,Chất lỏng xanh
+白色液体,,白色液体,White liquid,白色液體,Chất lỏng trắng
+白濁液体,,白浊液体,White cloudy liquid,白濁液體,Chất lỏng có mây
+微白濁液体,,微白浊液体,Slightly cloudy liquid,微白濁液體,Micro trắng chất lỏng
+淡褐色透明液体,,淡棕色透明液体,Pale Brown transparent liquid,淡棕色透明液體,Chất lỏng trong suốt màu nâu nhạt
+淡黄色白濁液体,,淡黄色混浊液体,Pale yellow cloudy liquid,淡黃色混濁液體,Chất lỏng màu vàng đậm
+茶褐色濁液体,,褐色浑浊液体,Brownish turbid liquid,褐色渾濁液體,Mangan và các hợp chất của nó
+乳白色半透明液体,,乳白色半透明液体,Milky white translucent liquid,乳白色半透明液體,Cobalt và các hợp chất của nó
+橙色液体,,橙色的液体,Orange liquid,橙色的液體,563-78-0
+微白色透明液体,,细白透明液体,Pale white transparent liquid,細白透明液體,Chất lỏng trong suốt trong suốt
+微白色液体,,细白液,Pale white liquid,細白液,Chất lỏng siêu nhỏ
+赤褐色透明液体,,红棕色透明液体,Reddish brown transparent liquid,紅棕色透明液體,Chất lỏng trong suốt màu nâu đỏ
+褐色液体,,棕色液体,Brown liquid,棕色液體,Chất lỏng màu nâu
+淡黄色透明液体,,淡黄色透明液体,Pale yellow transparent liquid,淡黃色透明液體,Pale lỏng màu vàng trong suốt
+黄色透明液体,,黄色透明液体,Yellow transparent liquid,黃色透明液體,Chất lỏng màu vàng trong suốt
+淡桃色～緑色透明液体,,淡粉色的～绿色透明液体,Pale pink to green transparent liquid,淡粉色的～綠色透明液體,Màu hồng nhạt với chất lỏng màu xanh lá cây trong suốt
+茶色～黄色液体,,棕－黄色液体,Brown to yellow liquid,棕－黃色液體,Chất lỏng màu nâu vàng
+黄色液体,,黄色液体,Yellow liquid,黃色液體,Chất lỏng màu vàng
+乳黄白色液体,,乳白色液体,Milky white liquid,乳白色液體,Chất lỏng trắng sữa
+乳薄白色液体,,乳白色液体,Milky white liquid,乳白色液體,Chất lỏng trắng sữa
+褐色透明,,棕色透明,Brown transparent,棕色透明,Màu nâu trong suốt
+淡赤色透明液体,,淡红色透明液体,Pale red transparent liquid,淡紅色透明液體,Chất lỏng trong suốt sáng màu đỏ
+淡黄色透明液体,,淡黄色透明液体,Pale yellow transparent liquid,淡黃色透明液體,Chất lỏng màu vàng nhạt
+赤色液体,,红色的液体,Red liquid,紅色的液體,Ánh sáng màu vàng hơi đục
+淡黄色微白濁液体,,稍微多云淡黄色液体,Slightly cloudy pale yellow liquid,稍微多雲淡黃色液體,Ánh sáng màu vàng hơi đục
+茶褐色透明液体,,清除棕色液体,Brown transparent liquid,清除棕色液體,Chất lỏng trong suốt màu nâu
+微黄色透明液体,,微黄色透明液体,Pale yellow transparent liquid,微黃色透明液體,Chất lỏng trong suốt màu vàng nhạt
+無色透明液体,,无色透明液体,Clear_ colorless liquid,無色透明液體,Chất lỏng trong suốt không màu
+褐色透明液体,,棕色透明液体,Brown transparent liquid,棕色透明液體,Chất lỏng trong suốt màu nâu
+―,,―,―,―,―
+不安定火薬類,不安定火薬類,不稳定爆炸物类,,不穩定爆炸物類,Chất nổ không ổn định
+爆発物：大量爆発危険性,爆発物：大量爆発危険性,爆炸物：大量爆炸危险性,,爆炸物：大量爆炸危險性,Chất nổ: một số lượng lớn các mối nguy hiểm nổ
+爆発物：激しい飛散危険性,爆発物：激しい飛散危険性,爆炸物：剧烈的飞散危险性,,爆炸物：劇烈的飛散危險性,Chất nổ: nguy cơ tán xạ bạo lực
+爆発物：火災、爆風または飛散危険性,爆発物：火災、爆風または飛散危険性,爆炸物：火灾、爆炸气浪或飞散危险性,,爆炸物：火災、爆炸氣浪或飛散危險性,Chất nổ: nguy cơ cháy_ nổ hoặc tán xạ
+火災または飛散危険性,火災または飛散危険性,火灾或飞散危险性,,火災或飛散危險性,Nguy cơ cháy hoặc bay
+火災時に大量爆発のおそれ,火災時に大量爆発のおそれ,火灾时可能发生大量爆炸,,火災時可能發生大量爆炸,Một số lượng lớn các vụ nổ có thể xảy ra trong một đám cháy
+極めて可燃性・引火性の高いガス,極めて可燃性・引火性の高いガス,极度易燃气体,,極度易燃氣體,Khí cực kỳ dễ cháy
+可燃性・引火性ガス,可燃性・引火性ガス,易燃气体,,易燃氣體,Khí dễ cháy
+極めて可燃性・引火性の高いエアゾール,極めて可燃性・引火性の高いエアゾール,极度易燃气溶胶,,極度易燃氣溶膠,Vô trùng dễ cháy aerosol
+可燃性・引火性のエアゾール,可燃性・引火性のエアゾール,易燃气溶胶,,易燃氣溶膠,Bình phun dễ cháy
+発火または火災助長のおそれ：酸化性物質,発火または火災助長のおそれ：酸化性物質,可能会起火或助长火势：氧化性物质,,可能會起火或助長火勢：氧化性物質,Có thể bắt lửa hoặc khuyến khích cháy: chất oxy hóa
+加圧ガスを含有：熱すると爆発のおそれ,加圧ガスを含有：熱すると爆発のおそれ,含有加压气体：温度升高时可能会引发爆炸,,含有加壓氣體：溫度升高時可能會引發爆炸,Chứa khí nén: có thể gây nổ khi nhiệt độ tăng
+深冷液化ガスを含有：凍傷または傷害のおそれ,深冷液化ガスを含有：凍傷または傷害のおそれ,含有极低温液化气：可能造成冻伤或其他伤害,,含有極低溫液化氣：可能造成凍傷或其他傷害,Chứa khí hoá lỏng ở nhiệt độ cực thấp: có thể gây tê cóng hoặc hư hại khác
+熱すると爆発のおそれ,熱すると爆発のおそれ,温度升高时可能会引发爆炸,,溫度升高時可能會引發爆炸,Có thể gây nổ khi nhiệt độ tăng
+熱すると火災や爆発のおそれ,熱すると火災や爆発のおそれ,温度升高时可能会引发火灾或爆炸,,溫度升高時可能會引發火災或爆炸,Có thể gây cháy hoặc nổ khi nhiệt độ tăng
+熱すると火災のおそれ,熱すると火災のおそれ,温度升高时可能会引发火灾,,溫度升高時可能會引發火災,Có thể gây ra hỏa hoạn khi nhiệt độ tăng
+空気に触れると自然発火,空気に触れると自然発火,与空气接触会自燃,,與空氣接觸會自燃,Tiếp xúc với không khí sẽ tự bốc cháy
+自己発熱：火災のおそれ,自己発熱：火災のおそれ,自发热：可能会引发火灾,,自發熱：可能會引發火災,Tự sưởi ấm: có thể gây ra hỏa hoạn
+大量の場合自己発熱,火災のおそれ,大量の場合自己発熱,火災のおそれ,大量时会自发热；可能会引发火灾,Rất nhiều tự sưởi ấm_ có thể gây ra hỏa hoạn
+水に触れると自然発火するおそれのある可燃性・引火性ガスを発生,水に触れると自然発火するおそれのある可燃性・引火性ガスを発生,与水接触会产生能够自燃的易燃气体,,與水接觸會產生能夠自燃的易燃氣體,Tiếp xúc với nước tạo ra khí dễ cháy tự bốc cháy
+水に触れると可燃性・引火性ガスを発生,水に触れると可燃性・引火性ガスを発生,与水接触会产生易燃气体,,與水接觸會產生易燃氣體,Tiếp xúc với nước tạo ra khí dễ cháy
+火災または爆発のおそれ：強酸化性物質,火災または爆発のおそれ：強酸化性物質,可能引发火灾或爆炸：强氧化性物质,,可能引發火災或爆炸：強氧化性物質,Có thể gây cháy hoặc nổ: các chất oxy hóa mạnh
+火災助長のおそれ：酸化性物質,火災助長のおそれ：酸化性物質,可能助长火势：氧化性物质,,可能助長火勢：氧化性物質,Có thể châm lửa: chất oxy hóa
+金属腐食のおそれ,金属腐食のおそれ,可能腐蚀金属,,可能腐蝕金屬,Có thể ăn mòn kim loại
+火災、爆風または飛散危険性；鈍感化剤が減少した場合には爆発の危険性の増加,,火灾、爆炸投射危险； 如果脱敏剂减少、爆炸风险增加,Fire, blast projection hazard, increased risk of explosion if desensitized agent is reduced
+火災または飛散危険性；鈍感化剤が減少した場合には爆発の危険性の増加,,火灾或投影危险； 如果脱敏剂减少、爆炸风险增加,Fire or projection hazard, increased risk of explosion if desensitized agent is reduced,火災或投影危險； 如果脫敏劑減少、爆炸風險增加
+火災または飛散危険性；鈍感化剤が減少した場合には爆発の危険性の増加,,火灾或投影危险； 如果脱敏剂减少、爆炸风险增加,Fire or projection hazard, increased risk of explosion if desensitized agent is reduced,火災或投影危險； 如果脫敏劑減少、爆炸風險增加
+火災の危険性；鈍感化剤が減少した場合には爆発の危険性の増加,,火灾危险； 如果脱敏剂减少、爆炸风险增加,Fire hazard, increased risk of explosion if desensitized agent is reduced,火災危險； 如果脫敏劑減少、爆炸風險增加
+使用前に取扱説明書を入手すること。,使用前に取扱説明書を入手すること。, 在使用前获取特别指示。, Obtain special instructions before use.,在使用前獲取特別指示。,Cần có hướng dẫn đặc biệt trước khi dùng
+すべての安全注意を読み理解するまで取り扱わないこと,すべての安全注意を読み理解するまで取り扱わないこと,在读懂所有安全防范措施之前切勿搬动。,Do not handle until all safety precautions have been read and understood. ,在讀懂所有安全防範措施之前切勿搬動。,Không sử dụng nếu chưa đọc và hiểu hết các biện pháp đảm bảo an toàn
+熱/火花/裸火/高温のもののような着火源から遠ざけること。―禁煙。,熱/火花/裸火/高温のもののような着火源から遠ざけること。―禁煙。,远离热源/火花/明火/热表面。――  禁止吸烟。,Keep away from heat/sparks/open flames/hot surfaces.  – No smoking.,遠離熱源/火花/明火/熱表面。 ―― 禁止吸煙。,Giữ xa nguồn đánh lửa như lửa nóng / tia lửa / lửa mở / nhiệt độ cao. - Không hút thuốc.
+炎および高温のものから遠ざけること。,炎および高温のものから遠ざけること。,远离火焰及高温物品。,,遠離火焰及高溫物品。,
+熱から遠ざけること。,熱から遠ざけること。,远离热源。,,遠離熱源。,
+裸火または高温の白熱体に噴霧しないこと。,裸火または高温の白熱体に噴霧しないこと。,切勿喷洒在明火或其他点火源上。,Do not spray on an open flame or other ignition source. ,切勿噴灑在明火或其他點火源上。,Không được xịt vào ngọn lửa hoặc nguồn lửa khác.
+空気に接触させないこと。,空気に接触させないこと。, 不得与空气接触。, Do not allow contact with air. ,不得與空氣接觸。,Đừng đưa vào tiếp xúc với không khí.
+激しい反応と火災発生の危険があるため、水と接触させないこと。,激しい反応と火災発生の危険があるため、水と接触させないこと。, 因会发生剧烈反应和可能发生闪燃、需避免任何与水接触的可能。, Keep away from any possible contact with water_ because of violent reaction and possible flash fire. ,因會發生劇烈反應和可能發生閃燃、需避免任何與水接觸的可能。,Đừng để nó tiếp xúc với nước vì có nguy cơ phản ứng dữ dội và hỏa hoạn.
+湿気を遮断し、不活性ガス下で取り扱うこと。,湿気を遮断し、不活性ガス下で取り扱うこと。,阻隔湿气、在惰性气体下使用。,,阻隔濕氣、在惰性氣體下使用。,
+（製造者/供給者または規制所管官庁が指定する禁忌物質）...から遠ざけること。,（製造者/供給者または規制所管官庁が指定する禁忌物質）...から遠ざけること。,远离...（厂商/供应商或主管部门指定的禁忌物质）。,,遠離...（廠商/供應商或主管部門指定的禁忌物質）。,
+可燃物から遠ざけること。,可燃物から遠ざけること。,远离可燃物。,,遠離可燃物。,
+衣類および他の可燃物から遠ざけること。,衣類および他の可燃物から遠ざけること。,远离衣服以及其他可燃物。,Keep/Store away from clothing/.../combustible materials. ,遠離衣服以及其他可燃物。,Tránh xa quần áo và các vật liệu dễ cháy khác.
+可燃物/（製造者/供給者または規制所管官庁が指定する他の禁忌物質）...と混合を回避するために予防策を取ること。,可燃物/（製造者/供給者または規制所管官庁が指定する他の禁忌物質）...と混合を回避するために予防策を取ること。,采 取 一 切 防 范 措 施 、 避 免 与 可 燃 物/……混合。,Take any precaution to avoid mixing with combustibles/…,採取一切防範措施、 避免與可燃物/……混合。,Thực hiện các biện pháp phòng ngừa để tránh trộn lẫn với chất dễ cháy / (nhà sản xuất / nhà cung cấp hoặc các chất chống chỉ định khác được chỉ định bởi cơ quan quản lý) ....
+..にて湿らせておくこと。（乾燥により爆発危険性が増す場合は、製造または運転プロセスに必要の場合を除き、製造者/供給者または規制所管官庁が指定する適切な物質で湿らせて保管すること。例：ニトロセルロース）,..にて湿らせておくこと。（乾燥により爆発危険性が増す場合は、製造または運転プロセスに必要の場合を除き、製造者/供給者または規制所管官庁が指定する適切な物質で湿らせて保管すること。例：ニトロセルロース）,用……保持湿润。,Keep wetted with …,用……保持濕潤。,.. mà bạn làm ẩm bằng.
+涼しい所に置き、日光を避けること。,涼しい所に置き、日光を避けること。,保存在阴凉场所、避开阳光。,,保存在陰涼場所、避開陽光。,Giữ nó ở nơi mát mẻ và tránh ánh sáng mặt trời.
+容器を密閉しておくこと。,容器を密閉しておくこと。,保持容器密闭。,Keep container tightly closed. ,保持容器密閉。,Giữ thùng chứa đóng kín
+他の容器に移し替えないこと。,他の容器に移し替えないこと。,只能在原容器中存放。,Keep only in original container. ,只能在原容器中存放。,Không chuyển sang thùng chứa khác.
+（火薬類が静電気に敏感である場合は）容器および受器を接地すること。,（火薬類が静電気に敏感である場合は）容器および受器を接地すること。,（对爆炸物或静电敏感时）将容器及积液罐接地。,,（對爆炸物或靜電敏感時）將容器及積液罐接地。,
+（静電気に敏感な物質を積みなおす場合は）容器および受器を接地すること。,（静電気に敏感な物質を積みなおす場合は）容器および受器を接地すること。,容器和接收设备接地/等势联接。,Ground/bond container and receiving equipment. ,容器和接收設備接地/等勢聯接。,Tiếp đất/đóng chặt thùng chứa và thiết bị tiếp nhận
+（静電気に敏感な物質を積みなおす場合は）（製品が危険有害な気体を発生させるような揮発性の場合は）容器および受器を接地すること。,（静電気に敏感な物質を積みなおす場合は）（製品が危険有害な気体を発生させるような揮発性の場合は）容器および受器を接地すること。,容器和接收设备接地/等势联接。,Ground/bond container and receiving equipment. ,容器和接收設備接地/等勢聯接。,
+静電気放電に対する予防措置を講ずること。,静電気放電に対する予防措置を講ずること。,采取防止静电放电的措施。 ,Take precautionary measures against static discharge. ,採取防止靜電放電的措施。,Thực hiện các biện pháp phòng ngừa để chống lại sự xả tĩnh điện
+（製造者/供給者または規制所管官庁が指定するその他...を含み、）防爆型の電気機器/換気装置/照明機器/...機器を使用すること。,（製造者/供給者または規制所管官庁が指定するその他...を含み、）防爆型の電気機器/換気装置/照明機器/...機器を使用すること。,使用防爆的电气/通风/照明/……/设备。,Use explosion-proof electrical/ventilating/lig ting/.../equipment. ,使用防爆的電氣/通風/照明/……/設備。,Sử dụng thiết bị điện chống cháy nổ / thiết bị thông gió / thiết bị chiếu sáng / ... thiết bị.
+（粉塵雲が発生する可能性がある場合）防爆型の電気機器/換気装置/照明機器/...（製造者/供給者または規制所管官庁が指定するその他の）機器を使用すること。,（粉塵雲が発生する可能性がある場合）防爆型の電気機器/換気装置/照明機器/...（製造者/供給者または規制所管官庁が指定するその他の）機器を使用すること。,（可能产生粉尘云时）使用防爆型电气机器/通风装置/照明机器/...（厂商/供应商或主管部门指定的其他）机器。,,（可能產生粉塵雲時）使用防爆型電氣機器/通風裝置/照明機器/...（廠商/供應商或主管部門指定的其他）機器。,Sử dụng thiết bị điện chống cháy nổ / thiết bị thông gió / thiết bị chiếu sáng / ... thiết bị.
+火花を発生しない工具を使用すること。,火花を発生しない工具を使用すること。,只能使用不产生火花的工具。,Use only non-sparking tools.,只能使用不產生火花的工具。,Chỉ sử dụng các dụng cụ không đánh tia lửa điện
+粉砕/衝撃/摩擦のような乱暴な取扱いをしないこと。,粉砕/衝撃/摩擦のような乱暴な取扱いをしないこと。,不得研磨/冲击/……/摩擦。,Do not subject to grinding/shock/…/friction.,不得研磨/衝擊/……/摩擦。,Không xử lý thô như mài / tác động / ma sát.
+加圧容器：使用後穴をあけたり燃やしたりしないこと。,加圧容器：使用後穴をあけたり燃やしたりしないこと。,压力容器：切勿穿孔或焚烧、即使不再使用。,Pressurized container:  Do not pierce or burn_ even after use.,壓力容器：切勿穿孔或焚燒、即使不再使用。,Bình chứa áp suất: Không đâm xuyên hoặc đốt lỗ sau khi sử dụng.
+粉塵/ヒューム/ガス/ミスト/蒸気/スプレーを吸入しないこと。,粉塵/ヒューム/ガス/ミスト/蒸気/スプレーを吸入しないこと。,不要吸入粉尘/烟/气体/烟雾/蒸气/喷雾。,Do not breathe dust/fume/gas/mist/vapours/spray. ,不要吸入粉塵/煙/氣體/煙霧/蒸氣/噴霧。,Không hít bụi/khói/khí/sương/hơi/bụi nước
+（使用中に吸入されうる粒子が発生するかもしれない場合、）粉塵またはミストを吸入しないこと。,（使用中に吸入されうる粒子が発生するかもしれない場合、）粉塵またはミストを吸入しないこと。,（有可能会产生一些粒子、在使用时会被人体吸入时、）不吸入粉尘或雾气。,Do not breathe dust/fume/gas/mist/vapours/spray. ,（有可能會產生一些粒子、在使用時會被人體吸入時、）不吸入粉塵或霧氣。,Không hít bụi hoặc sương.
+眼、皮膚、衣類に付けないこと。,眼、皮膚、衣類に付けないこと。,严防进入眼中、接触皮肤或衣服。,Do not get in eyes_ on skin_ or on clothing. ,嚴防進入眼中、接觸皮膚或衣服。,Mắt_ da_ hãy cẩn thận để không để quần áo.
+妊娠中/授乳期中は接触を避けること。,妊娠中/授乳期中は接触を避けること。,怀孕/哺乳期间避免接触。,Avoid contact during pregnancy/while nursing. ,懷孕/哺乳期間避免接觸。,Tránh tiếp xúc trong khi mang thai / trong khi cho con bú.
+粉塵/ヒューム/ガス/ミスト/蒸気/スプレーの吸入を避けること。,粉塵/ヒューム/ガス/ミスト/蒸気/スプレーの吸入を避けること。,避免吸入粉尘/烟/气体/烟雾/蒸气/喷雾。,Avoid breathing dust/fume/gas/mist/vapours/spray. ,避免吸入粉塵/煙/氣體/煙霧/蒸氣/噴霧。,Tránh hít phải bụi / khói / khí / hơi / hơi nước / phun.
+屋外または換気の良い場所でのみ使用すること。,屋外または換気の良い場所でのみ使用すること。,只能在室外或通风良好之处使用。,Use only outdoors or in a well-ventilated area. ,只能在室外或通風良好之處使用。,Chỉ sử dụng ngoài trời hoặc ở khu vực thông gió tốt
+（必要な時以外は）環境への放出を避けること。,（必要な時以外は）環境への放出を避けること。,避免释放到环境中。,Avoid release to the environment. ,避免釋放到環境中。,Tránh phát tán ra môi trườn
+この製品を使用する時に、飲食または喫煙をしないこと。,この製品を使用する時に、飲食または喫煙をしないこと。,使用本产品时不要进食、饮水或吸烟。,Do not eat_ drink or smoke when using this product.,使用本產品時不要進食、飲水或吸煙。,Không ăn_ uống hoặc hút thuốc khi đang sử dụng sản phẩm này
+汚染された作業衣は作業場から出さないこと。,汚染された作業衣は作業場から出さないこと。,受沾染的工作服不得带出工作场地。,Contaminated work clothing should not be allowed out of the workplace. ,受沾染的工作服不得帶出工作場地。,quần áo làm việc ô nhiễm không được phép ra khỏi nơi làm việc.
+取扱い後はよく洗うこと。,取扱い後はよく洗うこと。, 作业后彻底清洗……。,Wash ... thoroughly after handling. ,作業後徹底清洗……。,Rửa thật kỹ sau khi xử lý.
+取扱い後はよく手を洗うこと。,取扱い後はよく手を洗うこと。,使用后应仔细洗手。,Wash ... thoroughly after handling. ,使用後應仔細洗手。,Rửa tay thật kỹ sau khi xử lý.
+（製造者/供給者または規制所管官庁が指定する）呼吸用保護具を着用すること。,（製造者/供給者または規制所管官庁が指定する）呼吸用保護具を着用すること。, 戴呼吸防护装置。,Wear respiratory protection. ,戴呼吸防護裝置。,Đeo bảo vệ hô hấp.
+換気が十分でない場合には、（製造者/供給者または規制所管官庁が指定する）呼吸用保護具を着用すること。,換気が十分でない場合には、（製造者/供給者または規制所管官庁が指定する）呼吸用保護具を着用すること。,如通风不足、须戴呼吸防护装置。,In case of inadequate ventilation wear respiratory protection. ,如通風不足、須戴呼吸防護裝置。,Đeo mặt nạ phòng hộ nếu không đủ.
+（製造者/供給者または規制所管官庁が指定する）保護手袋および保護眼鏡/保護面を着用すること。,（製造者/供給者または規制所管官庁が指定する）保護手袋および保護眼鏡/保護面を着用すること。,戴防护手套/穿防护服/戴防护眼罩/戴防护面具。,Wear protective gloves/protective clothing/eye protection/face protection. ,戴防護手套/穿防護服/戴防護眼罩/戴防護面具。,Mang găng tay bảo vệ/quần áo bảo vệ/ bảo vệ mắt/bảo vệ mặt
+（製造者/供給者または規制所管官庁が指定する）保護眼鏡/保護面を着用すること。,（製造者/供給者または規制所管官庁が指定する）保護眼鏡/保護面を着用すること。,戴防护手套/穿防护服/戴防护眼罩/戴防护面具。,Wear protective gloves/protective clothing/eye protection/face protection. ,戴防護手套/穿防護服/戴防護眼罩/戴防護面具。,Mang kính bảo hộ / bề mặt bảo vệ.
+耐熱手袋/保護眼鏡/保護面を着用すること。,耐熱手袋/保護眼鏡/保護面を着用すること。,戴防寒手套/防护面具/防护眼罩。,Wear cold insulating gloves/face shield/eye protection. ,戴防寒手套/防護面具/防護眼罩。,Đeo găng tay chịu / mắt / bảo vệ mặt.
+（製造者/供給者または規制所管官庁が指定する）保護面を着用すること。,（製造者/供給者または規制所管官庁が指定する）保護面を着用すること。,戴防护手套/穿防护服/戴防护眼罩/戴防护面具。,Wear protective gloves/protective clothing/eye protection/face protection.,戴防護手套/穿防護服/戴防護眼罩/戴防護面具。,Mang bề mặt bảo vệ.
+（製造者/供給者または規制所管官庁が指定する）保護手袋/保護衣を着用すること。,（製造者/供給者または規制所管官庁が指定する）保護手袋/保護衣を着用すること。,戴防护手套/穿防护服/戴防护眼罩/戴防护面具。,Wear protective gloves/protective clothing/eye protection/face protection.,戴防護手套/穿防護服/戴防護眼罩/戴防護面具。,Mang găng tay bảo vệ / quần áo bảo hộ.
+防火服/防炎服/耐火服を着用すること。,防火服/防炎服/耐火服を着用すること。,穿防火/阻燃服装。,Wear fire/flame resistant/retardant clothing. ,穿防火/阻燃服裝。,Quần áo chống cháy / quần áo chống cháy / mặc quần áo chống cháy.
+（製造者/供給者または規制所管官庁が指定する）保護手袋を着用すること。,（製造者/供給者または規制所管官庁が指定する）保護手袋を着用すること。,戴防护手套/穿防护服/戴防护眼罩/戴防护面具。,Wear protective gloves/protective clothing/eye protection/face protection.,戴防護手套/穿防護服/戴防護眼罩/戴防護面具。,Mang găng tay bảo vệ.
+必要に応じて個人用保護具を使用すること。,必要に応じて個人用保護具を使用すること。,根据需要使用个人防护用具。,,根據需要使用個人防護用具。,Sử dụng thiết bị bảo vệ cá nhân khi cần thiết.
+減圧バルブにはグリースおよび油を使用しないこと。,減圧バルブにはグリースおよび油を使用しないこと。,减压阀不使用润滑脂及油。,,減壓閥不使用潤滑脂及油。,
+より詳細な情報は、MSDS（製品安全データシート）を参照下さい。,より詳細な情報は、MSDS（製品安全データシート）を参照下さい。,具体信息请参考MSDS（产品安全技术说明书）。,,具體信息請參考MSDS（產品安全技術說明書）。,
+吸入した場合：被災者を空気の新鮮な場所に移し、呼吸しやすい姿勢で休息させること。直ちに医師に連絡すること。,吸入した場合：被災者を空気の新鮮な場所に移し、呼吸しやすい姿勢で休息させること。直ちに医師に連絡すること。,如误吸入：将受害人转移到空气新鲜处、保持呼吸舒适的休息姿势。立即呼叫解毒中心或医生。, IF INHALED: Remove victim to fresh air and keep at rest in a position comfortable for breathing.  Immediately call a POISON CENTER or doctor/physician.,如誤吸入：將受害人轉移到空氣新鮮處、保持呼吸舒適的休息姿勢。立即呼叫解毒中心或醫生。,Hít phải: Loại bỏ nạn nhân ra không khí trong lành và nghỉ ngơi ở một vị trí thoải mái để thở.Ngay lập tức gọi bác sĩ.
+吸入した場合：空気の新鮮な場所に移し、呼吸しやすい姿勢で休息させること。医師に連絡すること。,吸入した場合：空気の新鮮な場所に移し、呼吸しやすい姿勢で休息させること。医師に連絡すること。,如误吸入：将受害人转移到空气新鲜处、保持呼吸舒适的休息姿势。呼叫解毒中心或医生。,IF INHALED: Remove victim to fresh air and keep at rest in a position comfortable for breathing. Call a POISON CENTER or doctor/physician.,如誤吸入：將受害人轉移到空氣新鮮處、保持呼吸舒適的休息姿勢。呼叫解毒中心或醫生。,Hít phải:Di chuyển đến một không khí trong lành và nghỉ ngơi trong tư thế dễ thở.
+吸入した場合：空気の新鮮な場所に移し、呼吸しやすい姿勢で休息させること。気分が悪い時は、医師に連絡すること。,吸入した場合：空気の新鮮な場所に移し、呼吸しやすい姿勢で休息させること。気分が悪い時は、医師に連絡すること。,如误吸入：将受害人转移到空气新鲜处、保持呼吸舒适的休息姿势。如感觉不适、呼叫解毒中心或医生。,IF INHALED: Remove victim to fresh air and keep at rest in a position comfortable for breathing. Call a POISON CENTER or doctor/physician if you feel unwell. ,如誤吸入：將受害人轉移到空氣新鮮處、保持呼吸舒適的休息姿勢。如感覺不​​適、呼叫解毒中心或醫生。,Hít phải: Hủy bỏ không khí trong lành và nghỉ ngơi ở một vị trí thoải mái để thở.Nếu bạn cảm thấy không khoẻ_ gọi bác sĩ.
+吸入した場合：空気の新鮮な場所に移し、呼吸しやすい姿勢で休息させること。,吸入した場合：空気の新鮮な場所に移し、呼吸しやすい姿勢で休息させること。,如误吸入：将受害人转移到空气新鲜处、保持呼吸舒适的休息姿势。,IF INHALED: Remove victim to fresh air and keep at rest in a position comfortable for breathing.,如誤吸入：將受害人轉移到空氣新鮮處、保持呼吸舒適的休息姿勢。,KHI HÍT PHẢI: Đưa nạn nhân ra nơi thoáng khí và giữ cho họ được dễ thở
+吸入した場合：呼吸が困難な場合には、空気の新鮮な場所に移し、呼吸しやすい姿勢で休息させること。,吸入した場合：呼吸が困難な場合には、空気の新鮮な場所に移し、呼吸しやすい姿勢で休息させること。,如误吸入：如呼吸困难、将受害人转移到空气新鲜处、保持呼吸舒适的休息姿势。,IF INHALED:  If breathing is difficult_ remove victim to fresh air and keep at rest in a position comfortable for breathing. ,如誤吸入：如呼吸困難、將受害人轉移到空氣新鮮處、保持呼吸舒適的休息姿勢。,Hít phải: Nếu khó thở_ chuyển sang nơi thoáng khí và nghỉ ngơi trong tư thế dễ thở.
+吸入した場合：気分が悪い時は、医師に連絡すること。,吸入した場合：気分が悪い時は、医師に連絡すること。,如误吸入：如感觉不适、须求医/就诊。,IF INHALED:  Get medical advice/attention if you feel unwell.,如誤吸入：如感覺不適、須求醫/就診。,Hít phải: Nếu bạn cảm thấy không khoẻ_ gọi bác sĩ.
+飲み込んだ場合：直ちに医師に連絡すること。口をすすぐこと。,飲み込んだ場合：直ちに医師に連絡すること。口をすすぐこと。,如误吞咽：立即呼叫解毒中心或医生。,IF SWALLOWED:  Immediately call a POISON CENTER or doctor/physician.  Rinse mouth.,如誤吞嚥：立即呼叫解毒中心或醫生。,Nuốt phải: Hãy liên hệ ngay với bác sĩ. Rửa miệng.
+飲み込んだ場合：直ちに医師に連絡すること。無理に吐かせないこと。,飲み込んだ場合：直ちに医師に連絡すること。無理に吐かせないこと。,如误吞咽：立即呼叫解毒中心或医生。,IF SWALLOWED:  Immediately call a POISON CENTER or doctor/physician.  Do NOT induce vomiting.,如誤吞嚥：立即呼叫解毒中心或醫生。,Nuốt phải: Hãy liên hệ ngay với bác sĩ. Không gây nôn.
+飲み込んだ場合：口をすすぐこと。無理に吐かせないこと。,飲み込んだ場合：口をすすぐこと。無理に吐かせないこと。,如误吞咽：漱口。不得诱导呕吐。,IF SWALLOWED: Rinse mouth. Do NOT induce vomiting.,如誤吞嚥：漱口。不得誘導嘔吐。,Nuốt phải: Rửa miệng. Không gây nôn.
+飲み込んだ場合：気分が悪い時は、医師に連絡すること。口をすすぐこと。,飲み込んだ場合：気分が悪い時は、医師に連絡すること。口をすすぐこと。,如误吞咽：如感觉不适、须求医/就诊。漱口。 ,IF SWALLOWED: Get medical advice/attention if you feel unwell.  Rinse mouth. ,如誤吞嚥：如感覺不適、須求醫/就診。漱口。,Nuốt phải: Nếu bạn cảm thấy không khoẻ_ hãy gọi bác sĩ. Rửa miệng.
+眼に入った場合：水で数分間注意深く洗うこと。次に、コンタクトレンズを着用していて容易に外せる場合は外すこと。その後も洗浄を続けること。,眼に入った場合：水で数分間注意深く洗うこと。次に、コンタクトレンズを着用していて容易に外せる場合は外すこと。その後も洗浄を続けること。,如进入眼睛：用水小心冲洗几分钟。如戴隐形眼镜并可方便地取出、取出隐形眼镜。继续冲洗。, IF IN EYES:  Rinse cautiously with water for several minutes.  Remove contact lenses_ if present and easy to do. Continue rinsing. ,如進入眼睛：用水小心沖洗幾分鐘。如戴隱形眼鏡並可方便地取出、取出隱形眼鏡。繼續沖洗。,NẾU BỊ GIÂY VÀO MẮT: Rửa cẩn thận bằng nước trong vài phút. Tháo kính áp tròng nếu đang đeo và dễ dàng thực hiện. Tiếptục rửa
+眼の刺激が続く場合は、医師の診断/手当てを受けること。,眼の刺激が続く場合は、医師の診断/手当てを受けること。,如仍觉眼刺激：求医/就诊。,If eye irritation persists:  Get medical advice/attention. ,如仍覺眼刺激：求醫/就診。,Nếu mắt tiếp tục bị kích thích: Cần tư vấn/chăm sóc y tế
+皮膚（または髪）に付着した場合：直ちに、汚染された衣類をすべて脱ぐこと/取り除くこと。皮膚を流水/シャワーで洗うこと。,皮膚（または髪）に付着した場合：直ちに、汚染された衣類をすべて脱ぐこと/取り除くこと。皮膚を流水/シャワーで洗うこと。,如皮肤(或头发)沾染：立即去除/脱掉所有沾染的衣服。用水清洗皮肤/淋浴。, IF ON SKIN (or hair): Remove/Take off immediately all contaminated clothing.  Rinse skin with water/shower. ,如皮膚(或頭髮)沾染：立即去除/脫掉所有沾染的衣服。用水清洗皮膚/淋浴。,KHI BỊ DÍNH VÀO DA (hoặc tóc): Cởi bỏ ngay lập tức tất cả quần áo bị nhiễm. Rửa da bằng nước/tắm
+皮膚に付着した場合：多量の水と石鹸で洗うこと。,皮膚に付着した場合：多量の水と石鹸で洗うこと。,如皮肤沾染：用大量肥皂和水清洗。, IF ON SKIN:  Wash with plenty of soap and water. ,如皮膚沾染：用大量肥皂和水清洗。,NẾU BÊN DA: Rửa với thật nhiều nước và xà bông.
+皮膚に付着した場合：多量の水と石鹸で優しく洗うこと。,皮膚に付着した場合：多量の水と石鹸で優しく洗うこと。,如皮肤沾染：用大量肥皂和水清洗。, IF ON SKIN:  Wash with plenty of soap and water. ,如皮膚沾染：用大量肥皂和水清洗。,NẾU BÊN DA: Rửa với thật nhiều nước và xà bông.
+皮膚に付着した場合、冷たい水に浸すこと/湿った包帯で覆うこと。,皮膚に付着した場合、冷たい水に浸すこと/湿った包帯で覆うこと。,如皮肤沾染：浸入冷水中/用湿绷带包扎。, IF ON SKIN: Immerse in cool water/wrap in wet bandages. ,如皮膚沾染：浸入冷水中/用濕繃帶包紮。,Nếu da bị dính trên da_ ngâm trong nước lạnh / phủ băng băng ướt.
+固着していない粒子を皮膚から払いのけ、冷たい水に浸すこと/湿った包帯で覆うこと。,固着していない粒子を皮膚から払いのけ、冷たい水に浸すこと/湿った包帯で覆うこと。,掸掉皮肤上的细小颗粒。 浸入冷水中/用湿绷带包扎。,Brush off loose particles from skin. Immerse in cool water/wrap in wet bandages. ,撣掉皮膚上的細小顆粒。浸入冷水中/用濕繃帶包紮。,
+取り扱った後、手を洗うこと。,取り扱った後、手を洗うこと。,使用后应洗手。,,使用後應洗手。,Sau khi xử lý_ rửa tay.
+皮膚刺激または発疹が生じた場合は、医師の診断/手当てを受けること。,皮膚刺激または発疹が生じた場合は、医師の診断/手当てを受けること。,如发生皮肤刺激或皮疹：求医/就诊。,If skin irritation or rash occurs: Get medical advice/attention.,如發生皮膚刺激或皮疹：求醫/就診。,Trong trường hợp bị kích ứng da_ hoặc bị nổi mụn_ hãy gặp bác sĩ để trẩn đoán.
+皮膚刺激が生じた場合、医師の診断/手当てを受けること。,皮膚刺激が生じた場合、医師の診断/手当てを受けること。,如发生皮肤刺激：求医/就诊。,If skin irritation occurs: Get medical advice/attention. ,如發生皮膚刺激：求醫/就診。,Nếu da bị kích ứng da_ hãy nhờ tư vấn / chú ý y tế.
+衣類にかかった場合：服を脱ぐ則に、直ちに汚染された衣類および皮膚を多量の水で洗うこと,衣類にかかった場合：服を脱ぐ則に、直ちに汚染された衣類および皮膚を多量の水で洗うこと,立即用大量清水冲洗沾染的衣服和皮肤、然后脱掉衣服。,Rinse immediately contaminated clothing and skin with plenty of water before removing clothes.,立即用大量清水沖洗沾染的衣服和皮膚、然後脫掉衣服。,Trong trường hợp quần áo: rửa sạch quần áo ngay lập tức_ rửa sạch quần áo bị ô nhiễm và da với nhiều nước
+直ちに、すべての汚染された衣類を脱ぐこと/取り除くこと。,直ちに、すべての汚染された衣類を脱ぐこと/取り除くこと。,立即去除/脱掉所有沾染的衣服。,Remove/Take off immediately all contaminated clothing. ,立即去除/脫掉所有沾染的衣服。,Loại bỏ / loại bỏ tất cả quần áo bị ô nhiễm ngay lập tức.
+汚染された衣類を脱ぎ、再使用する場合には洗濯すること。,汚染された衣類を脱ぎ、再使用する場合には洗濯すること。,脱掉沾染的衣服、清洗后方可重新使用。,Take off contaminated clothing and wash before reuse.,脫掉沾染的衣服、清洗後方可重新使用。,Cởi quần áo bị nhiễm và rửa trước khi tái sử dụng.
+汚染された衣類を再使用する場合には洗濯/汚染の除去をすること。,汚染された衣類を再使用する場合には洗濯/汚染の除去をすること。,污染的衣服如需再次使用、则要将其洗干净/除去污渍。,,污染的衣服如需再次使用、則要將其洗乾淨/除去污漬。,Hủy bỏ giặt / ô nhiễm khi tái sử dụng quần áo bị ô nhiễm.
+汚染された衣類を再使用する場合には洗濯をすること。,汚染された衣類を再使用する場合には洗濯をすること。,沾染的衣服清洗后方可重新使用。,Wash contaminated clothing before reuse. ,沾染的衣服清洗後方可重新使用。,Giặt quần áo nhiễm bẩn trước khi sử dụng lại
+凍った部分をぬるま湯でとかすこと。受傷部はこすらないこと。直ちに医師の診断/手当てを受けること。,凍った部分をぬるま湯でとかすこと。受傷部はこすらないこと。直ちに医師の診断/手当てを受けること。,用微温水化解冻伤部位。不要搓擦患处。立即求医/就诊。,Thaw frosted parts with lukewarm water.  Do not rub affected area. Get immediate medical advice/attention. ,用微溫水化解凍傷部位。不要搓擦患處。立即求醫/就診。,
+直ちに医師に連絡すること。,直ちに医師に連絡すること。,立即呼叫解毒中心或医生。,Immediately call a POISON CENTER or doctor/physician. ,立即呼叫解毒中心或醫生。,Ngay lập tức gọi bác sĩ.
+暴露した時、または、気分が悪い時は、医師に連絡すること。,暴露した時、または、気分が悪い時は、医師に連絡すること。,如接触到或感觉不适：如感觉不适、呼叫解毒中心或医生。,IF exposed or if you feel unwell:  Call a POISON CENTER or doctor/physician if you feel unwell.,如接觸到或感覺不適：如感覺不適、呼叫解毒中心或醫生。,Nếu bị tiếp xúc hoặc lo ngại: Gọi cho TRUNG TÂM CHẤT ĐỘC hoặc bác sĩ
+暴露した場合：医師に連絡すること,暴露した場合：医師に連絡すること,如接触到：呼叫解毒中心或医生。,,如接觸到：呼叫解毒中心或醫生。,
+暴露または暴露の懸念がある場合：医師の診断/手当を受けること。,暴露または暴露の懸念がある場合：医師の診断/手当を受けること。,如接触到或有疑虑：求医/就诊。,,如接觸到或有疑慮：求醫/就診。,
+呼吸に関する症状が出た場合には、医師に連絡すること,呼吸に関する症状が出た場合には、医師に連絡すること,如有呼吸系统病症：呼叫解毒中心或医生。,,如有呼吸系統病症：呼叫解毒中心或醫生。,
+気分が悪い時は、医師に連絡すること,気分が悪い時は、医師に連絡すること,如感觉不适、呼叫解毒中心或医生。,,如感覺不​​適、呼叫解毒中心或醫生。,
+気分が悪い時は、医師に連絡すること,気分が悪い時は、医師に連絡すること,如感觉不适、呼叫解毒中心或医生。,,如感覺不​​適、呼叫解毒中心或醫生。,
+気分が悪い時は、医師の診断/手当を受けること。,気分が悪い時は、医師の診断/手当を受けること。,如感觉不适、须求医/就诊。,,如感覺不​​適、須求醫/就診。,
+（緊急の解毒剤の投与が必要な場合）特別処置が緊急に必要である（このラベルの補足の応急処置指示...参照）。,（緊急の解毒剤の投与が必要な場合）特別処置が緊急に必要である（このラベルの補足の応急処置指示...参照）。,紧急具体治疗(见本标签上的……)。,,緊急具體治療(見本標籤上的……)。,
+（特定の洗浄剤のような緊急処置が勧められる場合）特別処置が緊急に必要である（このラベルの補足の応急処置指示...参照）。,（特定の洗浄剤のような緊急処置が勧められる場合）特別処置が緊急に必要である（このラベルの補足の応急処置指示...参照）。,紧急具体治疗(见本标签上的……)。,,緊急具體治療(見本標籤上的……)。,
+特別処置が緊急に必要である（このラベルの補足の応急処置指示...参照）。（製造者/供給者または規制所管官庁が指定する洗浄剤を記載しても良い。）,特別処置が緊急に必要である（このラベルの補足の応急処置指示...参照）。（製造者/供給者または規制所管官庁が指定する洗浄剤を記載しても良い。）,紧急具体治疗(见本标签上的……)。,,緊急具體治療(見本標籤上的……)。,
+（緊急の処置が必要な場合）特別処置が緊急に必要である（このラベルの補足の応急処置指示...参照）。,（緊急の処置が必要な場合）特別処置が緊急に必要である（このラベルの補足の応急処置指示...参照）。,紧急具体治疗(见本标签上的……)。,,緊急具體治療(見本標籤上的……)。,
+炎が火薬類に届いたら消火活動をしないこと。火災の場合に爆発する危険性あり。火災の場合には区域より退避させること。,炎が火薬類に届いたら消火活動をしないこと。火災の場合に爆発する危険性あり。火災の場合には区域より退避させること。,火烧到爆炸物时切勿救火。火灾时可能爆炸。火灾时：撤离现场。,,火燒到爆炸物時切勿救火。火災時可能爆炸。火災時：撤離現場。,
+（1.4S弾薬およびその成分を除く火薬類）炎が火薬類に届いたら消火活動をしないこと。火災の場合に爆発する危険性あり。火災の場合には区域より退避させること。（1.4S弾薬およびその成分の場合）炎が火薬類に届いたら消火活動をしないこと。火災の場合、区域より退避させること。適当な距離から注意して消火すること。,（1.4S弾薬およびその成分を除く火薬類）炎が火薬類に届いたら消火活動をしないこと。火災の場合に爆発する危険性あり。火災の場合には区域より退避させること。（1.4S弾薬およびその成分の場合）炎が火薬類に届いたら消火活動をしないこと火災の場合、区域より退避させること。適当な距離から注意して消火すること。,火烧到爆炸物时切勿救火。火灾时可能爆炸。火灾时：撤离现场。采取正常防范措施从适当距离救火。,,火燒到爆炸物時切勿救火。火災時可能爆炸。火災時：撤離現場。採取正常防範措施從適當距離救火。,
+火災の場合には、区域より退避させ、爆発の危険性に応じ、離れた距離から消火すること,火災の場合には、区域より退避させ、爆発の危険性に応じ、離れた距離から消火すること,火灾时：撤离现场。因有爆炸危险、须远距离救火。,,火災時：撤離現場。因有爆炸危險、須遠距離救火。,
+大火災および大量にある場合：区域より退避させ、爆発の危険性に応じ、離れた距離から消火すること。,大火災および大量にある場合：区域より退避させ、爆発の危険性に応じ、離れた距離から消火すること。,在发生大火和大量泄漏的情况下：撤离现场。因有爆炸危险、须远距离救火。,,在發生大火和大量洩漏的情況下：撤離現場。因有爆炸危險、須遠距離救火。,
+（水がリスクを増大させる場合）火災の場合には、消火に。（製造者/供給者または規制所管官庁が指定する適当な手段.）..を使用すること。,（水がリスクを増大させる場合）火災の場合には、消火に。（製造者/供給者または規制所管官庁が指定する適当な手段.）..を使用すること。,火灾时：使用……灭火。,,火災時：使用……滅火。,
+漏洩ガス火災の場合には：漏洩が安全に停止されない限り消火しないこと。安全に対処できるならば着火源を除去すること。,漏洩ガス火災の場合には：漏洩が安全に停止されない限り消火しないこと。安全に対処できるならば着火源を除去すること。,漏气着火： 切勿灭火、除非漏气能够安全地制止。除去一切点火源、如果这么做没有危险。,,漏氣著火： 切勿滅火、除非漏氣能夠安全地制止。除去一切點火源、如果這麼做沒有危險。,
+火災の場合には、安全に対処できるならば漏洩を止めること。,火災の場合には、安全に対処できるならば漏洩を止めること。,火灾时：除去一切点火源、如果这么做没有危险。,,火災時：除去一切點火源、如果這麼做沒有危險。,
+物的被害を防止するため流出したものを吸収すること。,物的被害を防止するため流出したものを吸収すること。,吸收溢出物、防止材料损坏。,,吸收溢出物、防止材料損壞。,
+漏出物を回収すること。,漏出物を回収すること。,收集溢出物。,,收集溢出物。,
+他の物質から離して保管すること。,他の物質から離して保管すること。,远离其他材料存放。,,遠離其他材料存放。,
+可燃物/...（製造者/供給者または規制所管官庁が指定する他の禁忌物質）から離して保管すること。,可燃物/...（製造者/供給者または規制所管官庁が指定する他の禁忌物質）から離して保管すること。,与可燃物/...（厂商/供应商或主管部门指定的禁忌物质）分开保管。,,與可燃物/...（廠商/供應商或主管部門指定的禁忌物質）分開保管。,
+乾燥した場所または密閉容器に保管すること。,乾燥した場所または密閉容器に保管すること。,存放于干燥处。存放于密闭的容器中。,,存放於乾燥處。存放於密閉的容器中。,
+内容物を.（製造者/供給者または規制所管官庁により指定された適切な液体または不活性ガス）...中で保管すること。,内容物を.（製造者/供給者または規制所管官庁により指定された適切な液体または不活性ガス）...中で保管すること。,内装物存放于……,,內裝物存放於……,
+耐腐食性/耐腐食性内張りのある（製造者/供給者または規制所管官庁が指定する他の互換性がある材料）…容器に保管すること。,耐腐食性/耐腐食性内張りのある（製造者/供給者または規制所管官庁が指定する他の互換性がある材料）…容器に保管すること。,在具有耐腐蚀性/耐腐蚀性内里的（厂商/供应商或主管部门指定的其他具有互换性的材料）...容器中保管。,,在具有耐腐蝕性/耐腐蝕性內裡的（廠商/供應商或主管部門指定的其他具有互換性的材料）...容器中保管。,
+（製造者/供給者または規制所管官庁が指定する）…℃以下の温度の冷所に保管すること。,（製造者/供給者または規制所管官庁が指定する）…℃以下の温度の冷所に保管すること。,贮存温度不超过  ……°C/……°F。,,貯存溫度不超過 ……°C/……°F。,
+（製造者/供給者または規制所管官庁が指定する）…℃以下の温度で保管すること。,（製造者/供給者または規制所管官庁が指定する）…℃以下の温度で保管すること。,在（厂商/供应商或主管部门指定的）…℃以下的温度中保管。,,在（廠商/供應商或主管部門指定的）…℃以下的溫度中保管。,
+（製造者/供給者または規制所管官庁が指定する）…kg以上の大量品は、…℃以下の温度で保管すること。,（製造者/供給者または規制所管官庁が指定する）…kg以上の大量品は、…℃以下の温度で保管すること。,贮存散货质量大于……千克/……磅、温度不得超过……°C/……°F。,,貯存散貨質量大於……千克/……磅、溫度不得超過……°C/……°F。,
+日光から遮断し、50℃以上の温度に暴露しないこと。,日光から遮断し、50℃以上の温度に暴露しないこと。,防日晒。不可暴露在超过 50°C/122°F 的温度下。,,防日曬。不可暴露在超過50°C/122°F 的溫度下。,
+日光から遮断すること。,日光から遮断すること。,防日晒。,,防日曬。,
+日光から遮断し、換気の良い場所で保管すること。,日光から遮断し、換気の良い場所で保管すること。,防日晒。 存放在通风良好的地方。,,防日曬。存放在通風良好的地方。,
+涼しい所/換気の良い場所で保管すること。,涼しい所/換気の良い場所で保管すること。,保持低温。存放在通风良好的地方。,,保持低溫。存放在通風良好的地方。,
+（製品が危険有害な気体を発生させるほど揮発性である場合）容器を密閉して換気の良い場所で保管すること。,（製品が危険有害な気体を発生させるほど揮発性である場合）容器を密閉して換気の良い場所で保管すること。,保持容器密闭。存放在通风良好的地方。,,保持容器密閉。存放在通風良好的地方。,
+換気の良い場所で保管すること。,換気の良い場所で保管すること。,存放在通风良好的地方。,,存放在通風良好的地方。,
+積荷/パレット間にすきまをあけること。,積荷/パレット間にすきまをあけること。,垛/托盘之间应留有空隙。,,垛/托盤之間應留有空隙。,
+（国際/国/県都道府県/市町村の規則に従って）..に保管すること。,（国際/国/県都道府県/市町村の規則に従って）..に保管すること。,贮存……,,貯存……,
+施錠して保管すること。,施錠して保管すること。,存放处须加锁。,,存放處須加鎖。,
+内容物/容器を（国際/国/県都道府県/市町村の規則にそって）…に廃棄すること。,内容物/容器を（国際/国/県都道府県/市町村の規則にそって）…に廃棄すること。,处置内装物/容器……,,處置內裝物/容器……,
+危険物第二類,,危险物第二类,Second category of Dangerous Goods,危險物第二類,Nguy hiểm loại thứ hai liệu
+危険物第四類,,危险物第四类,The fourth class of Dangerous Goods,危險物第四類,Hàng hóa nguy hiểm lớp thứ tư
+第一石油類,,第一石油类,The first petroleum,第一石油類,Xăng dầu đầu tiên
+第二石油類,,第二石油类,Petroleum second,第二石油類,Dầu mỏ thứ hai
+引火性固体類,,易燃固体类,Flammable solids etc.,易燃固體類,Lớp đặc dễ cháy
+クラス４（可燃性固体）,,等级4（易燃固体）,Class 4 (flammable solid).,等級4（易燃固體）,Class 4 (dễ cháy rắn)
+ペイント,,涂料,Paint,塗料,sơn
+ﾍﾟｲﾝﾄ,,涂料,Paint,塗料,sơn
+その他の毒物(有機物)(液体),,有毒液体、有机、无其他指定,TOXIC LIQUID_ORGANIC_N.O.S,有毒液體、有機、無其他指定,Các chất độc hại khác (chất hữu cơ) (lỏng)
+非危険物,,非危险品,－,非危險品,Hàng hoá không nguy hiểm
+ペースト状,,膏体状,Paste,膏體狀,dán
+銀色ﾍﾟｰｽﾄ状,,银色膏体状,Silver paste,銀色膏體狀,Dán bạc
+芳香臭,,芳香气味,Aromatic odor,芳香氣味,mùi thơm
+データなし,,无数据,No data,無數據,không có dữ liệu
+水に難溶、有機溶剤に易溶,,难溶于水、易溶于有机溶剂,Poorly soluble in water_ readily soluble in organic solvents,難溶於水、易溶於有機溶劑,Ít hòa tan trong nước_ dễ tan trong các dung môi hữu cơ
+水に難溶、有機溶剤に易溶,,难溶于水、易溶于有机溶剂,Poorly soluble in water_ readily soluble in organic solvents,難溶於水、易溶於有機溶劑,Ít hòa tan trong nước_ dễ tan trong các dung môi hữu cơ
+計算値,,计算值,Calculated value,計算值,tính toán giá trị
+下限,,下限,Lower limit,下限,Giới hạn dưới
+上限,,上限,Upper limit,上限,Giới hạn trên
+あり,,有,Yes,有,vâng
+40℃以下では密封下で安定,,在40℃以下密封条件下稳定,Stable below 40 ℃ under seal,在40℃以下密封條件下穩定,Tính ổn định dưới con dấu tại 40 ℃ hoặc ít hơn
+35℃以下では密封下で安定,,在35℃以下密封条件下稳定,Stable below 35 ℃ under seal,在35℃以下密封條件下穩定,Tính ổn định dưới con dấu tại 35 ℃ hoặc ít hơn
+35℃以上では分解ｶﾞｽによって缶の内圧が上昇し、内容物が漏洩する危険があります。,,在35℃比在罐的内部压力更增加分解气体、其中有泄漏的危险的内容,More than 35℃_there is the hazard of leakage of contents because internal pressure of cans will be increased by the decomposition gas occurred.,在35℃比在罐的內部壓力更增加分解氣體、其中有洩漏的危險的內容,Tại 35 ℃ hơn so với áp suất bên trong của hộp được tăng lên do khí phân hủy_ các nội dung trong đó có một nguy cơ rò rỉ.
+知見なし,,尚无,Not available,尚無,Không biết
+経口,,经口,Oral,經口,miệng
+吸入・蒸気,,吸入/蒸气,Vapor inhalation,吸入/蒸氣,Hít phải và hơi nước
+危険等級Ⅱ,,危险等级Ⅱ,Grade Ⅱ risk,危險等級Ⅱ,Cấp nguy Ⅱ
+危険等級Ⅲ,,危险等级Ⅲ,Grade Ⅲ risk,危險等級Ⅲ,Cấp nguy Ⅲ
+特異臭,,特殊气味,Characteristic odor,特殊氣味,mùi đặc trưng
+非水溶性,,非水溶性,Water-insoluble,非水溶性,Không tan trong nước
+外観等,,外观等,And appearance,外觀等,Dáng vẻ bên ngoài_ vv
+臭い,,气味,Odor,氣味,mùi
+沸点,,沸点  ,Boiling point,沸點,điểm sôi
+蒸気圧,,蒸气压,Vapor pressure,蒸氣壓,áp suất hơi
+融点,,熔点,Melting point,熔點,điểm nóng chảy
+比重 ,,比重 ,Specific gravity,比重,trọng lượng riêng
+溶解度,,溶解度,Solubility,溶解度,Độ hòa tan
+引火点,,燃火点,Flash Point,燃火點,điểm chiếu sáng
+発火点,,燃点   ,Ignition point,燃點,điểm đánh lửa
+爆発限界,,爆炸临界,Explosive limit,爆炸臨界,giới hạn nổ
+可燃性  ,,可燃性  ,Flammability,可燃性,Tính dễ cháy
+クラス３（引火性液体）,,等级3（易燃液体）,Class 3 (Flammable liquids).,等級3（易燃液體）,Lớp 3 (chất lỏng dễ cháy)
+ｸﾗｽ3,,等级3,Class 3,等級3,lớp 3
+ｸﾗｽ4.1,,等级4.1,Class 4.1,等級4.1,lớp 4.1
+ｸﾗｽ6.1,,等级6.1,Class 6.1,等級6.1,lớp 6.1
+ｸﾗｽ9,,等级9,Class 9,等級9,lớp 9
+急性毒性,,急性毒性,,急性毒性,độc tính cấp tính
+経口,,经口,,經口,miệng
+経皮,,经皮,,經皮,qua da
+吸入：ガス,,吸入：气体,,吸入：氣體,Hít phải: Gas
+吸入：蒸気,,吸入：蒸气,,吸入：蒸氣,Hít phải: hơi nước
+吸入：粉塵、ミスト,,吸入：粉尘、雾气,,吸入：粉塵、霧氣,Hít phải: bụi_ sương mù
+物理化学的危険性,,物理性及化学性危害,,物理性及化學性危害,Mối nguy vật lý
+健康有害性,,健康危害性,,健康危害性,Hại cho sức khỏe
+環境有害性,,环境危害性,,環境危害性,Nguy hại môi trường
+ラベル要素,,标签要素,,標籤要素,yếu tố Label
+絵表記,,象形图,Pictogram,象形圖,Biểu tượng
+ピクトグラム,,象形图,Pictogram,象形圖,Biểu tượng
+注意喚起語,,信号词,Signal word,信號詞,Từ tín hiệu
+危険有害性情報,,危险说明,Hazard statement,危害警告訊息,Công bӕ hiểm hӑa  
+防爆型の電気機器、換気装置、照明機器を使用すること。静電気放電や火花による引火を防止すること。,,使用防爆型电气机器、通风装置、照明机器。防止静电放电或火花造成起火。,,使用防爆型的電器、通風裝置、照明設備。防止靜電或火花造成起火。,Thiết bị điện của chống cháy nổ_ thiết bị thông gió_ việc sử dụng các thiết bị chiếu sáng. Để ngăn chặn đánh lửa bằng cách xả tĩnh điện hoặc tia lửa.
+個人用保護具や換気装置を使用し、ばく露を避けること。,,使用个人防护用具或通风装置、避免暴露。,,使用個人防護用具或通風裝置、避免暴露。,Sử dụng thiết bị bảo hộ cá nhân và thiết bị thông gió_ tránh tiếp xúc.
+製品を使用する時に、飲食又は喫煙をしないこと。,,使用本产品时、不得饮食或吸烟。,,使用產品時、不得飲食或吸菸。,Khi bạn sử dụng các sản phẩm_ mà bạn không ăn_ uống hoặc hút thuốc.
+保護手袋、保護眼鏡、保護マスク、保護衣を着用すること。,,使用防护手套、防护眼睛、防护口罩、防护衣。,,使用防護手套、防護眼鏡、防護口罩、防護衣。,Găng tay bảo hộ_ kính bảo vệ_ mặt nạ bảo vệ_ mặc quần áo bảo hộ.
+ミスト、蒸気、スプレーを吸入しないこと,,不得吸入雾气、蒸气、喷雾。,,避免吸入混合物、蒸汽、噴霧。,Đừng hít phải sương_ hơi nước_ phun
+環境への放出を避けること。,,避免排放到自然环境中。,,避免排放到環境中。,Tránh thải ra môi trường.
+火災の場合には適切な消火方法をとること。,,发生火灾时应采取恰当的灭火方法。,,發生火災時請採取適當的滅火方法。,Để đưa các phương pháp chữa cháy thích hợp trong trường hợp cháy.
+飲み込んだ場合：直ちに医師に連絡すること。口をすすぐこと。無理に吐かせないこと。,,摄取时：立即联络医师。漱口。不可强行催吐。,,食入時：立刻聯絡醫師。漱口。不得強行催吐。,
+眼に入った場合：水で数分間、注意深く洗うこと。コンタクトレンズを容易に外せる場合には外して洗うこと。眼の刺激が続く場合には、医師の診断・手当てを受けること。,,进入眼睛时：用清水仔细清洗几分钟。隐形眼镜容易摘取时、应摘下后再清洗。眼睛仍旧感觉刺激时、接受医师的诊断/治疗。,,眼睛接觸：用清水小心清洗幾分鈡。隱形眼鏡容易脫落時請先取出後再清洗。,
+皮膚に付着した場合：多量の水と石鹸で洗うこと。皮膚刺激が生じた場合には医師の診断・手当てを受けること。,,接触皮肤时：用大量的清水和肥皂清洗。有皮肤刺激现象时、接受医师的诊断/治疗。,,接觸皮膚時：用大量的清水和肥皂清洗。有皮膚刺激現象時、接受醫師的診斷/治療。,
+皮膚（又は毛髪）に付着した場合：直ちに、すべての汚染された衣類を脱ぐこと、取り除くこと。,,接触皮肤（或头发）时：立即将污染的衣服全部脱掉/去除。,,皮膚(或毛髮)接觸：立刻將被污染的衣服全部脫掉/去除。,
+汚染された保護衣を再使用する場合には洗濯すること。,,污染的防护衣如需再次使用、则要将其洗干净。,,被污染的防護衣必須清洗後才能再次使用。,
+ばく露又はその懸念がある場合：医師の診断、手当てを受けること。,,暴露或可能暴露时：接受医师的诊断/治疗。,,會暴露或有可能暴露時：接受醫師診斷、治療。,
+容器を密閉して涼しく換気の良いところで施錠して保管すること。,,将容器密闭、在通风良好的阴凉场所上锁保管。,,密閉容器、在陰涼並通風良好的場所上鎖保管。,
+内容物や容器を、都道府県知事の許可を受けた専門の廃棄物処理業者に業務委託すること。,,内容物和容器应委托获得政府许可的专业废弃物处理业者进行处理。,,内容物及容器應委託獲得政府(環保署)許可之專業廢棄物處理業者進行處理。,
+注意書き,,警示性说明,Precautionary statement,注意事項,Thông điӋp đӅ phzng
+安全対策,,安全对策,Prevention,安全對策,Phzng Ngừa
+応急処置,,应急措施,Response,急救措施,Ӭng phy
+保管,,保管,Storage,儲存,Bảo Quản
+廃棄,,废弃,Disposal,廢棄,Thải bỏ
+国/地域情報,,国家/地区信息,,國家/地區資訊,
+単一化学物質・混合物の区別　：　混合物,,纯净物与混合物的区別  ：　混合物,,純物質・混和物區別：　混合物,
+製品名,,产品名称,,物品名稱,
+成分及びその含有量等,,成分及含量等,,成分及含量等,
+成分,,成分,,成分,
+含有量,,含量,,含量,
+(目に入った場合),,（进入眼睛时）,,(眼睛接觸),
+多量の水で洗眼する。刺激が続けば医師の手当てを受ける。,,用大量清水清洗眼睛。持续感觉刺激时、应接受医师治疗。,,用大量清水清洗眼睛。持續感覺刺激性時、應接受醫師診治。,
+(皮膚に付着した場合),,（接触皮肤时）,,(皮膚接觸),
+汚染された服をただちに脱ぐ。ただちに石けんを用いて多量の水で付着部分を十分洗い流す。,,立即脱掉被染的衣服。立即使用肥皂、并用大量清水仔细冲洗附着部位。,,立刻將被污染的衣服脫掉。立即使用肥皂、並用大量清水仔細沖洗附著部位。,
+(吸入した場合),,（吸入时）,,(吸入),
+被災者をただちに空気の新鮮な場所に移し、毛布などにくるんで安静保温し、ただちに医師の手当てを受ける。呼吸が停止している場合は人工呼吸を行い、呼吸困難の場合は酸素吸入を行う。,,立即将受害人转移到空气清新的场所、用毛毯等包裹保温、保持平静、并立即接受医师治疗。呼吸停止时应进行人工呼吸、呼吸困难时要让受害人吸氧。,,立即將被害人移往空氣新鮮之場所、用毛毯等包裹保溫、保持平靜、並迅速接受醫師診治。呼吸停止時應實施人工呼吸、呼吸困難時要讓被害人吸氧。,
+(飲み込んだ場合),,（摄取时）,,(食入),
+毛布等で保温して安静にさせ、速やかに医師の手当てを受ける。有機揮発性液体を含有するため、吐き出させるとかえって危険が増す場合がある。水でよく口の中を洗ってもよい。意識がない被災者には、口から何も与えてはならない。,,用毛毯等保温、保持平静、并立即接受医师治疗。本品含有有机挥发性液体、催吐反而会增加危险。可用清水仔细漱口。受害人丧失意识时、不得喂食。,,用毛毯等保溫、保持平靜、並迅速接受醫師診治。本品含有有機揮發性液體、因此催吐可能反而增加危險性。可用清水仔細漱口。被害人喪失意識時、不得採取任何餵食措施。,
+（応急措置をする者の保護）,,（对应急人员的防护）,,(對急救人員之防護),
+救急者は、保護具を着用する（暴露防止措置の注意事項を参照）,,急救人员应使用防护用具（请参考暴露预防措施的注意事项）,,急救人員必須使用防護用具(參閲暴露預防措施的注意事項),
+（医師に対する特別注意事項）,,（对医师的特别注意事项）,,(醫師之特別注意事項),
+直ちに医師の診断を受け、この容器のラベルに記載された注意事項又はMSDSを示す。,,立即接受医师诊断、同时出示本容器标签上记载的注意事项或MSDS。,,立即接受醫師診治、同時出示本容器標簽上記載之注意事項或MSDS。,
+特定の消火方法,,特定灭火方法,,特殊滅火程序,
+初期の火災には、粉末消火剤、二酸化炭素消火剤などを用いて消火する。大規模火災の場合には、泡消火器等を用いて空気を遮断する方法が有効である。棒状水の使用はかえって火災を拡大する恐れがあり危険である。周辺の設備等に散水して冷却する。,,对于初期火灾、使用粉末灭火剂、二氧化碳灭火剂等进行灭火。如果是大规模火灾、使用泡沫灭火器等阻隔空气可有效灭火。使用水柱灭火反而可能有扩大火灾的危险。可向周边设备喷水冷却。,,對於初期火災、使用粉末滅火劑、二氧化碳滅火劑等進行滅火。如遭遇大規模火災、使用泡沫滅火器等阻隔空氣可有效滅火。使用水柱可能會反而擴大火災。向周邊設備噴水冷卻。,
+消火剤,,灭火剂,,適用滅火劑,
+泡、二酸化炭素、粉末,,泡沫、二氧化碳、粉末,,泡沫、二氧化碳、粉末,
+消火者の保護,,消防人员的防护,,消防人員之防護,
+消火作業は風上から行い、必ず保護具を着用する。,,灭火作业应从上风向进行、必须使用防护用具。,,滅火作業應從上風向進行、必須使用防護用具。,
+火災発生場所周辺に関係者以外の立ち入りを禁止する。,,火灾发生场所周边应禁止无关人员进入。,,無關人等禁止進入火災發生場所周邊地區。,
+関係法規に準拠して作業する。,,依据相关法规进行作业。,,依據相關法規進行作業。,
+人体に対する注意事項、保護具及び緊急時措置,,对人体的注意事项、防护用具及紧急时措施,,個人應注意事項、防護用具及緊急情況處理措施,
+作業の際には必ず保護具を着用する。,,作业时必须使用防护用具。,,作業時必須使用防護用具。,
+風上から作業を行い、風下の人を退避させる。,,从上风向作业、安排下风向人群退避。,,從上風向作業、使下風向的人們迴避。,
+漏洩した場所の周辺にロープ等で立ち入り禁止措置を講じる。,,在泄漏场所周边用绳索等方式禁止无关人员进入。,,在洩漏場所的周邊利用繩索等方式禁止無關人等進入。,
+環境に対する注意事項,,环境注意事项,,環境注意事項,
+少量の場合にはウェス等に吸収させて回収する。多量の場合には、土砂、土のう等で流出を防止し、回収を行う。,,少量泄漏时用废布等吸取回收。大量泄漏时、用沙土、沙包等防止流出、进行回收。,,少量洩漏時用廢布等吸取回收。大量洩漏時、用土砂、沙包等防止流出、進行回收。,
+除去方法,,清理方法,,清理方法,
+回収作業においては、火花を発生しないような安全なシャベル等を用いる。,,在进行回收作业时、应使用不产生火花的安全铲。,,在進行回收作業時、應使用不產生火花的安全鏟子。,
+回収した漏出物は廃棄上の注意に従って廃棄する。,,回收的泄漏物应根据废弃处理方法进行废弃。,,回收的洩漏物應依據廢棄處置方法進行廢棄。,
+二次災害防止策,,二次灾害的预防措施,,二次災害之防止措施,
+付近の着火源となる恐れのあるものを速やかに取り除く。,,迅速撤除附近可能成为火源的物品。,,迅速撤除附近可能成爲火源之物品。,
+漏出した場所の周辺には関係者以外の立ち入りを禁止する。,,泄漏场所周边应禁止无关人员进入。,,無關人等禁止進入發生洩漏之場所周邊地區。,
+万一、河川公共水路等に流れ込んだ場合は、直ちに地方自治体の公害担当者に報告する。,,万一泄漏物流入河川等公共水路、应立即向地方政府公害负责人报告。,,萬一洩漏物流入河川等公共水路、應立即向地方自治体之公害負責人報告。,
+取り扱い,,操作处置,,處置,
+容器は注意して取扱い、開ける。,,小心使用、打开容器。,,小心使用、打開容器。,
+使用時には飲食しない。,,使用时不饮食。,,使用時不飲食。,
+皮膚との接触を避ける。,,避免与皮肤接触。,,避免與皮膚接觸。,
+眼との接触を避ける。,,避免与眼睛接触。,,避免與眼睛接觸。,
+眼と接触した場合は直ちに多量の水で洗い医師の診断を受ける。,,接触眼睛时、请立即用大量清水清洗并接受医师诊断。,,接觸到眼睛時、請立即用大量清水清洗並接受醫師診治。,
+すべての汚染された衣類を直ちに脱ぐ。,,立即将污染的衣服全部脱掉。,,立即將被污染的衣服全部脫掉。,
+皮膚と接触した場合は、直ちに多量に水または石鹸水で洗う。,,接触皮肤时、请立即用大量清水或肥皂水清洗。,,接觸到皮膚時、請立即用大量清水或肥皂水清洗。,
+技術的対策,,技术性对策,,技術性對策,
+静電気放電に対する予防措置を講ずる。,,采取预防静电放电的措施。,,採取防止靜電的預防措施。,
+周辺での高温物、スパーク、火気の使用を禁止する。,,禁止在周围使用高温物品、火花和烟火。,,周圍避開高溫物體、火花並避免用火。,
+電気機器類は、防爆型（安全増型）のものを用いる。,,电气机器类、请使用防爆型（安全增强型）。,,使用防爆型(安全增強型)電器。,
+換気の良い区域でのみ使用する。,,仅在通风良好区域使用。,,僅在通風良好之區域使用。,
+取扱い場所の近くにシャワー手洗い洗顔設備等を設けその位置を表示する。,,在使用场所附近设置淋浴、洗手、洗脸的设备等、并标示位置。,,在使用場所附近設置淋浴、洗手、洗臉的設備等、並標示位置。,
+作業中のコンタクトレンズの着用は好ましくない。,,作业中最好不要戴隐形眼镜。,,作業中最好不要使用隱形眼鏡。,
+適当な保護衣および眼／顔面用の保護具を着用する。,,使用适当的防护衣及眼睛/面部防护用具。,,使用適當的防護衣及眼睛/面部防護用具。,
+取扱い後は手洗い、洗顔を十分に行う。,,使用后、认真洗手、洗脸。,,使用後應仔細洗手、洗臉。,
+注意事項,,注意事项,,注意事項,
+取扱いは換気の良い場所で行う。,,在通风良好的场所进行作业。,,在通風良好之場所進行作業。,
+局所排気装置の設置された場所で作業する。,,在设有局部排气装置的场所作业。,,在設有局部排氣裝置之場所作業。,
+保管,,保管,,儲存,
+適切な保管条件,,适当的保管条件,,合適的保管條件,
+法規に従って、耐火構造、危険物施設に保管する。,,依据法规、保管在具有防火结构的危险物设施内。,,依據法規、保管在具有防火構造之危險物設施内。,
+容器を換気の良い場所で保管する。,,将容器保管在通风良好的场所。,,將容器保管在通風良好之場所。,
+冷所で保管する。,,保管在低温场所。,,保管在低溫場所。,
+熱から離して保管する。,,避开热源保管。,,避開熱源保管。,
+着火源から離して保管する－禁煙。,,避开热源保管—禁烟。,,避開火源保管-禁菸。,
+容器を密閉して保管する。,,将容器密闭保管。,,密閉容器保管。,
+設備対策,,设备对策,,設備對策,
+密閉された装置、機器、または局所排気装置を設置した場所で取り扱うこと。取り扱い場所の近くに、洗顔および身体洗浄のための設備を設ける。,,在设有密闭装置、机器、或局部排气装置的场所使用。在使用场所附近、设置洗脸或清洗身体的设备。,,在設有密閉裝置、機器、或局部排氣裝置之場所使用。在使用場所附近、設置洗臉或清洗身體之設備。,
+保護具,,防护用具,,防護設備,
+必要に応じ適宜継ぎの保護具を着用する。,,根据需要使用以下防护用具。,,根據需要使用以下防護用具。,
+呼吸用保護具 有機ガス用防毒マスク、送気マスク、空気呼吸器,,呼吸用防护用具  有机气体用防毒口罩、送气口罩、空气呼吸器,,呼吸防護  有機氣體用防毒口罩、送氣口罩、空氣呼吸器,
+保護メガネ 側面シールドつき保護メガネ,,防护眼镜  带侧面挡板的防护眼镜,,防護眼鏡 帶側面擋板之防護眼鏡,
+保護手袋 耐油性の手袋,,防护手套  耐油性手套,,防護手套 耐油性之手套,
+保護衣 耐油性長靴、保護服、保護前掛け,,防护衣  耐油性长靴、防护衣、防护围裙,,防護衣 耐油性長靴、防護衣、防護圍裙,
+許容濃度,,容许浓度,Allowable concentration,容許濃度,Nồng độ cho phép
+管理濃度 ,,管理浓度,Management Concentration,管理濃度,Nồng độ kiểm soát
+ＡＣＧＩＨ　,,ACGIH　,ACGIH　,ACGIH,ACGIH
+日本産業衛生学会 　,,日本产业卫生学会 　,,日本產業衛生學會,
+その他の暴露限界値、参考値,,其他暴露临界值、参考值,,其他暴露臨界值、參考值,
+目に対する重篤な損傷性/眼刺激性,,严重眼睛损伤/眼睛刺激性,,嚴重眼睛損傷/眼睛刺激性,Cháy mắt nghiêm trọng / kích ứng mắt
+特定標的臓器/全身毒性,,特异性靶器官系统毒性,,特定標的器官系統毒性,Cụ thể cơ quan đích / nhiễm độc toàn thân
+（単回暴露）,,（一次接触）,,(單一暴露),(Phơi nhiễm đơn)
+（反復暴露）,,（反复接触）,,(重複暴露),(Phơi nhiễm lặp lại)
+水生環境急性有害性,,水生环境急性危害性,,水環境急性危害,
+水生環境慢性有害性,,水生环境慢性危害性,,水環境慢性危害,
+回収した本物質の廃棄は専門家に相談し、その地域の廃棄に関する規則を遵守する。,,关于本物质回收后的废弃、请向专家咨询并遵守当地的废弃相关规则。,,關於本物質回收后之廢棄處理、請向專家咨詢並遵守當地之廢棄相關規則。,
+残余廃棄物,,残余废弃物,,殘餘廢棄物,
+本製品は環境中に放出してはならない。,,不得将本产品排放到自然环境中。,,不得將本產品排放至環境中。,
+この製品は排水溝中に空けてはならない。,,不得将本产品倒入排水沟中。,,不得將本產品倒入排水溝中。,
+内部処理の場合,,内部处理时,,内部處理時,
+法令に従って、残余廃棄物、製品の包装材を廃棄処理する。,,应遵守法令、对残余废弃物、产品包装材料进行废弃处理。,,應遵守法令、對殘餘廢棄物、產品包裝材料進行廢棄處理。,
+法的規制に適合した設備と方法で焼却処理を行う。,,采用符合法律规定的设备及方法进行焚烧处理。,,利用符合法律規定之設備與方法進行焚燒處理。,
+焼却条件によっては有毒ガスが発生する可能性があるので、除害装置のある焼却炉の使用を推奨する。,,焚烧可能产生有毒气体、推荐使用具备除害装置的焚烧炉。,,焚燒時可能產生有毒氣體時、推薦使用具備除害裝置之焚燒爐。,
+外部委託処理の場合,,委托外部处理时,,委託外部處理時,
+産業廃棄物処理業者と委託契約を結び、廃棄物の内容を明確にして、処理を委託する。,,与产业废弃物处理业者签订合约、明确废弃物内容、委托处理。,,與產業廢棄物處理業者簽訂合約、明確廢棄物内容、委託處理。,
+国連分類,,联合国分类,,聯合國分類,
+国連番号　,,联合国编号　,,聯合國編號,
+品名（国連輸送名）,,品名（联合国运输名称）,,產品名稱(聯合國運輸名稱),
+容器等級,,容器等级,,容器等級,
+特定安全対策及び条件,,特定安全对策及条件,,特殊運送方法及注意事項,
+保護具、消火器を携帯する。,,携带防护用具、灭火器。,,攜帶防護用具、滅火器。,
+必要であれば、イエローカードを携帯する。,,如果需要、携带黄卡。,,如果需要、攜帶黃卡。,
+容器に漏れがない事を確認し、落下、転倒、破損が無いように積載し、荷崩れ防止を確実に行う。,,确认容易没有泄漏、在装货时避免掉落、翻倒、破损、切实防止货品坍塌。,,確認容器沒有洩漏、在裝貨時杜絕掉落、翻倒、損傷、切實防止貨品坍塌。,
+積載・運搬に関しては消防法、道路法、船舶安全法、航空法の基準に従い、容器の漏れのないことを確かめ、落下、転倒、衝突を避ける。,,在装货及搬运时、应依据道路法、船舶安全法、航空法的基准、确认容器没有泄漏、避免掉落、翻倒或受到撞击。,,在裝貨及運輸時、應依據道路法、船舶安全法、航空法之基準、確認容器沒有洩漏、避免掉落、翻倒或受到撞擊。,
+引用文献,,引用文献,,引用文獻,
+危険有害性の評価は必ずしも充分ではありませんので、取り扱いには充分注意してください。この情報は安全性に関するもので、品質を保証するものではありません。,,危险危害性评价未必完整、使用时请充分注意。本信息是安全性相关资料、并非质量保证。,,危險危害性評價未必完整、使用時請充分注意。本信息是安全性相關資料、並非質量保證。,
+アルミ分散液の火災はまず溶剤火災として始まるので、火災が発生した場合は、直ちに炭酸ガスまたは粉末消火器を使用する。（溶剤だけが燃焼している初期段階では、この消火方法が最適である。）,,铝分散液的火灾首先从作为溶剂火灾发生、发生火灾时、应立即使用碳酸气体或粉末灭火器。（在仅有溶剂燃烧的初期阶段、该灭火方法最为恰当。）,,鋁分散液的火災首先從作為溶劑火災發生、發生火災時、應立即使用碳酸氣體或粉末滅火器。 （在僅有溶劑燃燒的初期階段、該滅火方法最為恰當。）,
+溶剤の燃焼が終わって、アルミニウム粉末が燃えている時は、ガラス繊維布と乾燥砂、または乾燥砂のみを用いて、火元を覆い窒息消火をする。,,当溶剂燃烧结束、铝粉开始燃烧时、使用玻璃纤维布及干沙、或仅用干沙覆盖火源进行窒息灭火。,,當溶劑燃燒結束、鋁粉開始燃燒時、使用玻璃纖維布及乾沙、或僅用乾沙覆蓋火源進行窒息滅火。,
+消火には水を絶対に使用しない。,,切勿用水灭火。,,切勿用水滅火。,
+泡消火器やハロゲン系の消火器の使用は、薬剤がアルミニウム粉に反応するので絶対に使用しない。,,泡沫灭火器及哈龙系灭火器药剂会与铝粉发生反应、因此切勿使用。,,泡沫滅火器及哈龍系滅火器藥劑會與鋁粉發生反應、因此切勿使用。,
+消火後のアルミ分散液の後始末または移動は、内部温度が常温まで下がり、一昼夜以上温度上昇がないことを確認した後で行う。,,灭火后、待确认内部温度下降到常温、经过一昼夜温度没有上升后、再收拾或转移铝分散液。,,滅火後、待確認內部溫度下降到常溫、經過一晝夜溫度沒有上升後、再收拾或轉移鋁分散液。,
+消火剤,,灭火剂,,滅火劑,
+粉末消火剤、炭酸ガス、ガラス繊維布、乾燥砂、雲母粉,,粉末灭火剂、碳酸气体、玻璃纤维布、干沙、云母粉,,粉末滅火劑、碳酸氣體、玻璃纖維布、干沙、雲母粉,
+少量の場合にはウェス等に吸収させて、水、酸、アルカリが付着していない密閉容器に回収する。多量の場合には、土砂、土のう等で流出を防止し、回収を行う。,,少量泄漏时、用废布等吸取、回收至没有附着水、酸、碱的密闭容器中。大量泄漏时、用沙土、沙包等防止流出、进行回收。,,少量洩漏時、用廢布等吸取、回收至沒有附著水、酸、鹼的密閉容器中。大量洩漏時、用沙土、沙包等防止流出、進行回收。,
+落下、摩擦等の激しい衝撃や振動を容器に加えないようにする。,,避免容器受到掉落、摩擦等激烈撞击及震动。,,避免容器受到掉落、摩擦等激烈撞擊及震動。,
+取り扱う場所ではみだりに水蒸気を発生させない。　,,在使用场所不得擅自释放水蒸气。,,在使用場所不得擅自釋放水蒸氣。,
+水、酸、アルカリ等アルミニウムと反応するものとの接触、混合をさせない。,,不得让本品与水、酸、碱等会与铝发生反应的物质接触、混合。,,不得讓本品與水、酸、鹼等會與鋁發生反應的物質接觸、混合。,
+塩素系炭化水素溶液はアルミニウムと反応するので、混合、接触をさせない。,,氯化烃溶液会与铝发生反应、因此不得让本品与其接触、混合。,,氯化烴溶液會與鋁發生反應、因此不得讓本品與其接觸、混合。,
+酸化剤との接触や混合、炎、火花もしくは高温体との接近、回転部等の摩擦による加熱を避ける。,,避免因与氧化剂接触/混合、接近火焰、火花或高温体、旋转部等的摩擦引起加热。,,避免因與氧化劑接觸/混合、接近火焰、火花或高溫體、旋轉部等的摩擦引起加熱。,
+アルミ分散液保管中に、万一容器が異常な内圧によりふくれた場合、蓋を徐々に緩めて内圧を大気圧まで降下させる。,,在铝分散液保管过程中、万一容器因异常内压导致溢出、应缓缓松开盖子、使内压下降到大气压。,,在鋁分散液保管過程中、萬一容器因異常內壓導致溢出、應緩緩鬆開蓋子、使內壓下降到大氣壓。,
+保管場所ではみだりに水蒸気を発生させない。　,,在保管场所不得擅自释放水蒸气。　,,在保管場所不得擅自釋放水蒸氣。　,
+水、酸、アルカリ等と接触、混合する恐れのある場所には保管しない。,,不得保管在可能与水、酸、碱等接触、混合的场所。,,不得保管在可能與水、酸、鹼等接觸、混合的場所。,
+水に難溶、有機溶剤に易溶,,难溶于水、易溶于有机溶剂,Poorly soluble in water_ readily soluble in organic solvents,難溶於水、易溶於有機溶劑,Ít hòa tan trong nước_ dễ dàng hòa tan trong dung môi hữu cơ
+40℃以下では密閉下で安定,,在40℃以下密封条件下稳定,Is stable below 40 ℃ under confinement,在40℃以下密封條件下穩定,Ổn định dưới điều kiện kín dưới 40 ℃
+消防法,,日本消防法,Fire Service Act,日本消防法,Luật chữa cháy
+危険等級Ⅰ,,危险等级Ⅰ,danger Grade Ⅰ,危險等級Ⅰ,Cấp nguy hiểm I
+危険等級Ⅱ,,危险等级Ⅱ,danger Grade Ⅱ,危險等級Ⅱ,Cấp nguy hiểm Ⅱ
+危険等級Ⅲ,,危险等级Ⅲ,danger Grade Ⅲ,危險等級Ⅲ,Cấp nguy hiểm III
+危険等級Ⅳ,,危险等级Ⅳ,Danger grade Ⅳ,危險等級Ⅳ,Cấp nguy hiểm IV
+第一石油類 危険等級Ⅱ,,第一石油类  危险等级Ⅱ,First grade Ⅱ dangerous petroleum,第一石油類 危險等級Ⅱ,Đầu tiên cấp nguy hiểm dầu khí Ⅱ
+第二石油類 危険等級Ⅲ,,第二石油类  危险等级Ⅲ,Second grade Ⅲ dangerous petroleum,第二石油類 危險等級Ⅲ,Sự nguy hiểm dầu khí thứ hai lớp Ⅲ
+第三石油類 危険等級Ⅳ,,第三石油类  危险等级Ⅳ,Third grade Ⅳ dangerous petroleum,第三石油類 危險等級Ⅳ,Loại thứ ba loại dầu mỏ thứ ba
+消防法  危険物第四類  第二石油類  危険等級Ⅲ,,日本消防法　、危险物第四类、第二石油类、危險等級Ⅲ,Fire Service Act　、The fourth class of Dangerous Goods、Petroleum second,日本消防法　第 4 類危險品　第 2 類石油　危險等級Ⅲ,Luật Phòng cháy chữa cháy Nhật Bản Loại 4 Vật liệu nguy hiểm Loại 2 Dầu mỏ Ⅲ
+消防法  危険物第四類  第一石油類  危険等級Ⅱ,,日本消防法　、危险物第四类、第一石油类、 危險等級Ⅱ,Fire Service Act　、The fourth class of Dangerous Goods、The first petroleum、 Grade Ⅱ risk,日本消防法　第 4 類危險品　第 1 類石油　危險等級 II ,Luật Phòng cháy chữa cháy của Nhật Bản Loại 4 Hàng hóa nguy hiểm Loại 1 Mối nguy hiểm về dầu mỏ Loại II
+消防法  第2類危険物  引火性固体  危険等級Ⅲ,,日本消防法　、易燃固体 、危險等級Ⅲ,Fire Service Act　、Second class dangerous goods、Flammable solids 、Grade Ⅲ risk,日本消防法　第 2 類有害物質　易燃固體　危險等級Ⅲ,Luật Dịch vụ Phòng cháy chữa cháy Nhật Bản Loại 2 Vật liệu nguy hiểm Dễ cháy Cấp nguy hiểm rắn Ⅲ
+消防法  指定可燃物  可燃性固体類,,日本消防法 指定可燃物 可燃性固体类,Fire Service Act　Designated combustibles Combustible solids,消防法　指定的可燃物 可燃固體,Chất cháy được chỉ định bởi Đạo luật Dịch vụ Cứu hỏa Nhật Bản Chất rắn dễ cháy
+指定可燃物 可燃性固体類,,指定可燃物 可燃性固体类,Designated combustibles Combustible solids,指定可燃物 可燃性固体類,Chất lỏng cháy_loại nguy hiểm được chỉ định - Chất rắn dễ cháy
+危険物第２類 引火性固体 危険等級3,,危险品第二类 - 易燃固体_危险等级3,Hazardous Material Class 2 - Flammable Solid_Hazard Class 3,危險品第二類 - 易燃固體_危險等級3,Hàng hóa nguy hiểm loại 2 - Chất rắn dễ cháy_ Mức độ nguy hiểm 3
+水に難溶,,难溶于水,Poorly soluble in water,難溶於水,Ít hòa tan trong nước
+有機溶剤に易溶,,易溶于有机溶剂,Readily soluble in organic solvents,易溶於有機溶劑,Dễ dàng hòa tan trong dung môi hữu cơ
+非該当(非危険物）指定可燃物,,不适用（非危险物）由于可燃,Not applicable (non-hazardous) combustible material specified,不適用（非危險物）由於可燃,Không áp dụng (hàng không nguy hiểm) Các loại dễ cháy
+呼吸器への刺激のおそれ、眠気またはめまいのおそれ,,可能引起呼吸刺激、嗜睡及眩晕,May cause respiratory irritation or May cause drowsiness and dizziness,可能引起呼吸刺激、嗜睡及眩暈,Nó có thể gây kích thích đường hô hấp_ buồn ngủ hoặc chóng mặt
+呼吸器への刺激のおそれ 　、 眠気やめまいのおそれ,,可能引起呼吸刺激、嗜睡及眩晕,May cause respiratory irritation or May cause drowsiness and dizziness,可能引起呼吸刺激、嗜睡及眩暈,Nó có thể gây kích thích đường hô hấp_ buồn ngủ hoặc chóng mặt
+呼吸器への刺激のおそれ、眠気やめまいのおそれ,,可能引起呼吸刺激、嗜睡及眩晕,May cause respiratory irritation or May cause drowsiness and dizziness,可能引起呼吸刺激、嗜睡及眩暈,Nó có thể gây kích thích đường hô hấp_ buồn ngủ hoặc chóng mặt
+呼吸器への刺激のおそれ　又は　眠気又はめまいのおそれ,,可能引起呼吸刺激、嗜睡及眩晕,May cause respiratory irritation or May cause drowsiness and dizziness,可能引起呼吸刺激、嗜睡及眩暈,Nó có thể gây kích thích đường hô hấp_ buồn ngủ hoặc chóng mặt
+単回暴露,,单次接触,SINGLE EXPOSURE,單次接觸,Phơi nhiễm đơn
+反復暴露,,重复接触,REPEATED EXPOSURE,重複接觸,Phơi nhiễm lặp lại
+引火性固体,,易燃固体,Flammable solids,易燃固體,Chất rắn dễ cháy
+引火性の液体及び蒸気,,易燃液体和蒸气,Flammable liquid and vapour ,易燃液體和蒸氣,Hơi và chất lỏng dễ cháy
+樹脂液（引火性）,,树脂溶液易燃,Resin Solution flammable,樹脂溶液易燃,Chất lỏng nhựa (dễ cháy)
+樹脂溶液,,树脂溶液,Resin Solution,樹脂溶液,Giải pháp nhựa
+その他の可燃性物質(有機物)(固体),,有机易燃固体、未另作规定的,FLAMMABLE SOLID_ ORGANIC_ N.O.S.,有機易燃固體、未另作規定的,Các chất dễ cháy khác (chất hữu cơ) (rắn)
+環境有害性物質(液体),,环境危害物质、液体,Enviromental hazardorous substance_ liquid,環境危害物質、液體,Các chất độc hại môi trường (lỏng)
+該当,,适用,,適用,Áp dụng được
+労働安全衛生法,,労働安全卫生法,Industrial Safety and Health Act,労働安全衛生法,Đạo luật an toàn và sức khoẻ nghề nghiệp
+化学物質管理促進法（PRTR法）,,化学物质管理促进法（PRTR法）,PRTR(Pollutant Release and Transfer Register)　law,化學物質管理促進法（PRTR法）,Luật thúc đẩy quản lý chất hoá học (PRTR law)
+熱硬化塗料,,热固化涂料,Thermosetting paint ,熱固化塗料,Sơn nhiệt
+その他の引火性液体（毒性）,,其它易燃液体（剧毒）,FLAMMABLE LIQUID_ TOXIC_ N.O.S.,其它易燃液體（劇毒）,Chất lỏng dễ cháy khác (độc)
+水と任意に混合する。,,混合水和任何的,It mix into water and optionally.,混合水和任何的,Trộn tùy ý với nước.
+吸入すると有毒 (蒸気),,吸入会中毒（蒸气）,Toxic if inhaled（Vapours）,吸入會中毒（蒸氣）,Độc nếu hít phải (hơi nước)
+強い眼刺激,,造成严重眼刺激,Causes serious eye irritation,造成嚴重眼刺激,Kích ứng mắt mạnh
+環境有害物質(液体),,对环境有害的物质（液体）,ENVIRONMENTALLY HAZARDOUS SUBSTANCE_ LIQUID_ N.O.S.,對環境有害的物質（液體）,Các chất độc hại môi trường (lỏng)
+その他の引火性液体,,其他易燃液体,FLAMMABLE LIQUID_ N.O.S.,其他易燃液體,Chất lỏng dễ cháy khác
+その他の引火性液体(毒性かつ腐食性のもの),,易燃液体、有毒、腐蚀性,FLAMMABLE LIQUID_ TOXIC_ CORROSIVE_ N.O.S.,易燃液體、有毒、腐蝕性,Chất lỏng dễ cháy khác (độc và ăn mòn)
+環境有害物質(固体),,对环境有害的物质（个体）,ENVIRONMENTALLY HAZARDOUS SUBSTANCE_ SOLID_ N.O.S.,對環境有害的物質（個體）,Các chất độc hại môi trường (rắn)
+尾頭　章公,,尾头 章公,Akimasa Ogashira,尾頭 章公,
+高橋　信一,,高桥 信一,Shinichi Takahashi,高橋 信一,
+髙橋　信一,,高桥 信一,Shinichi Takahashi,高橋 信一,
+鈴木　重義,,铃木 重义,Shigeyoshi Suzuki,鈴木 重義,
+丸山　岳,,丸山　岳,Takeshi Maruyama,丸山　岳,
+和泉　宏之,,和泉 宏之,Atsushi Izumi,和泉 宏之,
+出浦　喜裕,,出浦 喜裕,Yoshihiro Deura,出浦 喜裕,
+白鳥　陽,,,Akira Shiratori,,
+荒添　圭朗,,荒添 圭朗,Yoshiro Arazoe,荒添 圭朗,
+小尾　和慶,,小尾 和庆,Kazuyori Obi,小尾 和慶,
+嘉規　創真,,嘉规 创真,Soma Kaki,嘉規 創真,
+吉田　純貴,,吉田 纯贵,Junki Yoshida,吉田 純貴,
+徳武　宗仁,,德武 宗仁,Kazuyoshi Tokutake,德武 宗仁,
+紫外線硬化塗料,,紫外光固化涂料,,紫外光固化塗料,Sơn UV
+炭化水素類（液体）、n.o.s,,烃类、液体、未指明,HYDROCARBONS_ LIQUID_ N.O.S,烴類、液體、未指明,Hydrocarbons (lỏng)_ n.o.s
+使用済みウエス、塗料カス、スプレーダスト等は、堆積すると発熱し発火することがある。,,二手布・油漆污泥・喷灰尘等堆放时、产生热、有自燃的可能性。（自燃）,Used cloth_ paint sludge_ spray dust_ etc._ which may generate heat and fire when piling up.(Spontaneous combustion),尾二手布・油漆污泥・噴灰塵等堆放時、產生熱、有自燃的可能性。 （自燃）,Chất thải đã qua sử dụng_ bùn sơn_ bụi xịt_ vv có thể tạo ra nhiệt và cháy khi lắng đọng.
+-,-,-,-,-,-
+－,－,－,－,－,－
+2,,2,2,2,2
+3,,3,3,3,3
+4,,4,4,4,4
+２,,2,2,2,2
+３,,3,3,3,3
+４,,4,4,4,4
+ﾃﾞｰﾀなし,,数据不详,No data,數據不詳,
+ﾃﾞｰﾀ無し,,数据不详,No data,數據不詳,
+データなし,,数据不详,No data,數據不詳,
+水に難溶、有機溶剤に易溶,,微溶于水、易溶于有机溶剂中,Hard to dissolve in water. Easily soluble in organic solvents,微溶於水、易溶於有機溶劑中,
+高橋　信一,,高桥 信一,Shinichi Takahashi,高橋 信一,
+髙橋　信一,,高桥 信一,Shinichi Takahashi,高橋 信一,
+鈴木　重義,,铃木 重义,Shigeyoshi Suzuki,鈴木 重義,
+丸山　岳,,丸山　岳,Takeshi Maruyama,丸山　岳,
+和泉　宏之,,和泉 宏之,Atsushi Izumi,和泉 宏之,
+出浦　喜裕,,出浦 喜裕,Yoshihiro Deura,出浦 喜裕,
+荒添　圭朗,,荒添 圭朗,Yoshiro Arazoe,荒添 圭朗,
+嘉規　創真,,嘉规 创真,Soma Kaki,嘉規 創真,
+紫外線硬化塗料,,紫外光固化涂料,,紫外光固化塗料,Sơn UV
+炭化水素類（液体）、n.o.s,,烃类、液体、未指明,HYDROCARBONS_ LIQUID_ N.O.S,烴類、液體、未指明,Hydrocarbons (lỏng)_ n.o.s
+硬化剤,,硬化剂,,硬化劑,chất đóng rắn
+硬化助剤,,硬化助剂,,硬化助劑,Viện trợ
+使用済みウエス、塗料カス、スプレーダスト等は、堆積すると発熱し発火することがある。,,二手布・油漆污泥・喷灰尘等堆放时、产生热、有自燃的可能性。（自燃）,Used cloth_ paint sludge_ spray dust_ etc._ which may generate heat and fire when piling up.(Spontaneous combustion),尾二手布・油漆污泥・噴灰塵等堆放時、產生熱、有自燃的可能性。 （自燃）,Chất thải đã qua sử dụng_ bùn sơn_ bụi xịt_ vv có thể tạo ra nhiệt và cháy khi lắng đọng.
+ﾃﾞｰﾀなし,,数据不详,No data,數據不詳,
+ﾃﾞｰﾀ無し,,数据不详,No data,數據不詳,
+データなし,,数据不详,No data,數據不詳,
+水に難溶、有機溶剤に易溶,,微溶于水、易溶于有机溶剂中,Hard to dissolve in water. Easily soluble in organic solvents,微溶於水、易溶於有機溶劑中,
+密着付与剤,,附着力赋予剂,Adhesion imparting agent,,
+製造日,,製造日,MFG.DATE,,Ngày sản xuất
+有効期限,,失效日期,EXPIRY DATE,,Ngày hết hạn sử dụng
+保存条件,,储存条件,Condition,,Condition
+区分あり,,,,,

@@ -99,7 +99,8 @@ public class CreateComponent {
 
 	}
 
-	public List<StructNite> createMultiStructNite() {
+
+	public void updateSolbentDb() {
 
 		if (inputForm.isNiteScraping) { //scrapingした場合
 			// 5 multiStructNiteに成分量とsds表示名を追加する
@@ -107,13 +108,7 @@ public class CreateComponent {
 		} else {
 			multiStructNite = null;
 		}
-
-		return multiStructNite;
-	}
-
-	public void updateSolbentDb() {
-
-		if (multiStructNite != null) {
+		if (multiStructNite != null && multiStructNite.size() > 0) {
 			UpdateCsv.updateSolventDb(multiStructNite);
 		}
 	}

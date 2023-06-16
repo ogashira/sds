@@ -146,53 +146,62 @@ public class TableOfComponent {
 			}
 		}
 
-		//ratioの配列を作ってsortする
-		float[] ratioArr = new float[listDupliTuuti.size()];
-		i = 0;
-		for (StructSolDb line : listDupliTuuti) {
-			ratioArr[i] = line.ratio;
-			i++;
-		}
+		// listTuutiSorted作る> listDupliTuutiに要素がある場合のみ>>>>>>>>>>
+		List<StructSolDb> listTuutiSorted = new ArrayList<>();
+		if(listDupliTuuti.size()>0) {
+			//ratioの配列を作ってsortする
+			float[] ratioArr = new float[listDupliTuuti.size()];
+			i = 0;
+			for (StructSolDb line : listDupliTuuti) {
+				ratioArr[i] = line.ratio;
+				i++;
+			}
 
-		//ratioArrのダブりをなくしておく 20230406に発見したバグ
-		//これをやらないと、成分表に重複する原料が発生してしまう
-		//ratioArrを上から順に見ていき、自分より下に同じratioが
-		//あったらtrueを返す。同じものがあったらuniquRatioAttに
-		//0を入れ、無ければratioをいれる。
-		float uniqueRatioArr[] = new float[ratioArr.length];
-		int cnt = 0;
-		for (i = 0; i < (ratioArr.length - 1); i++) {
-			boolean isDist = false;
-			for (int j = i + 1; j < ratioArr.length; j++)
-				if (ratioArr[i] == ratioArr[j]) {
-					isDist = true;
+			//ratioArrのダブりをなくしておく 20230406に発見したバグ
+			//これをやらないと、成分表に重複する原料が発生してしまう
+			//ratioArrを上から順に見ていき、自分より下に同じratioが
+			//あったらtrueを返す。同じものがあったらuniquRatioAttに
+			//0を入れ、無ければratioをいれる。
+			float uniqueRatioArr[] = new float[ratioArr.length];
+			int cnt = 0;
+			//ratioArrの要素が１つの場合はforの中に入らない
+			for (i = 0; i < (ratioArr.length - 1); i++) {
+				boolean isDist = false;
+				for (int j = i + 1; j < ratioArr.length; j++)
+					if (ratioArr[i] == ratioArr[j]) {
+						isDist = true;
+					}
+				if (!isDist) {
+					uniqueRatioArr[cnt] = ratioArr[i];
+					cnt++;
+				} else {
+					uniqueRatioArr[cnt] = 0;
+					cnt++;
 				}
-			if (!isDist) {
-				uniqueRatioArr[cnt] = ratioArr[i];
-				cnt++;
-			} else {
-				uniqueRatioArr[cnt] = 0;
-				cnt++;
 			}
 
 			//ratioArrの最後は無条件で入れる
 			uniqueRatioArr[cnt] = ratioArr[ratioArr.length - 1];
 
-		}
 
-		//uniqueRatioArrをソートする
-		Arrays.sort(uniqueRatioArr);
+			//uniqueRatioArrをソートする
+			Arrays.sort(uniqueRatioArr);
 
-		//listDupliTuutiをsortする
-		//ratioArrの逆順にlistTuutiSortedに追加していく
-		List<StructSolDb> listTuutiSorted = new ArrayList<>();
-		for (i = ratioArr.length - 1; i >= 0; i--) {
-			for (StructSolDb line : listDupliTuuti) {
-				if (uniqueRatioArr[i] == line.ratio) {
-					listTuutiSorted.add(line);
+			//listDupliTuutiをsortする
+			//ratioArrの逆順にlistTuutiSortedに追加していく
+			//ratioが0の場合は追加しない
+			for (i = ratioArr.length - 1; i >= 0; i--) {
+				for (StructSolDb line : listDupliTuuti) {
+					if (uniqueRatioArr[i] == 0) {
+						break;
+					}
+					if (uniqueRatioArr[i] == line.ratio) {
+						listTuutiSorted.add(line);
+					}
 				}
 			}
 		}
+		// listTuutiSorted作る> ここまで>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
 		//３つを結合
 		for (StructSolDb line : listDupliResinSorted) {
@@ -201,7 +210,10 @@ public class TableOfComponent {
 		for (StructSolDb line : listTuutiSorted) {
 			componentForNotice.add(line);
 		}
-		componentForNotice.add(sonota);
+		if(sonota.ratio > 0) {
+			componentForNotice.add(sonota);
+		}
+
 
 		//aneihouNo, prtrNoが空白またはnullの場合は"-"に変更
 		//kasinhouNoが空白またはnullの場合は"あり"に変更
@@ -241,6 +253,9 @@ public class TableOfComponent {
 			tableRow.prtrNo = line.prtrNo5;
 			tableRow.kasinhouNo = line.kasinhouNo;
 			tableRow.zokuNo = line.zokuNo;
+
+			tableRow.sdsNameEng = line.sdsNameEng;
+			tableRow.chn = line.chn;
 
 			tableForNotice.add(tableRow);
 		}

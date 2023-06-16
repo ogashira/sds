@@ -5,6 +5,8 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.List;
 import java.util.Map;
 
@@ -22,7 +24,6 @@ import org.apache.poi.ss.util.CellReference;
 import org.apache.poi.util.Units;
 
 import csves.GetPath;
-import print.DataPrint;
 import structures.StructInputForm;
 import structures.StructTableForNotice;
 
@@ -189,6 +190,18 @@ class InsertJapFormat {
 			cellPrtrNo.setCellValue(line.prtrNo);
 			cellKasinhouNo.setCellValue(line.kasinhouNo);
 
+			/*
+			//中央揃えにする  うまくいかない
+			CellStyle cs = wb.createCellStyle();
+			cs.setAlignment(HorizontalAlignment.CENTER);
+			cellComponent.setCellStyle(cs);
+			cellContentRate.setCellStyle(cs);
+			cellCasNo.setCellStyle(cs);
+			cellAneihouNo.setCellStyle(cs);
+			cellPrtrNo.setCellStyle(cs);
+			cellKasinhouNo.setCellStyle(cs);
+			*/
+
 			//行の高さを調整する
 			//行と最大ﾊﾞｲﾄ数とﾊﾞｲﾄ数をgetRowMultiに渡して、
 			//行の高さを何倍にするかを求めて、行高さを調整する。
@@ -307,8 +320,6 @@ class InsertJapFormat {
 		styleRight.setBorderBottom(BorderStyle.THIN);
 		*/
 
-		DataPrint print = new DataPrint();
-		print.printList(listHazardInfo);
 
 		final int HAZARD_INFO_STT_ROW = 68;
 		final int HAZARD_INFO_END_ROW = 92;
@@ -381,8 +392,13 @@ class InsertJapFormat {
 		String outPath = null;
 		String hinban = inputForm.hinban;
 
+		//計算日>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+		Calendar cal = Calendar.getInstance();
+		SimpleDateFormat dtf = new SimpleDateFormat("yyyyMMdd");
+		String update = dtf.format(cal.getTime());
+
 		outPath = GetPath.getPath("outJap");
-		String outFile = outPath + hinban + ".xlsx";
+		String outFile = outPath + "j_" + hinban + "_" + update + ".xlsx";
 		FileOutputStream out = null;
 
 		try {

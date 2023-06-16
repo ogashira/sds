@@ -256,6 +256,7 @@ public class InputForm extends JFrame
 		checkNite = new JCheckBox(" Niteのデータをスクレイピングする");
 		checkNite.setFont(new Font("MS ゴシック", Font.PLAIN, 14));
 		checkNite.setBounds(10, 10, 250, 30);
+		checkNite.setSelected(true);
 		checkNite.setOpaque(false);
 		checkBoxPanel.setOpaque(false);
 
@@ -263,7 +264,7 @@ public class InputForm extends JFrame
 		labelRenewalDeadline.setFont(new Font("MS ゴシック", Font.PLAIN, 12));
 		labelRenewalDeadline.setBounds(30, 30, 180, 30);
 
-		textRenewalDeadline = new JTextField("20220601");
+		textRenewalDeadline = new JTextField("20230410");
 		textRenewalDeadline.setBounds(200, 40, 70, 20);
 
 		checkBoxPanel.add(checkNite);
