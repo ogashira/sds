@@ -7,8 +7,8 @@ import java.util.List;
 
 import csves.DownLoadCsv;
 import csves.GetPath;
-import excelsEng.formatsEng.FormatObjFactoryEng;
-import excelsEng.formatsEng.IFSdsFormatEng;
+import excelsEng.formats.FormatObjFactoryEng;
+import excelsEng.formats.IFSdsFormatEng;
 import structures.StructInputForm;
 import structures.StructPhysicalData;
 import structures.StructSolDb;

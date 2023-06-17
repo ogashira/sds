@@ -1,4 +1,4 @@
-package excelsEng.formatsEng;
+package excelsEng.formats;
 
 import structures.StructInputForm;
 

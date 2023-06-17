@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 import excels.GhsGetter;
-import excelsEng.formatsEng.IFSdsFormatEng;
+import excelsEng.formats.IFSdsFormatEng;
 import structures.StructInputForm;
 import structures.StructPhysicalData;
 import structures.StructSolDb;
@@ -84,7 +84,6 @@ class ExcelGhsInsertEng {
 			String value = entry.getValue();
 			value = translation.getEng(value);
 			if(value == null || value.equals("")) {
-				System.out.println("Section2の翻訳に失敗しました");
 				sdsFormat.insertSection2(value, entry.getKey());
 			}
 		}
@@ -110,13 +109,6 @@ class ExcelGhsInsertEng {
 		String strInhalationSteamEng = translation.getEng(strInhalationSteam);
 		String strInhalationDustEng = translation.getEng(strInhalationDust);
 
-		if(strOral == null || strOral.equals("") ||
-		   strTransdermal == null || strTransdermal.equals("") ||
-		   strInhalationGas == null || strInhalationGas.equals("") ||
-		   strInhalationSteam == null || strInhalationSteam.equals("") ||
-		   strInhalationDust == null || strInhalationDust.equals("")) {
-			System.out.println("section2, section11 急性毒性の翻訳にしっぱいしました");
-		}
 
 		sdsFormat.insertSection2(strOralEng, "急毒経口");
 		sdsFormat.insertSection2(strTransdermalEng, "急毒経皮");
@@ -192,9 +184,6 @@ class ExcelGhsInsertEng {
 		Map<String, String> mapSkinIrritation = ghsGetter.getMapSkinIrritation();
 		String skinEng = translation.getEng(mapSkinIrritation.get("kubun"));
 
-		if(skinEng == null || skinEng.equals("")) {
-			System.out.println("section2, section11 皮膚刺激の翻訳に失敗しました");
-		}
 
 		sdsFormat.insertSection2(skinEng, "皮膚刺激");
 
@@ -219,9 +208,6 @@ class ExcelGhsInsertEng {
 		Map<String, String> mapEyeIrritation = ghsGetter.getMapEyeIrritation();
 		String eyeEng = translation.getEng(mapEyeIrritation.get("kubun"));
 
-		if(eyeEng == null || eyeEng.equals("")) {
-			System.out.println("section2, section11 眼刺激の翻訳に失敗しました");
-		}
 
 		sdsFormat.insertSection2(eyeEng, "眼刺激性");
 
@@ -246,9 +232,6 @@ class ExcelGhsInsertEng {
 				                                    getMapLiquidSensitization();
 		String liquidEng = translation.getEng(mapLiquidSensitization.get("kubun"));
 
-		if(liquidEng == null || liquidEng.equals("")) {
-			System.out.println("section2, section11 呼吸器感さ固液の翻訳に失敗しました");
-		}
 		sdsFormat.insertSection2(liquidEng, "呼吸器感作固液体");
 
 		// section11
@@ -282,9 +265,6 @@ class ExcelGhsInsertEng {
 				                                    getMapGasSensitization();
 		String gasEng = translation.getEng(mapGasSensitization.get("kubun"));
 
-		if(gasEng == null || gasEng.equals("")) {
-			System.out.println("section2, section11 呼吸器感さ気体の翻訳に失敗しました");
-		}
 		sdsFormat.insertSection2(gasEng, "呼吸器感作気体");
 
 		// section11
@@ -316,9 +296,6 @@ class ExcelGhsInsertEng {
 				                                    getMapSkinSensitization();
 		String skinEng = translation.getEng(mapSkinSensitization.get("kubun"));
 
-		if(skinEng == null || skinEng.equals("")) {
-			System.out.println("section2, section11 皮膚感さ性の翻訳に失敗しました");
-		}
 		sdsFormat.insertSection2(skinEng, "皮膚感作性");
 
 		// section11
@@ -351,9 +328,6 @@ class ExcelGhsInsertEng {
 				                                    getMapMutagenicity();
 		String mutaEng = translation.getEng(mapMutagenicity.get("kubun"));
 
-		if(mutaEng == null || mutaEng.equals("")) {
-			System.out.println("section2, section11 変異原性の翻訳に失敗しました");
-		}
 		sdsFormat.insertSection2(mutaEng, "変異原性");
 
 		// section11
@@ -385,9 +359,6 @@ class ExcelGhsInsertEng {
 				                                    getMapCarcinogenic();
 		String carciEng = translation.getEng(mapCarcinogenic.get("kubun"));
 
-		if(carciEng == null || carciEng.equals("")) {
-			System.out.println("section2, section11 変異原性の翻訳に失敗しました");
-		}
 		sdsFormat.insertSection2(carciEng, "発がん性");
 
 		// section11
@@ -419,9 +390,6 @@ class ExcelGhsInsertEng {
 				                                   getMapReproductiveToxicity();
 		String toxiEng = translation.getEng(mapReproductiveToxicity.get("kubun"));
 
-		if(toxiEng == null || toxiEng.equals("")) {
-			System.out.println("section2, section11 生殖毒性の翻訳に失敗しました");
-		}
 		sdsFormat.insertSection2(toxiEng, "生殖毒性");
 
 		// section11
@@ -455,9 +423,6 @@ class ExcelGhsInsertEng {
 		Map<String, String> mapMilk = ghsGetter. getMapMilk();
 		String milkEng = translation.getEng(mapMilk.get("kubun"));
 
-		if(milkEng == null || milkEng.equals("")) {
-			System.out.println("section2, section11 生殖毒性授乳の翻訳に失敗しました");
-		}
 		sdsFormat.insertSection2(milkEng, "生殖毒性授乳");
 
 		// section11
@@ -491,6 +456,7 @@ class ExcelGhsInsertEng {
 		Map<String, String> mapSingle1 = ghsGetter.getMapSingle1();
 
 		// section2 区分1>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+		//getOrganKubunで 臓器の障(肝臓、膵臓...)を作って英訳する
 		String organKubun = this.getOrganKubun(listOrganSingle1, mapSingle1);
 
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
@@ -504,6 +470,7 @@ class ExcelGhsInsertEng {
 		sdsFormat.insertSection2(organKubunPlus, "単回ばく露1");
 
 		//section11 区分1
+		//getHinmeisで(toruene、xylene、.....)を作る
 		String casKubun;
 		casKubun = this.getHinmeis(listCasSingle1);
 
@@ -525,24 +492,14 @@ class ExcelGhsInsertEng {
 		Map<String, String> mapSingle2 = ghsGetter.getMapSingle2();
 
 		// section2 区分2>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-		String organKubun;
-		if(listOrganSingle2.size()>0) {
-			organKubun = mapSingle2.get("hazardInfo") + "(";
-			for(int i=0; i<listOrganSingle2.size() -1; i++) {
-				organKubun = organKubun + listOrganSingle2.get(i) + "、";
-			}
-			organKubun = organKubun
-						  + listOrganSingle2.get(listOrganSingle2.size()-1) + ")";
-		} else {
-			organKubun = mapSingle2.get("hazardInfo");
-		}
+		String organKubun = this.getOrganKubun(listOrganSingle2, mapSingle2);
 
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
 		String organKubunPlus;
 		if(this.kubunToInt(mapSingle2.get("kubun")) > 0){
-			organKubunPlus = "区分2" + "  " + organKubun;
+			organKubunPlus = "Category 2" + "  " + organKubun;
 		}else {
-			organKubunPlus = "区分2" + "  " + mapSingle2.get("kubun");
+			organKubunPlus = "Category 2" + "  " + translation.getEng(mapSingle2.get("kubun"));
 		}
 
 		sdsFormat.insertSection2(organKubunPlus, "単回ばく露2");
@@ -554,9 +511,9 @@ class ExcelGhsInsertEng {
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
 		String casKubunPlus;
 		if(this.kubunToInt(mapSingle2.get("kubun")) > 0){
-			casKubunPlus = "区分2" + "  " + casKubun;
+			casKubunPlus = "Category 2" + "  " + casKubun;
 		}else {
-			casKubunPlus = "区分2" + "  " + mapSingle2.get("kubun");
+			casKubunPlus = "Category 2" + "  " + translation.getEng(mapSingle2.get("kubun"));
 		}
 		sdsFormat.insertSection11(casKubunPlus, "s11単回ばく露2");
 	}
@@ -567,24 +524,14 @@ class ExcelGhsInsertEng {
 		Map<String, String> mapSingle3 = ghsGetter.getMapSingle3();
 
 		// section2 区分3>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-		String organKubun;
-		if(listOrganSingle3.size()>0) {
-			organKubun = mapSingle3.get("hazardInfo") + "(";
-			for(int i=0; i<listOrganSingle3.size() -1; i++) {
-				organKubun = organKubun + listOrganSingle3.get(i) + "、";
-			}
-			organKubun = organKubun
-						  + listOrganSingle3.get(listOrganSingle3.size()-1) + ")";
-		} else {
-			organKubun = mapSingle3.get("hazardInfo");
-		}
+		String organKubun = this.getOrganKubun(listOrganSingle3, mapSingle3);
 
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
 		String organKubunPlus;
 		if(this.kubunToInt(mapSingle3.get("kubun")) > 0){
-			organKubunPlus = "区分3" + "  " + organKubun;
+			organKubunPlus = "Category 3" + "  " + organKubun;
 		}else {
-			organKubunPlus = "区分3" + "  " + mapSingle3.get("kubun");
+			organKubunPlus = "Category 3" + "  " + translation.getEng(mapSingle3.get("kubun"));
 		}
 
 		sdsFormat.insertSection2(organKubunPlus, "単回ばく露3");
@@ -596,9 +543,9 @@ class ExcelGhsInsertEng {
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
 		String casKubunPlus;
 		if(this.kubunToInt(mapSingle3.get("kubun")) > 0){
-			casKubunPlus = "区分3" + "  " + casKubun;
+			casKubunPlus = "Category 3" + "  " + casKubun;
 		}else {
-			casKubunPlus = "区分3" + "  " + mapSingle3.get("kubun");
+			casKubunPlus = "Category 3" + "  " + translation.getEng(mapSingle3.get("kubun"));
 		}
 		sdsFormat.insertSection11(casKubunPlus, "s11単回ばく露3");
 	}
@@ -611,24 +558,14 @@ class ExcelGhsInsertEng {
 		Map<String, String> mapRepeat1 = ghsGetter.getMapRepeat1();
 
 		// section2 区分1>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-		String organKubun;
-		if(listOrganRepeat1.size()>0) {
-			organKubun = mapRepeat1.get("hazardInfo") + "(";
-			for(int i=0; i<listOrganRepeat1.size() -1; i++) {
-				organKubun = organKubun + listOrganRepeat1.get(i) + "、";
-			}
-			organKubun = organKubun
-						  + listOrganRepeat1.get(listOrganRepeat1.size()-1) + ")";
-		} else {
-			organKubun = mapRepeat1.get("hazardInfo");
-		}
+		String organKubun = this.getOrganKubun(listOrganRepeat1, mapRepeat1);
 
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
 		String organKubunPlus;
 		if(this.kubunToInt(mapRepeat1.get("kubun")) > 0){
-			organKubunPlus = "区分1" + "  " + organKubun;
+			organKubunPlus = "Category 1" + "  " + organKubun;
 		}else {
-			organKubunPlus = "区分1" + "  " + mapRepeat1.get("kubun");
+			organKubunPlus = "Category 1" + "  " + translation.getEng(mapRepeat1.get("kubun"));
 		}
 
 		sdsFormat.insertSection2(organKubunPlus, "反復ばく露1");
@@ -640,9 +577,9 @@ class ExcelGhsInsertEng {
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
 		String casKubunPlus;
 		if(this.kubunToInt(mapRepeat1.get("kubun")) > 0){
-			casKubunPlus = "区分1" + "  " + casKubun;
+			casKubunPlus = "Category 1" + "  " + casKubun;
 		}else {
-			casKubunPlus = "区分1" + "  " + mapRepeat1.get("kubun");
+			casKubunPlus = "Category 1" + "  " + translation.getEng(mapRepeat1.get("kubun"));
 		}
 		sdsFormat.insertSection11(casKubunPlus, "s11反復ばく露1");
 	}
@@ -655,24 +592,14 @@ class ExcelGhsInsertEng {
 		Map<String, String> mapRepeat2 = ghsGetter.getMapRepeat2();
 
 		// section2 区分2>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-		String organKubun;
-		if(listOrganRepeat2.size()>0) {
-			organKubun = mapRepeat2.get("hazardInfo") + "(";
-			for(int i=0; i<listOrganRepeat2.size() -1; i++) {
-				organKubun = organKubun + listOrganRepeat2.get(i) + "、";
-			}
-			organKubun = organKubun
-						  + listOrganRepeat2.get(listOrganRepeat2.size()-1) + ")";
-		} else {
-			organKubun = mapRepeat2.get("hazardInfo");
-		}
+		String organKubun = this.getOrganKubun(listOrganRepeat2, mapRepeat2);
 
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
 		String organKubunPlus;
 		if(this.kubunToInt(mapRepeat2.get("kubun")) > 0){
-			organKubunPlus = "区分2" + "  " + organKubun;
+			organKubunPlus = "Category 2" + "  " + organKubun;
 		}else {
-			organKubunPlus = "区分2" + "  " + mapRepeat2.get("kubun");
+			organKubunPlus = "Category 2" + "  " + translation.getEng(mapRepeat2.get("kubun"));
 		}
 
 		sdsFormat.insertSection2(organKubunPlus, "反復ばく露2");
@@ -684,9 +611,9 @@ class ExcelGhsInsertEng {
 		//区分1~3なら、臓器を追加する。それ以外は、分類できないまたは区分に該当しないを追記
 		String casKubunPlus;
 		if(this.kubunToInt(mapRepeat2.get("kubun")) > 0){
-			casKubunPlus = "区分2" + "  " + casKubun;
+			casKubunPlus = "Category 2" + "  " + casKubun;
 		}else {
-			casKubunPlus = "区分2" + "  " + mapRepeat2.get("kubun");
+			casKubunPlus = "Category 2" + "  " + translation.getEng(mapRepeat2.get("kubun"));
 		}
 		sdsFormat.insertSection11(casKubunPlus, "s11反復ばく露2");
 	}
@@ -695,7 +622,7 @@ class ExcelGhsInsertEng {
 	private void insertAspiration() {
 		Map<String, String> mapAspiration = ghsGetter.getMapAspiration();
 		// section2
-		String valueKubun = mapAspiration.get("kubun");
+		String valueKubun = translation.getEng(mapAspiration.get("kubun"));
 
 		sdsFormat.insertSection2(valueKubun, "誤えん有害性");
 
@@ -707,7 +634,8 @@ class ExcelGhsInsertEng {
 		Map<String, String> mapShort = ghsGetter.getMapShort();
 		// section2
 		String valueKubun = mapShort.get("kubun");
-		sdsFormat.insertSection2(valueKubun, "水生環境急性");
+		String shortEng = translation.getEng(valueKubun);
+		sdsFormat.insertSection2(shortEng, "水生環境急性");
 
 		//section12
 		List<String> listShortCas = ghsGetter.getListShortCas();
@@ -717,19 +645,19 @@ class ExcelGhsInsertEng {
 		}
 
 		//区分が１以上だったら、区分の後に品名を付ける。
-		String valueKubunHinmei = valueKubun;
 		if (this.kubunToInt(valueKubun) > 0) {
-			valueKubunHinmei = valueKubunHinmei + "  " + hinmeis;
+			shortEng = shortEng + "  " + hinmeis;
 		}
 
-		sdsFormat.insertSection12(valueKubunHinmei, "s12水生環境急性");
+		sdsFormat.insertSection12(shortEng, "s12水生環境急性");
 	}
 
 	private void insertLong() {
 		Map<String, String> mapLong = ghsGetter.getMapLong();
 		// section2
 		String valueKubun = mapLong.get("kubun");
-		sdsFormat.insertSection2(valueKubun, "水生環境慢性");
+		String longEng = translation.getEng(valueKubun);
+		sdsFormat.insertSection2(longEng, "水生環境慢性");
 
 		//section12
 		List<String> listLongCas = ghsGetter.getListLongCas();
@@ -739,19 +667,19 @@ class ExcelGhsInsertEng {
 		}
 
 		//区分が１以上だったら、区分の後に品名を付ける。
-		String valueKubunHinmei = valueKubun;
 		if (this.kubunToInt(valueKubun) > 0) {
-			valueKubunHinmei = valueKubunHinmei + "  " + hinmeis;
+			longEng = longEng + "  " + hinmeis;
 		}
 
-		sdsFormat.insertSection12(valueKubunHinmei, "s12水生環境慢性");
+		sdsFormat.insertSection12(longEng, "s12水生環境慢性");
 	}
 
 	private void insertOzone() {
 		Map<String, String> mapOzone = ghsGetter.getMapOzone();
 		//section2
 		String valueKubun = mapOzone.get("kubun");
-		sdsFormat.insertSection2(valueKubun, "オゾン層有害性");
+		String ozoneEng = translation.getEng(valueKubun);
+		sdsFormat.insertSection2(ozoneEng, "オゾン層有害性");
 
 		//section12
 		List<String> listOzoneCas = ghsGetter.getListOzoneCas();
@@ -761,12 +689,11 @@ class ExcelGhsInsertEng {
 		}
 
 		//区分が１以上だったら、区分の後に品名を付ける。
-		String valueKubunHinmei = valueKubun;
 		if (this.kubunToInt(valueKubun) > 0) {
-			valueKubunHinmei = valueKubunHinmei + "  " + hinmeis;
+			ozoneEng = ozoneEng + "  " + hinmeis;
 		}
 
-		sdsFormat.insertSection12(valueKubunHinmei, "s12オゾン層有害性");
+		sdsFormat.insertSection12(ozoneEng, "s12オゾン層有害性");
 	}
 
 	private void insertPict() {
@@ -793,10 +720,10 @@ class ExcelGhsInsertEng {
 		}
 
 		if(signals.contains("危険")) {
-			signalWord = "危険";
+			signalWord = "Danger";
 		}else {
 			if(signals.contains("警告")) {
-				signalWord = "警告";
+				signalWord = "Caution";
 			}
 		}
 
@@ -811,10 +738,11 @@ class ExcelGhsInsertEng {
 		//sec3地域情報、sec15消防法を挿入する
 	private void insertSyoubouhou() {
 		String syoubouhou = ghsGetter.getSyoubouhou();
-		String tiiki = "消防法" + "  " + syoubouhou;
+		String syoubouhouEng = translation.getEng(syoubouhou);
+		String tiikiEng = "Fire Service Act、" + "  " + syoubouhouEng;
 
-		sdsFormat.insertSection15(syoubouhou, "syoubouhou");
-		sdsFormat.insertSection3(tiiki, "tiikiInfo");
+		sdsFormat.insertSection15(syoubouhouEng, "syoubouhou");
+		sdsFormat.insertSection3(tiikiEng, "tiikiInfo");
 	}
 
 
@@ -833,6 +761,7 @@ class ExcelGhsInsertEng {
 		String strHazardPhysical = ghsGetter.getStrHazardPhysical();
 		//listHazardHealthには単回暴露と反復暴露、誤嚥性は含まれていない
 		List<String> listHazardHealth = ghsGetter.getListHazardHealth();
+		//strHazardSingle1~3,strHazardRepeat1~2 は英文になる
 		String strHazardSingle1 = this.getOrganKubun(listOrganSingle1, mapSingle1);
 		String strHazardSingle2 = this.getOrganKubun(listOrganSingle2, mapSingle2);
 		String strHazardSingle3 = this.getOrganKubun(listOrganSingle3, mapSingle3);
@@ -844,19 +773,21 @@ class ExcelGhsInsertEng {
 		List<String> listHazardInfo = new ArrayList<>();
 
 		//まず、hazardPhysicalをaddする
-		this.addStr(listHazardInfo, strHazardPhysical);
+		this.addStrEng(listHazardInfo, strHazardPhysical);
 
 		//リストが空で無ければ、中身をaddする(中身は"-",""ではない事がわかってる)
-		this.addList(listHazardInfo, listHazardHealth);
+		this.addListEng(listHazardInfo, listHazardHealth);
 
+		//  これらは英文なのでaddStrで そのままaddする
 		this.addStr(listHazardInfo, strHazardSingle1);
 		this.addStr(listHazardInfo, strHazardSingle2);
 		this.addStr(listHazardInfo, strHazardSingle3);
 		this.addStr(listHazardInfo, strHazardRepeat1);
 		this.addStr(listHazardInfo, strHazardRepeat2);
-		this.addStr(listHazardInfo, strHazardAspiration);
 
-		this.addList(listHazardInfo, listHazardEnv);
+		this.addStrEng(listHazardInfo, strHazardAspiration);
+
+		this.addListEng(listHazardInfo, listHazardEnv);
 
 		sdsFormat.insertHazardInfo(listHazardInfo);
 
@@ -897,16 +828,24 @@ class ExcelGhsInsertEng {
 		return hinmei;
 	}
 
-	private List<String> addList(List<String> moto, List<String> add){
+	private List<String> addListEng(List<String> moto, List<String> add){
 		if(add.size() ==0 ) {
 			return moto;
 		}
 		for(String str : add) {
-			moto.add(str);
+			moto.add(translation.getEng(str));
 		}
 		return moto;
 	}
 
+	private List<String> addStrEng(List<String> moto, String add){
+		if(add.equals("-") || add.equals("")
+				               || add == null || add.equals("-(-)")) {
+			return moto;
+		}
+		moto.add(translation.getEng(add));
+		return moto;
+	}
 	private List<String> addStr(List<String> moto, String add){
 		if(add.equals("-") || add.equals("")
 				               || add == null || add.equals("-(-)")) {

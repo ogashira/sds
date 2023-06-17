@@ -1,4 +1,3 @@
-import com.spire.xls.Workbook;
 
 public class Test2 {
 
@@ -6,9 +5,6 @@ public class Test2 {
 		/*
 
 		*/
-		Workbook wb = new Workbook();
-		wb.loadFromFile("test.xlsx");
-		wb.saveToFile("ToPdf.pdf");
 
 	}
 

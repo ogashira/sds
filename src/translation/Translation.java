@@ -28,6 +28,8 @@ public class Translation {
 			}
 		}
 
+		System.out.println("「" + jap + "」" +  "を翻訳できませんでした。");
+
 		return eng;
 	}
 
