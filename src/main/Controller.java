@@ -23,19 +23,45 @@ public class Controller {
 	}
 
 	public void start() {
-		System.out.println("SDS作成中です.........(-。-)y-゜゜゜");
+		System.out.println();
+		System.out.println("SDS作成中です.............(-。-)y-゜゜゜");
 		//component, un, 法令データを取得する
 		InsertExcel insertExcel = new InsertExcel(inputForm);
 		insertExcel.updateSolbentDb();
 		//excelにcomponent,un,法令データを入力する
 		insertExcel.insertExcel();
 
+		System.out.println();
+		System.out.println();
+		System.out.println("和文SDS作成しました。   (^o^)v");
+
 		if(inputForm.hinban.contains("-EX")) {
+
+			System.out.println();
+			System.out.println();
+			System.out.println("英文SDS作成中です.........(-。-)y-゜゜゜");
+
 			insertExcel.insertExcelEng();
+
+			System.out.println();
+			System.out.println();
+			System.out.println("英文SDS作成しました。    (^o^)v");
+
+			if(inputForm.isChn) {
+				//TODO kesu
+				System.out.println("こことおってる？");
+				insertExcel.insertExcelChn();
+			}
+		} else {
+			if(inputForm.isChn) {
+				System.out.println();
+				System.out.println("-EX 品番でないと中文SDSは作成できません!");
+			}
 		}
+		System.out.println();
+		System.out.println();
+		System.out.println("プログラム終了です       (^.^)/~~~");
 
-
-		System.out.println("SDS作成しました。(^o^)v");
 
 	}
 

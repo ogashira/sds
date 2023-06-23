@@ -4,6 +4,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 
 import csves.DownLoadCsv;
 import csves.GetPath;
@@ -62,7 +63,8 @@ class ExcelComponentInsertEng {
 
 	void insertDate() {
 		Calendar cal = Calendar.getInstance();
-		SimpleDateFormat dtf = new SimpleDateFormat("yyyy/mm/dd");
+		SimpleDateFormat dtf = new SimpleDateFormat("MMMM dd, yyyy",
+				                                           Locale.ENGLISH);
 		String date = dtf.format(cal.getTime());
 		sdsFormat.insertSection1(date, "date");
 	}
@@ -90,7 +92,8 @@ class ExcelComponentInsertEng {
 
 	void insertIsSingle() {
 		String isSingle = "";
-		if (inputForm.singleMixture.equals("Single")) {
+		if (inputForm.singleMixture.equals("Single") &&
+				              (! inputForm.hinban.contains("-MT-"))) {
 			isSingle = "Chemical substance";
 		} else {
 			isSingle = "Mixtures";
@@ -109,7 +112,7 @@ class ExcelComponentInsertEng {
 			smaller = Math.min(smaller, line.acgih);
 			smaller = Math.min(smaller, line.niSsanEi);
 		}
-		if (smaller == 9999) {
+		if (smaller == 9999 || smaller == 0) {
 			kanriNoudo = "Not available";
 		} else {
 			kanriNoudo = smaller + "ppm";
@@ -137,7 +140,7 @@ class ExcelComponentInsertEng {
 
 		}
 
-		if (smaller == 9999) {
+		if (smaller == 9999 || smaller == 0) {
 			acgih = "Not available";
 			acgihYouso = "";
 		} else {
@@ -168,7 +171,7 @@ class ExcelComponentInsertEng {
 
 		}
 
-		if (smaller == 9999) {
+		if (smaller == 9999 || smaller == 0) {
 			niSsanEi = "Not available";
 			niSsanEiYouso = "";
 		} else {
@@ -196,9 +199,6 @@ class ExcelComponentInsertEng {
 			condition = "Liquid";
 			color = paintAppe.replace("液体", "");
 			colorEng = translation.getEng(color);
-			if(colorEng == null || colorEng.equals("")) {
-				System.out.println("液外観色を翻訳できませんでした");
-			}
 
 		} else if (inputForm.hinban.contains("-MT-")) {
 			condition = "Solid(paste)";
@@ -273,8 +273,8 @@ class ExcelComponentInsertEng {
 		float flashPoint = 9999;
 		if (inputForm.singleMixture == "Single") {
 			unInfo.unNo = inputForm.ghsNo;
-			unInfo.unName = inputForm.ghsName;
-			unInfo.unClass = inputForm.ghsBunrui;
+			unInfo.unName = translation.getEng(inputForm.ghsName);
+			unInfo.unClass = translation.getEng(inputForm.ghsBunrui);
 			unInfo.unYouki = inputForm.ghsYouki;
 		} else {
 			unInfo.unNo = "1263";
@@ -538,6 +538,26 @@ class ExcelComponentInsertEng {
 			}
 		}
 		sdsFormat.insertSection15(kasinhouYuusen, "kasinhouYuusen");
+	}
+
+	void insertShipSaftyAct() {
+
+		String strShipSaftyAct = "Flammable liquid substances.";
+		if(inputForm.hinban.contains("-MT-")) {
+			strShipSaftyAct = "comply with laws and regulations";
+		}
+
+		sdsFormat.insertSection15(strShipSaftyAct, "shipSaftyAct");
+	}
+
+	void insertAviationAct() {
+
+		String strAviationAct = "Flammable liquids.";
+		if(inputForm.hinban.contains("-MT-")) {
+			strAviationAct = "comply with laws and regulations";
+		}
+
+		sdsFormat.insertSection15(strAviationAct, "aviationAct");
 	}
 
 	void insertGhs() {

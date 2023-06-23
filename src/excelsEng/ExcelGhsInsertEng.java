@@ -83,7 +83,7 @@ class ExcelGhsInsertEng {
 		for (Map.Entry<String, String> entry : physicalHazardsMap.entrySet()) {
 			String value = entry.getValue();
 			value = translation.getEng(value);
-			if(value == null || value.equals("")) {
+			if(value != null && !value.equals("")) {
 				sdsFormat.insertSection2(value, entry.getKey());
 			}
 		}

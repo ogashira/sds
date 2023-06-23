@@ -12,14 +12,14 @@ class CheckGhsDb2 {
 	private String encode;
 
 	CheckGhsDb2() {
-		//ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
+		//ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからghs_db_2.csvのﾊﾟｽを取得する
 		file = GetPath.getPath("ghsDb2");
 		encode = "utf-8";
 		DownLoadCsv dlCsv = new DownLoadCsv(file, encode);
 		ghsDb2 = dlCsv.getCsvData();
 	}
 
-	//全てのpsﾃﾞｰﾀ
+	//全てのghs_db_2ﾃﾞｰﾀ
 	public List<String[]> getGhsDb2() {
 		return ghsDb2;
 	}

@@ -135,7 +135,8 @@ class ExcelComponentInsert {
 
 	void insertIsSingle() {
 		String isSingle = "";
-		if (inputForm.singleMixture.equals("Single")) {
+		if (inputForm.singleMixture.equals("Single") &&
+				              (!inputForm.hinban.contains("-MT-"))) {
 			isSingle = "化学物質";
 		} else {
 			isSingle = "混合物";
@@ -148,13 +149,14 @@ class ExcelComponentInsert {
 	}
 
 	void insertKanriNoudo() {
+
 		String kanriNoudo = "";
 		float smaller = 9999;
 		for (StructSolDb line : resultDb) {
 			smaller = Math.min(smaller, line.acgih);
 			smaller = Math.min(smaller, line.niSsanEi);
 		}
-		if (smaller == 9999) {
+		if (smaller == 9999 || smaller == 0) {
 			kanriNoudo = "ﾃﾞｰﾀなし";
 		} else {
 			kanriNoudo = smaller + "ppm";
@@ -182,7 +184,7 @@ class ExcelComponentInsert {
 
 		}
 
-		if (smaller == 9999) {
+		if (smaller == 9999 || smaller == 0) {
 			acgih = "ﾃﾞｰﾀなし";
 			acgihYouso = "";
 		} else {
@@ -213,7 +215,7 @@ class ExcelComponentInsert {
 
 		}
 
-		if (smaller == 9999) {
+		if (smaller == 9999 || smaller == 0) {
 			niSsanEi = "ﾃﾞｰﾀなし";
 			niSsanEiYouso = "";
 		} else {
@@ -577,6 +579,26 @@ class ExcelComponentInsert {
 			}
 		}
 		sdsFormat.insertSection15(kasinhouYuusen, "kasinhouYuusen");
+	}
+
+	void insertShipSaftyAct() {
+
+		String strShipSaftyAct = "引火性液体類";
+		if(inputForm.hinban.contains("-MT-")) {
+			strShipSaftyAct = "各法令に従うこと";
+		}
+
+		sdsFormat.insertSection15(strShipSaftyAct, "shipSaftyAct");
+	}
+
+	void insertAviationAct() {
+
+		String strAviationAct = "引火性液体";
+		if(inputForm.hinban.contains("-MT-")) {
+			strAviationAct = "各法令に従うこと";
+		}
+
+		sdsFormat.insertSection15(strAviationAct, "aviationAct");
 	}
 
 	void insertGhs() {

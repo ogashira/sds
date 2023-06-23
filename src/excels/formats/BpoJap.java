@@ -142,6 +142,10 @@ public class BpoJap extends ABSJapFormat {
 	private final int[] KASINHOU_YUUSEN = { 408, 10, 77 };
 	//消防法
 	private final int[] SYOUBOUHOU = { 410, 9, 0 };
+	//船舶安全法
+	private final int[] SHIP_SAFTY_ACT = { 412, 9, 0 };
+	//航空法
+	private final int[] AVIATION_ACT = { 414, 9, 0 };
 
 	//成分表の最初と最後の行、列の最大バイト数 MSｺﾞｼｯｸでﾌｫﾝﾄｻｲｽﾞ10の場合
 	private Map<String, Integer> tableComponentSize;
@@ -392,6 +396,12 @@ public class BpoJap extends ABSJapFormat {
 			break;
 		case "syoubouhou":
 			insertCell = SYOUBOUHOU;
+			break;
+		case "shipSaftyAct":
+			insertCell = SHIP_SAFTY_ACT;
+			break;
+		case "aviationAct":
+			insertCell = AVIATION_ACT;
 			break;
 		}
 		insertJapFormat.insertInfo(str, item, insertCell);

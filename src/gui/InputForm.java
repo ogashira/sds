@@ -42,6 +42,7 @@ public class InputForm extends JFrame
 	private JTextField textGhsName;
 	private JCheckBox checkNite;
 	private JTextField textRenewalDeadline;
+	private JCheckBox checkChn;
 
 	public InputForm() {
 
@@ -267,9 +268,17 @@ public class InputForm extends JFrame
 		textRenewalDeadline = new JTextField("20230410");
 		textRenewalDeadline.setBounds(200, 40, 70, 20);
 
+		//ﾁｪｯｸﾎﾞｯｸｽ中文も作成する の作成
+		checkChn = new JCheckBox("中文も作成する");
+		checkChn.setFont(new Font("MS ゴシック", Font.PLAIN, 14));
+		checkChn.setBounds(400, 10, 200, 30);
+		checkChn.setOpaque(false);
+
+
 		checkBoxPanel.add(checkNite);
 		checkBoxPanel.add(labelRenewalDeadline);
 		checkBoxPanel.add(textRenewalDeadline);
+		checkBoxPanel.add(checkChn);
 
 		//ﾊﾟﾈﾙを追加する
 		tytlePanel.setBounds(0, 0, 700, 60);
@@ -278,7 +287,7 @@ public class InputForm extends JFrame
 		singleMixturePanel.setBounds(10, 300, 200, 180);
 		ghsPanel.setBounds(220, 300, 450, 240);
 		buttonPanel.setBounds(250, 660, 180, 30);
-		checkBoxPanel.setBounds(20, 550, 300, 60);
+		checkBoxPanel.setBounds(20, 550, 600, 60);
 
 		Container contentPane = getContentPane();
 		contentPane.add(tytlePanel);
@@ -396,6 +405,7 @@ public class InputForm extends JFrame
 				.getActionCommand();
 		structInputForm.isNiteScraping = checkNite.isSelected();
 		structInputForm.renewalDeadline = textRenewalDeadline.getText();
+		structInputForm.isChn = checkChn.isSelected();
 
 	}
 
