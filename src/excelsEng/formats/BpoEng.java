@@ -118,6 +118,8 @@ public class BpoEng extends ABSEngFormat {
 	private final int[] UN_CLASS = { 379, 9, 0 };
 	//容器等級
 	private final int[] UN_YOUKI = { 380, 9, 0 };
+	//海洋汚染物質
+	private final int[] marinePollu = { 381, 9, 0 };
 
 	//Section15
 	//がん原生物質の挿入行
@@ -349,6 +351,9 @@ public class BpoEng extends ABSEngFormat {
 			break;
 		case "unYouki":
 			insertCell = UN_YOUKI;
+			break;
+		case "marinePollu":
+			insertCell = marinePollu;
 			break;
 		}
 		insertEngFormat.insertInfo(str, item, insertCell);

@@ -1,12 +1,13 @@
 package csves;
 
-import java.util.*;
-import java.io.File;
-import java.io.PrintWriter;
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.FileOutputStream;
-import java.io.OutputStreamWriter;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
+import java.util.List;
+import java.util.Map;
 
 public class CreateCsv {
 
@@ -28,9 +29,10 @@ public class CreateCsv {
 
 			//ﾃﾞｰﾀを書き込む
 			for (int i = 0; i < data.size(); i++) {
-				for (int j = 0; j < data.get(i).length; j++) {
+				for (int j = 0; j < data.get(i).length -1 ; j++) {
 					pw.print(data.get(i)[j] + ",");
 				}
+				pw.print(data.get(i)[data.get(i).length -1]); //最後の一列を記入
 				pw.println();
 			}
 

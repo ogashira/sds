@@ -32,25 +32,24 @@ public class Controller {
 		insertExcel.insertExcel();
 
 		System.out.println();
-		System.out.println();
 		System.out.println("和文SDS作成しました。   (^o^)v");
 
 		if(inputForm.hinban.contains("-EX")) {
 
-			System.out.println();
 			System.out.println();
 			System.out.println("英文SDS作成中です.........(-。-)y-゜゜゜");
 
 			insertExcel.insertExcelEng();
 
 			System.out.println();
-			System.out.println();
 			System.out.println("英文SDS作成しました。    (^o^)v");
 
 			if(inputForm.isChn) {
-				//TODO kesu
-				System.out.println("こことおってる？");
+				System.out.println();
+				System.out.println("中文SDS作成中です.........(-。-)y-゜゜゜");
+				System.out.println();
 				insertExcel.insertExcelChn();
+				System.out.println("中文SDS作成しました。    (^o^)v");
 			}
 		} else {
 			if(inputForm.isChn) {

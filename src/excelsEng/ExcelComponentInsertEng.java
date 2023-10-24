@@ -427,11 +427,11 @@ class ExcelComponentInsertEng {
 		}
 
 		if (total1 >= 0.05) {
-			yuukisokuKubun = "Type 1 Organic Sovents";
+			yuukisokuKubun = "Type 1 Organic Solvents";
 		} else if (total2 >= 0.05) {
-			yuukisokuKubun = "Type 2 Organic Sovents";
+			yuukisokuKubun = "Type 2 Organic Solvents";
 		} else if (total3 >= 0.05) {
-			yuukisokuKubun = "Type 3 Organic Sovents";
+			yuukisokuKubun = "Type 3 Organic Solvents";
 		}
 
 		sdsFormat.insertSection15(yuukisokuKubun, "yuukisoku");
@@ -497,21 +497,21 @@ class ExcelComponentInsertEng {
 		String prtr2 = "Not applicable";
 		String prtrToku1 = "Not applicable";
 		for (StructSolDb line : resultDb) {
-			if (line.prtrBunrui4.equals("第一種") &&
+			if (line.prtrBunrui5.equals("第一種") &&
 					(line.ratio * 100) > 1.0) {
 				if (prtr1.equals("Not applicable")) {
 					prtr1 = line.sdsNameEng;
 				} else {
 					prtr1 = prtr1 + ", " + line.sdsNameEng;
 				}
-			} else if (line.prtrBunrui4.equals("第二種") &&
+			} else if (line.prtrBunrui5.equals("第二種") &&
 					(line.ratio * 100) > 1.0) {
 				if (prtr2.equals("Not applicable")) {
 					prtr2 = line.sdsNameEng;
 				} else {
 					prtr2 = prtr2 + ", " + line.sdsNameEng;
 				}
-			} else if (line.prtrBunrui4.equals("特定第一種") &&
+			} else if (line.prtrBunrui5.equals("特定第一種") &&
 					(line.ratio * 100) > 1.0) {
 				if (prtrToku1.equals("Not applicable")) {
 					prtrToku1 = line.sdsNameEng;

@@ -632,6 +632,8 @@ class ExcelGhsInsertEng {
 
 	private void insertShort() {
 		Map<String, String> mapShort = ghsGetter.getMapShort();
+		//ピクトグラムfishの判定をするのでmapLongも取得する
+		Map<String, String> mapLong = ghsGetter.getMapLong();
 		// section2
 		String valueKubun = mapShort.get("kubun");
 		String shortEng = translation.getEng(valueKubun);
@@ -650,6 +652,16 @@ class ExcelGhsInsertEng {
 		}
 
 		sdsFormat.insertSection12(shortEng, "s12水生環境急性");
+
+		//20231013 海洋汚染物質が全て該当していたので（豊通からクレーム）
+		//fishマークのみ海洋汚染物質とし、それ以外は「-」にする。
+		//ピクトグラムが「」だったら「」を記入し、それ以外は何もしないで
+		//sdsFormatに記入されたままの表記とする
+		if(mapShort.get("pictogram").equals("-") &&
+				                mapLong.get("pictogram").equals("-")) {
+			String marinePollu = "-";
+			sdsFormat.insertSection14(marinePollu, "marinePollu");
+		}
 	}
 
 	private void insertLong() {

@@ -118,6 +118,8 @@ public class BpoChn extends ABSChnFormat {
 	private final int[] UN_CLASS = { 365, 9, 0 };
 	//容器等級
 	private final int[] UN_YOUKI = { 366, 9, 0 };
+	//海洋汚染物質
+	private final int[] marinePollu = { 367, 9, 0 };
 
 	//Section15
 	//がん原生物質の挿入行
@@ -352,6 +354,9 @@ public class BpoChn extends ABSChnFormat {
 			break;
 		case "unYouki":
 			insertCell = UN_YOUKI;
+			break;
+		case "marinePollu":
+			insertCell = marinePollu;
 			break;
 		}
 		insertChnFormat.insertInfo(str, item, insertCell);

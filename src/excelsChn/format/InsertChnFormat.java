@@ -180,16 +180,10 @@ class InsertChnFormat {
 			Cell cellComponent = row.getCell(0); //A列のｾﾙ作成
 			Cell cellContentRate = row.getCell(7); //H列のｾﾙ作成
 			Cell cellCasNo = row.getCell(9); //J列のｾﾙ作成
-			Cell cellAneihouNo = row.getCell(12); //M列のｾﾙ作成
-			Cell cellPrtrNo = row.getCell(15); //P列のｾﾙ作成
-			Cell cellKasinhouNo = row.getCell(19); //T列のｾﾙ作成
 			//ｾﾙに値を代入
-			cellComponent.setCellValue(line.component);
+			cellComponent.setCellValue(line.chn);
 			cellContentRate.setCellValue(line.contentRate);
 			cellCasNo.setCellValue(line.casNo);
-			cellAneihouNo.setCellValue(line.aneihouNo);
-			cellPrtrNo.setCellValue(line.prtrNo);
-			cellKasinhouNo.setCellValue(line.kasinhouNo);
 
 			/*
 			//中央揃えにする  うまくいかない
@@ -210,9 +204,6 @@ class InsertChnFormat {
 			//定義されている。
 			int componentMulti = 0;
 			int casNoMulti = 0;
-			int aneihouNoMulti = 0;
-			int prtrNoMulti = 0;
-			int kasinhouNoMulti = 0;
 			try {
 				componentMulti = this.getRowMulti(MAX_COMPONENT,
 						line.component.getBytes("Shift_JIS").length);
@@ -223,8 +214,7 @@ class InsertChnFormat {
 			}
 
 			//列のmultiの最大値を求める
-			int multies[] = { componentMulti, casNoMulti,
-					aneihouNoMulti, prtrNoMulti, kasinhouNoMulti };
+			int multies[] = { componentMulti, casNoMulti };
 			int maxMulti = multies[0];
 			for (int i = 1; i < multies.length; i++) {
 				maxMulti = Math.max(maxMulti, multies[i]);
@@ -283,10 +273,7 @@ class InsertChnFormat {
 				CellRangeAddress range = sh.getMergedRegion(j);
 				if (range.isInRange(i, CellReference.convertColStringToIndex("A"))
 						|| range.isInRange(i, CellReference.convertColStringToIndex("H"))
-						|| range.isInRange(i, CellReference.convertColStringToIndex("J"))
-						|| range.isInRange(i, CellReference.convertColStringToIndex("M"))
-						|| range.isInRange(i, CellReference.convertColStringToIndex("P"))
-						|| range.isInRange(i, CellReference.convertColStringToIndex("T"))) {
+						|| range.isInRange(i, CellReference.convertColStringToIndex("J"))){
 					sh.removeMergedRegion(j);
 				}
 			}
@@ -392,8 +379,8 @@ class InsertChnFormat {
 		SimpleDateFormat dtf = new SimpleDateFormat("yyyyMMdd");
 		String update = dtf.format(cal.getTime());
 
-		outPath = GetPath.getPath("outJap");
-		String outFile = outPath + "j_" + hinban + "_" + update + ".xlsx";
+		outPath = GetPath.getPath("outChn");
+		String outFile = outPath + "c_" + hinban + "_" + update + ".xlsx";
 		FileOutputStream out = null;
 
 		try {

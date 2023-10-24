@@ -538,21 +538,21 @@ class ExcelComponentInsert {
 		String prtr2 = "該当なし";
 		String prtrToku1 = "該当なし";
 		for (StructSolDb line : resultDb) {
-			if (line.prtrBunrui4.equals("第一種") &&
+			if (line.prtrBunrui5.equals("第一種") &&
 					(line.ratio * 100) > 1.0) {
 				if (prtr1.equals("該当なし")) {
 					prtr1 = line.sdsDisplayName;
 				} else {
 					prtr1 = prtr1 + ", " + line.sdsDisplayName;
 				}
-			} else if (line.prtrBunrui4.equals("第二種") &&
+			} else if (line.prtrBunrui5.equals("第二種") &&
 					(line.ratio * 100) > 1.0) {
 				if (prtr2.equals("該当なし")) {
 					prtr2 = line.sdsDisplayName;
 				} else {
 					prtr2 = prtr2 + ", " + line.sdsDisplayName;
 				}
-			} else if (line.prtrBunrui4.equals("特定第一種") &&
+			} else if (line.prtrBunrui5.equals("特定第一種") &&
 					(line.ratio * 100) > 1.0) {
 				if (prtrToku1.equals("該当なし")) {
 					prtrToku1 = line.sdsDisplayName;

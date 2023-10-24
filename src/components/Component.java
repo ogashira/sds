@@ -150,8 +150,8 @@ public class Component {
 						if (!(nite.rangeOfNotification == 9999)) {
 							solDb.rouanMin = nite.rangeOfNotification;
 						}
-						if (!(nite.prtrNo4.equals("null"))) {
-							solDb.prtr = nite.prtrNo4;
+						if (!(nite.prtrNo5.equals("null"))) {
+							solDb.prtr = nite.prtrNo5;
 						}
 						if (!(nite.niSsanEiPpm == 9999)) {
 							solDb.niSsanEi = nite.niSsanEiPpm;

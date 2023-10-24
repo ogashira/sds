@@ -34,8 +34,8 @@ public class UpdateCsv {
 							solLine[6] = Float.toString((niteLine.rangeOfNotification) / 100).replace(",", "");
 						}
 
-						if (!(niteLine.prtrNo4.equals("null"))) {
-							solLine[7] = niteLine.prtrNo4.replace(",", "、");
+						if (!(niteLine.prtrNo5.equals("null"))) {
+							solLine[7] = niteLine.prtrNo5.replace(",", "、");
 						}
 
 						if (!(niteLine.niSsanEiPpm == 9999)) {
