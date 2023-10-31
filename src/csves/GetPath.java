@@ -51,6 +51,7 @@ public class GetPath {
 		//ﾌﾟﾛﾊﾟﾃｨﾌｧｲﾙからflashpoint.csvのﾊﾟｽを取得する
 		filePath = pr.getProperty(property);
 
+
 		return filePath;
 
 	}

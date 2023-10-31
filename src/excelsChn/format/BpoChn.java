@@ -13,13 +13,13 @@ public class BpoChn extends ABSChnFormat {
 	//{行, 列, MAX文字数}
 
 	//国/地域情報
-	private final int[] TIIKI_INFO = { 127, 6, 0 };
+	private final int[] TIIKI_INFO = { 124, 6, 0 };
 
 	//Section3
 	//単一化学物質・混合物の区別
-	private final int[] IS_SINGLE = { 131, 7, 0 };
+	private final int[] IS_SINGLE = { 128, 7, 0 };
 	//製品名２
-	private final int[] HINMEI2 = { 132, 3, 0 };
+	private final int[] HINMEI2 = { 129, 3, 0 };
 
 	//Section8
 	//管理濃度
@@ -55,99 +55,99 @@ public class BpoChn extends ABSChnFormat {
 
 	//Section11
 	//急性毒性経口
-	final int[] s11急毒経口 = { 314, 10, 77 }; //この70は仮(適当)
+	final int[] s11急毒経口 = { 312, 10, 77 }; //この70は仮(適当)
 	//急性毒性経皮
-	final int[] s11急毒経皮 = { 315, 10, 77 };
+	final int[] s11急毒経皮 = { 313, 10, 77 };
 	//急性毒性吸入：気体
-	final int[] s11急毒気体 = { 316, 10, 77 };
+	final int[] s11急毒気体 = { 314, 10, 77 };
 	//急性毒性吸入：蒸気
-	final int[] s11急毒蒸気 = { 317, 10, 77 };
+	final int[] s11急毒蒸気 = { 315, 10, 77 };
 	//急性毒性吸入：粉塵、ミスト
-	final int[] s11急毒粉塵 = { 318, 10, 77 };
+	final int[] s11急毒粉塵 = { 316, 10, 77 };
 	//皮膚刺激/腐食性
-	final int[] s11皮膚刺激 = { 319, 10, 77 };
+	final int[] s11皮膚刺激 = { 317, 10, 77 };
 	//眼に対する重篤な損傷性/眼刺激性
-	final int[] s11眼刺激性 = { 320, 10, 77 };
+	final int[] s11眼刺激性 = { 318, 10, 77 };
 	//呼吸器感さ性 固体/液体
-	final int[] s11呼吸器感作固液体 = { 321, 10, 77 };
+	final int[] s11呼吸器感作固液体 = { 319, 10, 77 };
 	//呼吸器感さ性 気体
-	final int[] s11呼吸器感作気体 = { 322, 10, 77 };
+	final int[] s11呼吸器感作気体 = { 320, 10, 77 };
 	//皮膚感さ性
-	final int[] s11皮膚感作性 = { 323, 10, 77 };
+	final int[] s11皮膚感作性 = { 321, 10, 77 };
 	//生殖細胞変異原性
-	final int[] s11変異原性 = { 324, 10, 77 };
+	final int[] s11変異原性 = { 322, 10, 77 };
 	//発がん性
-	final int[] s11発がん性 = { 325, 10, 77 };
+	final int[] s11発がん性 = { 323, 10, 77 };
 	//生殖毒性
-	final int[] s11生殖毒性 = { 326, 10, 77 };
+	final int[] s11生殖毒性 = { 324, 10, 77 };
 	//生殖毒性・授乳影響
-	final int[] s11生殖毒性授乳 = { 327, 10, 77 };
+	final int[] s11生殖毒性授乳 = { 325, 10, 77 };
 	//特定標的臓器毒性(単回暴露) 区分1
-	final int[] s11単回ばく露1 = { 328, 10, 77 };
+	final int[] s11単回ばく露1 = { 326, 10, 77 };
 	//特定標的臓器毒性(単回暴露) 区分2
-	final int[] s11単回ばく露2 = { 329, 10, 77 };
+	final int[] s11単回ばく露2 = { 327, 10, 77 };
 	//特定標的臓器毒性(単回暴露) 区分3
-	final int[] s11単回ばく露3 = { 330, 10, 77 };
+	final int[] s11単回ばく露3 = { 328, 10, 77 };
 	//特定標的臓器毒性(反復暴露) 区分1
-	final int[] s11反復ばく露1 = { 331, 10, 77 };
+	final int[] s11反復ばく露1 = { 329, 10, 77 };
 	//特定標的臓器毒性(反復暴露) 区分2
-	final int[] s11反復ばく露2 = { 332, 10, 77 };
+	final int[] s11反復ばく露2 = { 330, 10, 77 };
 	//誤えん有害性
-	final int[] s11誤えん有害性 = { 333, 10, 77 };
+	final int[] s11誤えん有害性 = { 331, 10, 77 };
 
 	//Section12
 	//水生環境有害性 短期(急性)
-	final int[] s12水生環境急性 = { 339, 10, 77 };
+	final int[] s12水生環境急性 = { 337, 10, 77 };
 	//水生環境有害性 長期(慢性)
-	final int[] s12水生環境慢性 = { 340, 10, 77 };
+	final int[] s12水生環境慢性 = { 338, 10, 77 };
 	//残留性・分解性
-	final int[] s12残留性分解性 = { 341, 10, 77 };
+	//final int[] s12残留性分解性 = { 341, 10, 77 };
 	//生態蓄積性
-	final int[] s12生態蓄積性 = { 342, 10, 77 };
+	//final int[] s12生態蓄積性 = { 342, 10, 77 };
 	//土壌中の移動性
-	final int[] s12土壌中の移動性 = { 343, 10, 77 };
+	//final int[] s12土壌中の移動性 = { 343, 10, 77 };
 	//オゾン層への有害性
-	final int[] s12オゾン層有害性 = { 344, 10, 77 };
+	final int[] s12オゾン層有害性 = { 339, 10, 77 };
 
 	//Section14
 	//国連番号
-	private final int[] UN_NO = { 363, 9, 0 };
+	private final int[] UN_NO = { 358, 9, 0 };
 	//品名（国連輸送名）
-	private final int[] UN_NAME = { 364, 9, 0 };
+	private final int[] UN_NAME = { 359, 9, 0 };
 	//国連分類
-	private final int[] UN_CLASS = { 365, 9, 0 };
+	private final int[] UN_CLASS = { 360, 9, 0 };
 	//容器等級
-	private final int[] UN_YOUKI = { 366, 9, 0 };
+	private final int[] UN_YOUKI = { 361, 9, 0 };
 	//海洋汚染物質
-	private final int[] marinePollu = { 367, 9, 0 };
+	private final int[] marinePollu = { 362, 9, 0 };
 
 	//Section15
 	//がん原生物質の挿入行
-	private final int[] GAN_GENSEI = { 386, 10, 77 };
+	private final int[] GAN_GENSEI = { 379, 10, 77 };
 	//特化則の挿入行
-	private final int[] TOKKASOKU1 = { 388, 10, 77 };
-	private final int[] TOKKASOKU2 = { 390, 10, 77 };
-	private final int[] TOKKASOKU3 = { 392, 10, 77 };
+	private final int[] TOKKASOKU1 = { 381, 10, 77 };
+	private final int[] TOKKASOKU2 = { 383, 10, 77 };
+	private final int[] TOKKASOKU3 = { 385, 10, 77 };
 	//有機則の挿入行
-	private final int[] YUUKISOKU = { 394, 10, 77 };
+	private final int[] YUUKISOKU = { 387, 10, 77 };
 	//名称等を表示すべき有害物の行
-	private final int[] LABEL_DISPLAY = { 396, 10, 77 };
+	private final int[] LABEL_DISPLAY = { 389, 10, 77 };
 	//名称等を通知すべき有害物
-	private final int[] SDS_NOTIFICATION = { 398, 10, 77 };
+	private final int[] SDS_NOTIFICATION = { 391, 10, 77 };
 	//第一種指定化学物質prtrの行
-	private final int[] PRTR1 = { 401, 10, 77 };
+	private final int[] PRTR1 = { 394, 10, 77 };
 	//第二種指定化学物質prtrの行
-	private final int[] PRTR2 = { 403, 10, 77 };
+	private final int[] PRTR2 = { 396, 10, 77 };
 	//特定第一種特定化学物質prtrの行
-	private final int[] PRTR_TOKU1 = { 405, 10, 77 };
+	private final int[] PRTR_TOKU1 = { 398, 10, 77 };
 	//化審法優先評価化学物質の行
-	private final int[] KASINHOU_YUUSEN = { 408, 10, 77 };
+	private final int[] KASINHOU_YUUSEN = { 401, 10, 77 };
 	//消防法
-	private final int[] SYOUBOUHOU = { 410, 9, 0 };
+	private final int[] SYOUBOUHOU = { 403, 9, 0 };
 	//船舶安全法
-	private final int[] SHIP_SAFTY_ACT = { 412, 9, 0 };
+	private final int[] SHIP_SAFTY_ACT = { 405, 9, 0 };
 	//航空法
-	private final int[] AVIATION_ACT = { 414, 9, 0 };
+	private final int[] AVIATION_ACT = { 407, 9, 0 };
 
 	//成分表の最初と最後の行、列の最大バイト数 MSｺﾞｼｯｸでﾌｫﾝﾄｻｲｽﾞ10の場合
 	private Map<String, Integer> tableComponentSize;
@@ -157,13 +157,10 @@ public class BpoChn extends ABSChnFormat {
 		insertChnFormat = new InsertChnFormat(inputForm, "bpoChn");
 		//bpoChn:sdsType
 		tableComponentSize = new HashMap<>();
-		tableComponentSize.put("tableForNoticeSttRow", 137);
-		tableComponentSize.put("tableForNoticeEndRow", 157);
+		tableComponentSize.put("tableForNoticeSttRow", 133);
+		tableComponentSize.put("tableForNoticeEndRow", 156);
 		tableComponentSize.put("maxComponentCol", 28);
 		tableComponentSize.put("maxCasNoCol", 12);
-		tableComponentSize.put("maxAneihouNoCol", 12);
-		tableComponentSize.put("maxPrtrNoCol", 16);
-		tableComponentSize.put("maxKasinhouNoCol", 12);
 	}
 
 	@Override
@@ -323,15 +320,15 @@ public class BpoChn extends ABSChnFormat {
 		case "s12水生環境慢性":
 			insertCell = s12水生環境慢性;
 			break;
-		case "s12残留性分解性":
-			insertCell = s12残留性分解性;
-			break;
-		case "s12生態蓄積性":
-			insertCell = s12生態蓄積性;
-			break;
-		case "s12土壌中の移動性":
-			insertCell = s12土壌中の移動性;
-			break;
+		//case "s12残留性分解性":
+		//	insertCell = s12残留性分解性;
+		//	break;
+		//case "s12生態蓄積性":
+		//	insertCell = s12生態蓄積性;
+		//	break;
+		//case "s12土壌中の移動性":
+		//	insertCell = s12土壌中の移動性;
+		//	break;
 		case "s12オゾン層有害性":
 			insertCell = s12オゾン層有害性;
 			break;
