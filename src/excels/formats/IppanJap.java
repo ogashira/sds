@@ -117,6 +117,8 @@ public class IppanJap extends ABSJapFormat {
 	private final int[] UN_CLASS = { 347, 9, 0 };
 	//容器等級
 	private final int[] UN_YOUKI = { 348, 9, 0 };
+	//海洋汚染物質
+	private final int[] marinePollu = { 349, 9, 0 };
 
 	//Section15
 	//がん原生物質の挿入行
@@ -141,6 +143,10 @@ public class IppanJap extends ABSJapFormat {
 	private final int[] KASINHOU_YUUSEN = { 390, 10, 77 };
 	//消防法
 	private final int[] SYOUBOUHOU = { 392, 9, 0 };
+	//船舶安全法
+	private final int[] SHIP_SAFTY_ACT = { 394, 9, 0 };
+	//航空法
+	private final int[] AVIATION_ACT = { 396, 9, 0 };
 
 	//成分表の最初と最後の行、列の最大バイト数 MSｺﾞｼｯｸでﾌｫﾝﾄｻｲｽﾞ10の場合
 	private Map<String, Integer> tableComponentSize;
@@ -348,6 +354,9 @@ public class IppanJap extends ABSJapFormat {
 		case "unYouki":
 			insertCell = UN_YOUKI;
 			break;
+		case "marinePollu":
+			insertCell = marinePollu;
+			break;
 		}
 		insertJapFormat.insertInfo(str, item, insertCell);
 	}
@@ -391,6 +400,12 @@ public class IppanJap extends ABSJapFormat {
 			break;
 		case "syoubouhou":
 			insertCell = SYOUBOUHOU;
+			break;
+		case "shipSaftyAct":
+			insertCell = SHIP_SAFTY_ACT;
+			break;
+		case "aviationAct":
+			insertCell = AVIATION_ACT;
 			break;
 		}
 

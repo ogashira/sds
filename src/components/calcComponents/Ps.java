@@ -40,6 +40,11 @@ public class Ps {
 		 * 違っていたらisBreakをtrueにしてforから抜ける。
 		 * 一番最後の行は、isBreakがfalseのままならそのまま追加する。
 		 * 最終行が単独配合でも上からの続きでもうまくいくはず。
+		 * うまくいかなかった。
+		 * 20230626　仕掛品表に載ってなくても（仕掛品番）が無い時に、
+		 * 一番最後の原料だけが原料として取得されるバグができてた。
+		 * 最後に書いてある原料47-151が取得されていたｱｸﾘﾙｱﾐﾄﾞなど
+		 * 一番最後は仕掛品と一致したら追加に変更した。
 		 */
 
 		boolean isBreak = false;
@@ -52,8 +57,13 @@ public class Ps {
 				}
 			}
 		}
-		if(!isBreak) {
+		if(psData.get(psData.size() -1)[0].equals(sikakariHb)) {
 			psPurpose.add(psData.get(psData.size()-1));
+		}
+
+		if(! isBreak) {
+			System.out.println("psﾏｽﾀに仕掛品がありません。プログラム終了します  (-_-;)");
+			System.exit(0);
 		}
 
 

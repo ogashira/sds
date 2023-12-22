@@ -4,7 +4,6 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.List;
@@ -79,7 +78,7 @@ class InsertEngFormat {
 		if (insertCell[2] != 0) {
 			try {
 				int rowMulti = this.getRowMulti(insertCell[2],
-						str.getBytes("Shift_JIS").length);
+						str.length());
 
 				//行高さをﾃﾞﾌｫﾙﾄのmaxMulti倍にする
 				if(rowMulti < 1) {
@@ -89,7 +88,7 @@ class InsertEngFormat {
 					row.setHeightInPoints(rowMulti * sh.getDefaultRowHeightInPoints());
 				}
 
-			} catch (UnsupportedEncodingException e) {
+			} catch (Exception e) {
 				System.out.println("適用法令をexcelに入力中にｴﾗｰ出ました_InsertEngFormat");
 			}
 		}
@@ -107,7 +106,7 @@ class InsertEngFormat {
 		if (insertCell[2] != 0) {
 			try {
 				int rowMulti = this.getRowMulti(insertCell[2],
-						strEng.getBytes("Shift_JIS").length);
+						strEng.length());
 
 				//行高さをﾃﾞﾌｫﾙﾄのmaxMulti倍にする
 				if(rowMulti < 1) {  //これやらないと0の時高さ0になってしまう
@@ -116,7 +115,7 @@ class InsertEngFormat {
 					row.setHeightInPoints(rowMulti * sh.getDefaultRowHeightInPoints());
 				}
 
-			} catch (UnsupportedEncodingException e) {
+			} catch (Exception e) {
 				System.out.println("適用法令をexcelに入力中にｴﾗｰ出ました_InsertEngFormat");
 			}
 		}
@@ -229,10 +228,10 @@ class InsertEngFormat {
 			int casNoMulti = 0;
 			try {
 				componentMulti = this.getRowMulti(MAX_COMPONENT,
-						line.component.getBytes("Shift_JIS").length);
+						line.sdsNameEng.length());
 				casNoMulti = this.getRowMulti(MAX_CAS_NO,
-						line.casNo.getBytes("Shift_JIS").length);
-			} catch (UnsupportedEncodingException e) {
+						line.casNo.length());
+			} catch (Exception e) {
 				System.out.println("エンコードをサポートしてませんてば");
 			}
 
@@ -328,7 +327,7 @@ class InsertEngFormat {
 
 		final int HAZARD_INFO_STT_ROW = 68;
 		final int HAZARD_INFO_END_ROW = 92;
-		final int MAX_COL = 84; //21列×4=84 文字入力できるバイト数
+		final int MAX_COL = 100; //21列×4=84 文字入力できるバイト数
 
 		int rowCnt = HAZARD_INFO_STT_ROW - 1; //119行目
 		for (String line : listHazardInfo) {
@@ -345,8 +344,8 @@ class InsertEngFormat {
 			int hazardMulti = 0;
 			try {
 				hazardMulti = this.getRowMulti(MAX_COL,
-						line.getBytes("Shift_JIS").length);
-			} catch (UnsupportedEncodingException e) {
+						line.length());
+			} catch (Exception e) {
 				System.out.println("エンコードをサポートしてませんてば");
 			}
 

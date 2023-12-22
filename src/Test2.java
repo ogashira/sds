@@ -5,7 +5,12 @@ public class Test2 {
 		/*
 
 		*/
+		String nasi = "なし";
+		String gensei = nasi;
 
+		if(gensei==nasi) {
+			System.out.println("ok");
+		}
 	}
 
 }

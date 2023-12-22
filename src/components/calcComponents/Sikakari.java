@@ -37,6 +37,8 @@ public class Sikakari {
 		}
 		if (isMatch == false) {
 			sikakariHb = "noData";
+			System.out.println("仕掛品が見つかりません。プログラム終了します  (-_-;)");
+			System.exit(0);
 		}
 		return sikakariHb;
 	}

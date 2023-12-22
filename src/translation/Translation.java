@@ -28,7 +28,7 @@ public class Translation {
 			}
 		}
 
-		System.out.println("「" + jap + "」" +  "を翻訳できませんでした。");
+		System.out.println("「" + jap + "」" +  "を英訳できませんでした。");
 
 		return eng;
 	}
@@ -45,6 +45,9 @@ public class Translation {
 				return line[2];
 			}
 		}
+
+		System.out.println("「" + jap + "」" +  "を中訳できませんでした。");
+
 		return chn;
 	}
 

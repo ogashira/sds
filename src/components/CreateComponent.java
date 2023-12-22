@@ -95,6 +95,8 @@ public class CreateComponent {
 
 		//8 tableForLabelを作る
 		tableForLabel = component.getListComponentForLabel(resultDb);
+
+
 		return tableForLabel;
 
 	}

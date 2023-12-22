@@ -78,6 +78,12 @@ public class InsertExcelEng {
 		//単体ならinputFormの情報、単体でなければ計算する。
 		excelComponentInsertEng.insertUnInfo();
 
+		//船舶安全法
+		excelComponentInsertEng.insertShipSaftyAct();
+
+		//航空法
+		excelComponentInsertEng.insertAviationAct();
+
 		//GHSの情報を挿入する(危険有害性情報は除く 一番最後)
 		excelComponentInsertEng.insertGhs();
 

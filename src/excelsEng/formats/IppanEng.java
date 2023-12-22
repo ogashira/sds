@@ -54,51 +54,51 @@ public class IppanEng extends ABSEngFormat {
 
 	//Section11
 	//急性毒性経口
-	final int[] s11急毒経口 = { 307, 10, 75 }; //この70は仮(適当)
+	final int[] s11急毒経口 = { 307, 10, 80 }; //この70は仮(適当)
 	//急性毒性経皮
-	final int[] s11急毒経皮 = { 308, 10, 75 };
+	final int[] s11急毒経皮 = { 308, 10, 80 };
 	//急性毒性吸入：気体
-	final int[] s11急毒気体 = { 309, 10, 75 };
+	final int[] s11急毒気体 = { 309, 10, 80 };
 	//急性毒性吸入：蒸気
-	final int[] s11急毒蒸気 = { 310, 10, 75 };
+	final int[] s11急毒蒸気 = { 310, 10, 80 };
 	//急性毒性吸入：粉塵、ミスト
-	final int[] s11急毒粉塵 = { 311, 10, 75 };
+	final int[] s11急毒粉塵 = { 311, 10, 80 };
 	//皮膚刺激/腐食性
-	final int[] s11皮膚刺激 = { 312, 10, 75 };
+	final int[] s11皮膚刺激 = { 312, 10, 80 };
 	//眼に対する重篤な損傷性/眼刺激性
-	final int[] s11眼刺激性 = { 313, 10, 75 };
+	final int[] s11眼刺激性 = { 313, 10, 80 };
 	//呼吸器感さ性 固体/液体
-	final int[] s11呼吸器感作固液体 = { 314, 10, 75 };
+	final int[] s11呼吸器感作固液体 = { 314, 10, 80 };
 	//呼吸器感さ性 気体
-	final int[] s11呼吸器感作気体 = { 315, 10, 75 };
+	final int[] s11呼吸器感作気体 = { 315, 10, 80 };
 	//皮膚感さ性
-	final int[] s11皮膚感作性 = { 316, 10, 75 };
+	final int[] s11皮膚感作性 = { 316, 10, 80 };
 	//生殖細胞変異原性
-	final int[] s11変異原性 = { 317, 10, 75 };
+	final int[] s11変異原性 = { 317, 10, 80 };
 	//発がん性
-	final int[] s11発がん性 = { 318, 10, 75 };
+	final int[] s11発がん性 = { 318, 10, 80 };
 	//生殖毒性
-	final int[] s11生殖毒性 = { 319, 10, 75 };
+	final int[] s11生殖毒性 = { 319, 10, 80 };
 	//生殖毒性・授乳影響
-	final int[] s11生殖毒性授乳 = { 320, 10, 75 };
+	final int[] s11生殖毒性授乳 = { 320, 10, 80 };
 	//特定標的臓器毒性(単回暴露) 区分1
-	final int[] s11単回ばく露1 = { 321, 10, 75 };
+	final int[] s11単回ばく露1 = { 321, 10, 80 };
 	//特定標的臓器毒性(単回暴露) 区分2
-	final int[] s11単回ばく露2 = { 322, 10, 75 };
+	final int[] s11単回ばく露2 = { 322, 10, 80 };
 	//特定標的臓器毒性(単回暴露) 区分3
-	final int[] s11単回ばく露3 = { 323, 10, 75 };
+	final int[] s11単回ばく露3 = { 323, 10, 80 };
 	//特定標的臓器毒性(反復暴露) 区分1
-	final int[] s11反復ばく露1 = { 324, 10, 75 };
+	final int[] s11反復ばく露1 = { 324, 10, 80 };
 	//特定標的臓器毒性(反復暴露) 区分2
-	final int[] s11反復ばく露2 = { 325, 10, 75 };
+	final int[] s11反復ばく露2 = { 325, 10, 80 };
 	//誤えん有害性
-	final int[] s11誤えん有害性 = { 326, 10, 75 };
+	final int[] s11誤えん有害性 = { 326, 10, 80 };
 
 	//Section12
 	//水生環境有害性 短期(急性)
-	final int[] s12水生環境急性 = { 332, 10, 75 };
+	final int[] s12水生環境急性 = { 332, 10, 80 };
 	//水生環境有害性 長期(慢性)
-	final int[] s12水生環境慢性 = { 333, 10, 75 };
+	final int[] s12水生環境慢性 = { 333, 10, 80 };
 	//残留性・分解性
 	//final int[] s12残留性分解性 = { 323, 10, 77 };
 	//生態蓄積性
@@ -106,7 +106,7 @@ public class IppanEng extends ABSEngFormat {
 	//土壌中の移動性
 	//final int[] s12土壌中の移動性 = { 325, 10, 77 };
 	//オゾン層への有害性
-	final int[] s12オゾン層有害性 = { 334, 10, 75 };
+	final int[] s12オゾン層有害性 = { 334, 10, 80 };
 
 	//Section14
 	//国連番号
@@ -117,30 +117,36 @@ public class IppanEng extends ABSEngFormat {
 	private final int[] UN_CLASS = { 359, 9, 0 };
 	//容器等級
 	private final int[] UN_YOUKI = { 360, 9, 0 };
+	//海洋汚染物質
+	private final int[] marinePollu = { 361, 9, 0 };
 
 	//Section15
 	//がん原生物質の挿入行
-	private final int[] GAN_GENSEI = { 381, 10, 75 };
+	private final int[] GAN_GENSEI = { 381, 10, 80 };
 	//特化則の挿入行
-	private final int[] TOKKASOKU1 = { 383, 10, 75 };
-	private final int[] TOKKASOKU2 = { 385, 10, 75 };
-	private final int[] TOKKASOKU3 = { 387, 10, 75 };
+	private final int[] TOKKASOKU1 = { 383, 10, 80 };
+	private final int[] TOKKASOKU2 = { 385, 10, 80 };
+	private final int[] TOKKASOKU3 = { 387, 10, 80 };
 	//有機則の挿入行
-	private final int[] YUUKISOKU = { 389, 10, 75 };
+	private final int[] YUUKISOKU = { 389, 10, 80 };
 	//名称等を表示すべき有害物の行
-	private final int[] LABEL_DISPLAY = { 391, 10, 75 };
+	private final int[] LABEL_DISPLAY = { 391, 10, 80 };
 	//名称等を通知すべき有害物
-	private final int[] SDS_NOTIFICATION = { 393, 10, 75 };
+	private final int[] SDS_NOTIFICATION = { 393, 10, 80 };
 	//第一種指定化学物質prtrの行
-	private final int[] PRTR1 = { 397, 10, 75 };
+	private final int[] PRTR1 = { 397, 10, 80 };
 	//第二種指定化学物質prtrの行
-	private final int[] PRTR2 = { 399, 10, 75 };
+	private final int[] PRTR2 = { 399, 10, 80 };
 	//特定第一種特定化学物質prtrの行
-	private final int[] PRTR_TOKU1 = { 401, 10, 75 };
+	private final int[] PRTR_TOKU1 = { 401, 10, 80 };
 	//化審法優先評価化学物質の行
-	private final int[] KASINHOU_YUUSEN = { 404, 10, 75 };
+	private final int[] KASINHOU_YUUSEN = { 404, 10, 80 };
 	//消防法
 	private final int[] SYOUBOUHOU = { 406, 9, 0 };
+	//船舶安全法
+	private final int[] SHIP_SAFTY_ACT = { 408, 9, 0 };
+	//航空法
+	private final int[] AVIATION_ACT = { 410, 9, 0 };
 
 	//成分表の最初と最後の行、列の最大バイト数 MSｺﾞｼｯｸでﾌｫﾝﾄｻｲｽﾞ10の場合
 	private Map<String, Integer> tableComponentSize;
@@ -151,7 +157,7 @@ public class IppanEng extends ABSEngFormat {
 		tableComponentSize = new HashMap<>();
 		tableComponentSize.put("tableForNoticeSttRow", 132);
 		tableComponentSize.put("tableForNoticeEndRow", 152);
-		tableComponentSize.put("maxComponentCol", 14);
+		tableComponentSize.put("maxComponentCol", 30);
 		tableComponentSize.put("maxCasNoCol", 12);
 	}
 
@@ -344,6 +350,9 @@ public class IppanEng extends ABSEngFormat {
 		case "unYouki":
 			insertCell = UN_YOUKI;
 			break;
+		case "marinePollu":
+			insertCell = marinePollu;
+			break;
 		}
 		insertEngFormat.insertInfo(str, item, insertCell);
 	}
@@ -387,6 +396,12 @@ public class IppanEng extends ABSEngFormat {
 			break;
 		case "syoubouhou":
 			insertCell = SYOUBOUHOU;
+			break;
+		case "shipSaftyAct":
+			insertCell = SHIP_SAFTY_ACT;
+			break;
+		case "aviationAct":
+			insertCell = AVIATION_ACT;
 			break;
 		}
 
