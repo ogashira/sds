@@ -34,7 +34,7 @@ public class Controller {
 		System.out.println();
 		System.out.println("和文SDS作成しました。   (^o^)v");
 
-		if(inputForm.hinban.contains("-EX")) {
+		if(inputForm.hinban.matches("^S.*-EX$")) {
 
 			System.out.println();
 			System.out.println("英文SDS作成中です.........(-。-)y-゜゜゜");

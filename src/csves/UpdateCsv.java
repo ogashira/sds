@@ -663,7 +663,7 @@ public class UpdateCsv {
 			line[13] ="No data";
 		}
 
-		if(inputForm.hinban.contains("-EX")) {
+		if(inputForm.hinban.matches("^S.*-EX$")) {
 			line[14] = "輸出";
 		}else {
 			line[14] = "国内";
@@ -700,7 +700,7 @@ public class UpdateCsv {
 		if(line[27] == null) {line[20] = "";}
 		if(line[28] == null) {line[20] = "";}
 
-		if(inputForm.hinban.contains("-EX")) {
+		if(inputForm.hinban.matches("^S.*-EX$")) {
 			line[29] = getRouan(listTableForLabel, "eng", true);
 			line[30] = getRouan(listTableForLabel, "eng", false);
 		}else {
