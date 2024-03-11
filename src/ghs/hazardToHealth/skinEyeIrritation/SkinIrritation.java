@@ -9,6 +9,7 @@ import java.util.Map;
 import csves.DownLoadCsv;
 import csves.GetPath;
 
+
 class SkinIrritation {
 
 	private List<String[]> listSkinIrritation;
@@ -119,14 +120,24 @@ class SkinIrritation {
 			return skinCas;
 		}
 		if (skinCase.equals("case12")) {
-			skinCas = mapSkinIrritationCas.get("区分1");
-			skinCas.addAll(mapSkinIrritationCas.get("区分2"));
+			if (mapSkinIrritationCas.containsKey("区分1")) {
+				skinCas = mapSkinIrritationCas.get("区分1");
+			}
+			if (mapSkinIrritationCas.containsKey("区分2")) {
+				skinCas.addAll(mapSkinIrritationCas.get("区分2"));
+			}
 			return skinCas;
 		}
 		if (skinCase.equals("case123")) {
-			skinCas = mapSkinIrritationCas.get("区分1");
-			skinCas.addAll(mapSkinIrritationCas.get("区分2"));
-			skinCas.addAll(mapSkinIrritationCas.get("区分3"));
+			if (mapSkinIrritationCas.containsKey("区分1")) {
+				skinCas = mapSkinIrritationCas.get("区分1");
+			}
+			if (mapSkinIrritationCas.containsKey("区分2")) {
+				skinCas.addAll(mapSkinIrritationCas.get("区分2"));
+			}
+			if (mapSkinIrritationCas.containsKey("区分3")) {
+				skinCas.addAll(mapSkinIrritationCas.get("区分3"));
+			}
 			return skinCas;
 		}
 
