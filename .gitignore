@@ -8,3 +8,6 @@ masterData/output/
 *.xlsx
 *.pdf
 *.log
+masterData/ps090907.csv
+ps090907.csv
+gitignore/
