@@ -68,6 +68,7 @@ class ShortTarm {
 		}
 
 		List<String[]> ratioMultiCas = mapKubunRatioMulti.get("区分1");
+
 		float kubun1M = 0f;
 		for(String[] line : ratioMultiCas) {
 			kubun1M += (Float.parseFloat(line[0]) * 100 * Float.parseFloat(line[1]));

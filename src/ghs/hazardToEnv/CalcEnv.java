@@ -42,6 +42,9 @@ class CalcEnv {
 			String cas   = line[2];
 			String kubun = line[kubunIndex];
 			String multi = line[multiIndex];
+			if(line[multiIndex].equals("")) {
+				multi = "0";
+			}
 			String ratio = line[ratioIndex];
 			String[] ratioMultiCas = {ratio, multi, cas};
 

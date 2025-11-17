@@ -12,7 +12,7 @@ public class GetPath {
 			.toLowerCase();
 	private static final String PROPERTY_PATH_LINUX = "/mnt/c/sdsJava/sds/"
 			+ "masterData/sds.properties";
-	private static final String PROPERTY_PATH_WIN = "D:/sdsJava/sds/"
+	private static final String PROPERTY_PATH_WIN = "C:/sdsJava/sds/"
 			+ "masterData/sds.properties";
 	private static final String PROPERTY_PATH_MAC = "/Users/ogashira/"
 			+ "sdsJava/sds/masterData/sds.properties";
